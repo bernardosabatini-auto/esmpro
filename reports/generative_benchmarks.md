@@ -15,6 +15,42 @@ K = 5 samples per sequence at 50 Euler steps; Foldseek TM-align (exhaustive, chu
 
 Published numbers on the same benchmarks (SimpleFold paper Table 3; mean TM-ens, global / per-target flexibility): SimpleFold-100M 0.852, 0.492 / 0.500; SimpleFold-3B 0.893, 0.639 / 0.550; AlphaFlow (MSA) 0.856, 0.455 / 0.527; ESMFlow 0.856, 0.416 / 0.496; MSA subsampling 0.856, 0.398 / 0.404 on apo/holo. Fold-switch: SimpleFold-3B 0.734, 0.292 / 0.288; ESMFlow 0.700, 0.269 / 0.345; AlphaFlow 0.730, 0.385 / 0.384; EigenFold 0.614.
 
+### Gibbs (OpenProtein.AI, Dec 2026) — the new bar, but not a like-for-like one
+
+Verma, Kim, Dutta, Truong, Koo, Jiang, Yeo, Singharoy & Bepler, *Highly accurate protein conformational
+ensemble prediction with generative flow models*, preprint 2026 (no venue/DOI; (c) NE47 Bio Inc.).
+All-atom conditional flow matching over **displacements from a reference structure**, conditioned on PoET-2
+sequence embeddings and on temperature; trained on ~6,000 MD ensembles (ATLAS 1,390 chains at 300 K;
+mdCATH 5,398 CATH domains at 320-450 K; EDRES 278 proteins at 300-381 K).
+
+| what | Gibbs | note |
+|---|---|---|
+| ATLAS test, Ca W-RMSD | **3.13 A** (all-atom 3.62) | reaches MD-replicate agreement, Wilcoxon p = 0.55; beats REST2 |
+| 202 NMR ensembles, Ca W-RMSD | **4.02 A** (all-atom 4.65) | 82 % recall at 4 A / 80 % precision; REST2 76 % / 62 % |
+| cryptic pockets (n = 1,292) | 97.5 % within 2 A | 86.1 % within 1.5 A |
+| PocketMiner ROC-AUC | **0.933** | AE-PocketMiner 0.878 |
+| MGnify dG, < 30 % id | 0.60 zero-shot, **0.83** supervised | PoET-2 0.80, ESM2 0.79 |
+| Megascale ddG (28,172 muts) | rho **0.67**, RMSE 0.73 kcal/mol | |
+| speed | ~7 conformers/s, 250 aa, one H100 | 10^6x cheaper than MD, >=3x other neural generators |
+
+Their baselines: Boltz-2, BioEmu, BioEmu2, AlphaFlow, aSAM-mdCATH, REST2.
+
+**Why this does not directly displace the table above.** Gibbs reports W-RMSD against MD and NMR ensembles;
+this report uses TM-ens and flexibility correlation on apo/holo and fold-switchers. Neither set of numbers
+converts into the other, and Gibbs does not run the EigenFold/SimpleFold protocol. Two further differences
+matter more than the metric: Gibbs is **given a reference structure** and predicts displacements from it, so
+it does not fold and is not comparable on CAMEO22; and it is trained on MD trajectories, where this model
+saw only static structures. The claim to cite is MD-replicate parity on ATLAS, which is stronger than
+anything in this file.
+
+**Not reproducible here.** "Code and data are in preparation and will be released on publication." There are
+no weights. Separately, `data/phase1_dataset` and `data/ensembles` were deleted on 2026-11-20
+(`docs/DELETED_ESM_PROAE_DATA.md`), so re-running even the table above needs a rebuild first.
+
+**The idea worth keeping** is the one this project already half-made: push capacity into an encoder that is
+amortised over samples and model only the *deviation* from something you already have. That is why Gibbs
+gets ~25,000 conformers per GPU-hour, and it is the same bet the latent flow makes against the frozen decoder.
+
 **CAMEO22 (169 targets, folding):** ours 0.781 / 92 % / 9.43 A (w = 2, best-of-4 0.795); ESMFold2-Fast on the identical inputs 0.804 / 92 % / 8.79 A (2.4 s per protein vs our 0.3-0.5 s). SimpleFold reports 0.803 (100M), 0.829 (700M), 0.837 (3B) and ESMFold 0.853 on the full 183.
 
 ## Reading

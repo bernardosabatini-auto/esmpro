@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-01" />
+  <title>Pre-registration: does conformational-ensemble information add anything to the pull-down models?</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header>
+<h1 class="title">Pre-registration: does conformational-ensemble information add anything to the pull-down models?</h1>
+<p class="date">2026-12-01</p>
+</header>
+<nav id="TOC">
+<ul>
+<li><a href="#pre-registration-conformational-ensembles-and-the-pull-down-campaign">Pre-registration: conformational ensembles and the pull-down campaign</a><ul>
+<li><a href="#what-prompted-it">1. What prompted it</a></li>
+<li><a href="#the-cheap-half-of-the-question-which-can-be-answered-now">2. The cheap half of the question, which can be answered now</a></li>
+<li><a href="#the-decision-rule-fixed-in-advance">3. The decision rule, fixed in advance</a></li>
+<li><a href="#what-each-outcome-licenses">4. What each outcome licenses</a></li>
+<li><a href="#if-gibbs-weights-do-appear">5. If Gibbs weights do appear</a></li>
+<li><a href="#what-this-does-not-license-and-why">6. What this does not license, and why</a></li>
+<li><a href="#reproducing">7. Reproducing</a></li>
+</ul></li>
+<li><a href="#outcome-recorded-2026-12-01">8. Outcome, recorded 2026-12-01</a></li>
+</ul>
+</nav>
+<h1 id="pre-registration-conformational-ensembles-and-the-pull-down-campaign">Pre-registration: conformational ensembles and the pull-down campaign</h1>
+<p>Written <strong>before</strong> any number from <code>cm30</code>/<code>cm30b</code> existed, and before Gibbs weights exist at all. The point of the document is that the threshold cannot be chosen after seeing the result.</p>
+<h2 id="what-prompted-it">1. What prompted it</h2>
+<p>Gibbs (Verma et al. 2026, OpenProtein.AI) predicts all-atom conformational ensembles from a sequence, a reference structure and a temperature, and reports MD-replicate parity on ATLAS. The claim that matters here is not the ensembles but the <strong>representations</strong>: a supervised head on frozen Gibbs features reaches Spearman 0.83 on MGnify <span class="math inline"><em>Δ</em><em>G</em></span> against <strong>0.80 for PoET-2 and 0.79 for ESM2</strong>, and it wins on CAFA5 GO terms. That is a direct claim that ensemble-derived features carry information sequence embeddings lack.</p>
+<p>The campaign’s standing result points the other way. From the campaign report:</p>
+<blockquote>
+<p>The largest residual correlation of <strong>any</strong> structural feature with <strong>any</strong> target is 0.092.</p>
+</blockquote>
+<p>and on the 11 IP fold changes, sequence alone 0.2053, + structural features 0.2068, + mask pooling 0.2078.</p>
+<p>But the report also states the exact limit of that claim:</p>
+<blockquote>
+<p>nothing these <strong>summary statistics</strong> extract from a predicted single-chain, unbound, unmodified structure is missing from the embedding.</p>
+</blockquote>
+<p><code>cm13</code> computed about 30 hand-designed numbers. Gibbs offers a <em>learned</em> representation. Those are different claims, and the campaign has only refuted the first.</p>
+<h2 id="the-cheap-half-of-the-question-which-can-be-answered-now">2. The cheap half of the question, which can be answered now</h2>
+<p>Gibbs weights are not released (“Code and data are in preparation and will be released on publication”). Before committing GPU-hours to a model that may never ship, split the hypothesis:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>claim</th>
+<th>testable today?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a)</td>
+<td>hand-crafted static structure adds nothing</td>
+<td><strong>answered, no</strong> (cm13/cm14)</td>
+</tr>
+<tr class="even">
+<td>(b)</td>
+<td>a <em>learned</em> static structural representation adds nothing</td>
+<td><strong>yes</strong> — <code>cm30</code></td>
+</tr>
+<tr class="odd">
+<td>(c)</td>
+<td>a learned <em>ensemble</em> representation adds nothing</td>
+<td>only with Gibbs weights</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="a">
+<li>is the gate. ProteinMPNN’s encoder is a learned, purely geometric representation: its <code>forward</code> initialises <code>h_V</code> to zeros and feeds only edge features, so residue identity enters at the decoder and never at the encoder. The block therefore <strong>cannot launder sequence information</strong> the ESMC-6B embedding already holds — the usual confound in this comparison. <code>augment_eps</code> is forced to 0 so the representation is deterministic, despite the shipped weights having been trained with 0.2 A coordinate noise.</li>
+</ol>
+<h2 id="the-decision-rule-fixed-in-advance">3. The decision rule, fixed in advance</h2>
+<p><strong>The learned-structure block counts as adding something iff the mean gain in <span class="math inline"><em>R</em><sup>2</sup></span>/ceiling over the 11 IP fold changes is <span class="math inline"> ≥  + 0.02</span> AND the paired cluster-bootstrap CI on that gain excludes 0.</strong></p>
+<p>Calibration for the bar:</p>
+<table>
+<thead>
+<tr class="header">
+<th>reference quantity</th>
+<th style="text-align: right;">gain in <span class="math inline"><em>R</em><sup>2</sup></span>/ceiling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>hand-crafted structure (<code>cm13</code>)</td>
+<td style="text-align: right;">+0.0015</td>
+</tr>
+<tr class="even">
+<td>mask pooling (<code>cm15</code>)</td>
+<td style="text-align: right;">+0.0025</td>
+</tr>
+<tr class="odd">
+<td>complex-mate term (<code>cm12</code>)</td>
+<td style="text-align: right;">+0.10 (0.31 <span class="math inline">→</span> 0.41)</td>
+</tr>
+<tr class="even">
+<td><strong>this threshold</strong></td>
+<td style="text-align: right;"><strong>+0.02</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So the bar is about 13x hand-crafted structure and about a fifth of the complex effect. It is deliberately above the noise floor of the bootstrap and deliberately below anything that would be exciting, because the question is “is this worth 100 more GPU-hours”, not “is this a discovery”.</p>
+<p>Folds, ceilings, the out-of-fold sequence predictions and the bootstrap are <strong>unchanged from <code>cm14</code></strong> — same MMseqs2 30 % clusters, same held-out blocks, same paired cluster bootstrap over 400 draws. Nothing about the evaluation was retuned for the new block.</p>
+<h2 id="what-each-outcome-licenses">4. What each outcome licenses</h2>
+<p><strong>PASS.</strong> A learned structural representation carries signal the embedding lacks. Claim (c) becomes worth testing, and the Gibbs run is justified when weights appear: ~7,184 proteins at a median 524 residues, estimated ~100-150 GPU-hours on RTX. The harness is already written.</p>
+<p><strong>FAIL.</strong> Static learned structure adds nothing either. The surviving Gibbs hypothesis narrows to “conformational <em>ensembles</em> specifically, beyond any static geometry”. That is a much weaker prior, and on it the Gibbs run is <strong>not</strong> justified — the expected gain does not cover the cost, on a model whose own margin over ESM2 on its best task is +0.04 Spearman.</p>
+<p>Either way the result is written up. A pre-registered negative is the point of running it.</p>
+<h2 id="if-gibbs-weights-do-appear">5. If Gibbs weights do appear</h2>
+<ul>
+<li><strong>Trigger:</strong> weights released under a licence permitting local use. Not the hosted API — an API-only evaluation cannot be held out properly and cannot be re-run.</li>
+<li><strong>Test:</strong> Gibbs ensemble representations vs ESMC-6B on the 33 campaign targets, cluster-grouped folds, <span class="math inline"><em>R</em><sup>2</sup></span> over the split-half ceiling, cluster-bootstrap CIs. Same harness as <code>cm30b</code>.</li>
+<li><strong>Same threshold: +0.02.</strong> It does not get renegotiated because the model is more fashionable.</li>
+<li><strong>Cost cap:</strong> 150 GPU-hours on <code>kempner_rtx</code>; abort if AlphaFold reference coverage falls below 90 % of the 11,570.</li>
+</ul>
+<h2 id="what-this-does-not-license-and-why">6. What this does not license, and why</h2>
+<p><strong>Do not use Gibbs’s temperature conditioning to predict the GA_33 heat response.</strong> It is the obvious move and it is already closed. Measured melting temperature — a direct experimental observation of the quantity Gibbs would predict — explains about <strong>1 %</strong> of the 43 vs 35 °C response (additional texts 7 and 9). The reason is in additional text 10:</p>
+<blockquote>
+<p>Between 35 and 43 °C every protein melting above about 45 °C is native-dominant, and in that regime the response reports <span class="math inline"><em>Δ</em><em>H</em></span> and is <em>independent of</em> <span class="math inline"><em>T</em><sub><em>m</em></sub></span>. This is a property of the experimental design, not of measurement quality, and no amount of replication or MS time will recover it.</p>
+</blockquote>
+<p>A predicted <span class="math inline"><em>T</em><sub><em>m</em></sub></span> is a noisier proxy for a measured <span class="math inline"><em>T</em><sub><em>m</em></sub></span> that is already unidentifiable in this temperature window. A better model of an unobservable quantity is still unobservable.</p>
+<p><strong>Do not plan an ESM-side Gibbs benchmark.</strong> <code>data/phase1_dataset</code> and <code>data/ensembles</code> were deleted on 2026-11-20, and the <code>structures.tar.gz</code> rebuild path went with them (<code>docs/DELETED_ESM_PROAE_DATA.md</code>).</p>
+<h2 id="reproducing">7. Reproducing</h2>
+<pre><code>sbatch slurm/cm30.sbatch                              # ProteinMPNN encoder states -&gt; data/campaign/mpnn_emb.npz
+python code/cm30b_mpnn_test.py                        # the test; prints PASS/FAIL against the threshold above</code></pre>
+<p><code>code/cm30b_mpnn_test.py</code> carries the threshold as a module constant <code>THRESH = 0.02</code> with a “do not edit” comment, so the pre-registration travels with the code rather than only with this document.</p>
+<hr />
+<h1 id="outcome-recorded-2026-12-01">8. Outcome, recorded 2026-12-01</h1>
+<p>Run and resolved the same day the threshold was fixed. Jobs 65264150 (embedding) and 65264792 (test).</p>
+<table>
+<colgroup>
+<col style="width: 42%"></col>
+<col style="width: 57%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>coverage</td>
+<td style="text-align: right;">11,508 / 11,570 = 99.5 % (floor was 90 %)</td>
+</tr>
+<tr class="even">
+<td>sequence alone, 11 IP fold changes</td>
+<td style="text-align: right;">0.2061</td>
+</tr>
+<tr class="odd">
+<td>+ ProteinMPNN block</td>
+<td style="text-align: right;">0.2027</td>
+</tr>
+<tr class="even">
+<td>mean gain</td>
+<td style="text-align: right;"><strong>−0.0033</strong>, cluster-bootstrap CI [−0.0038, −0.0024]</td>
+</tr>
+<tr class="odd">
+<td>threshold</td>
+<td style="text-align: right;">+0.020</td>
+</tr>
+<tr class="even">
+<td>largest abs Spearman, any of 256 dims vs any residual</td>
+<td style="text-align: right;">0.055 (<code>cm13</code> hand-crafted: 0.092)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict: FAIL.</strong> The gain is negative, and the block is slightly worse than the hand-crafted one despite recovering <code>frac_buried</code> at ρ 0.96. Full write-up and the self-criticism — in particular that ProteinMPNN’s inverse-folding objective selects for exactly the redundancy with sequence that this test is about — are in <code>additional_text_13</code>.</p>
+<p><strong>Consequence, per §4: the Gibbs run is not justified.</strong> No GPU-hours are reserved. §5 stands unchanged if weights are ever released: same harness, same folds, same +0.02.</p>
+</body>
+</html>

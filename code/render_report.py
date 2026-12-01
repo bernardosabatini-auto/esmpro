@@ -15,7 +15,8 @@ SUP = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5",
 PLAIN = [("°C", r"$^\circ$C"), ("µM", r"$\mu$M"), ("µ", r"$\mu$"), ("ρ", r"$\rho$"), ("σ", r"$\sigma$"), ("Δ", r"$\Delta$"),
          ("×", r"$\times$"), ("≥", r"$\ge$"), ("≤", r"$\le$"), ("≈", r"$\approx$"), ("−", "-"),
          ("–", "--"), ("—", "---"), ("“", '"'), ("”", '"'), ("‘", "'"), ("’", "'"),
-         ("…", "..."), ("·", r"$\cdot$"), ("→", r"$\rightarrow$"), ("§", r"\S{}"), ("±", r"$\pm$"), ("≠", r"$\ne$")]
+         ("…", "..."), ("·", r"$\cdot$"), ("→", r"$\rightarrow$"), ("§", r"\S{}"), ("±", r"$\pm$"), ("≠", r"$\ne$"),
+         ("Å", r"\AA{}"), ("ü", r"\"{u}"), ("ö", r"\"{o}"), ("ä", r"\"{a}"), ("é", r"\'{e}")]
 
 
 def for_latex(t):
@@ -26,6 +27,10 @@ def for_latex(t):
                          + SUP[m.group(3)] + "^", t)
     for a, b in PLAIN: t = t.replace(a, b)
     for c, v in SUP.items(): t = t.replace(c, v)
+    # pandoc refuses to close inline math when the closing $ is followed directly by a digit, so "$\approx$0"
+    # is not math at all and the bare $ reaches LaTeX unbalanced ("Missing $ inserted"). An empty group is
+    # invisible in both text and math mode and makes the boundary explicit.
+    t = re.sub(r"\$(?=\d)", "${}", t)
     return t
 
 

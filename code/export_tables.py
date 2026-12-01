@@ -169,7 +169,11 @@ def main():
             "reports/additional/additional_text_11.md",
             "reports/additional/additional_text_11.pdf",
             "reports/additional/additional_text_12.md",
-            "reports/additional/additional_text_12.pdf"]
+            "reports/additional/additional_text_12.pdf",
+            "reports/additional/additional_text_13.md",
+            "reports/additional/additional_text_13.pdf",
+            "reports/additional/PREREG_gibbs.md",
+            "reports/additional/PREREG_gibbs.pdf"]
     got = []
     for rel in DOCS:
         src = f"{ROOT}/{rel}"

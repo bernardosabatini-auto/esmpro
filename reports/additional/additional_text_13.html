@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-01" />
+  <title>Does a learned structural representation explain anything the sequence model misses?</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header>
+<h1 class="title">Does a learned structural representation explain anything the sequence model misses?</h1>
+<p class="subtitle">A pre-registered gate on the conformational-ensemble question</p>
+<p class="date">2026-12-01</p>
+</header>
+<nav id="TOC">
+<ul>
+<li><a href="#the-question-and-why-it-came-up-now">1. The question, and why it came up now</a></li>
+<li><a href="#the-probe">2. The probe</a></li>
+<li><a href="#guards">3. Guards</a></li>
+<li><a href="#result">4. Result</a></li>
+<li><a href="#reading">5. Reading</a></li>
+<li><a href="#what-is-wrong-with-this-test">6. What is wrong with this test</a></li>
+<li><a href="#what-it-licenses-about-gibbs">7. What it licenses about Gibbs</a></li>
+<li><a href="#reproducing">8. Reproducing</a></li>
+</ul>
+</nav>
+<h1 id="the-question-and-why-it-came-up-now">1. The question, and why it came up now</h1>
+<p>The campaign established that AlphaFold structure adds nothing to the sequence model: the largest residual correlation of any structural feature with any target is 0.092, and the whole block moves R²/ceiling on the 11 IP fold changes from 0.2053 to 0.2068. The campaign report also states the limit of that claim precisely:</p>
+<blockquote>
+<p>nothing these <strong>summary statistics</strong> extract from a predicted single-chain, unbound, unmodified structure is missing from the embedding.</p>
+</blockquote>
+<p><code>cm13</code> computed about thirty hand-designed numbers — burial, ion pairs, charge patches, Debye-Hückel screening, hydrophobic patches, pLDDT-based order. That is not the same as asking whether a <em>learned</em> structural representation adds anything.</p>
+<p>The distinction became worth money because of Gibbs (Verma et al. 2026, OpenProtein.AI), which predicts all-atom conformational ensembles and claims that representations derived from them beat protein-language-model embeddings: Spearman 0.83 on MGnify ΔG against 0.80 for PoET-2 and 0.79 for ESM2, plus the best CAFA5 GO-term AUPRs at under 30 % identity. Gibbs weights are not released — “Code and data are in preparation and will be released on publication” — so the real question was whether to reserve roughly 100 GPU-hours against the possibility that they are.</p>
+<p>Rather than guess, the hypothesis was split:</p>
+<table>
+<colgroup>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>claim</th>
+<th>testable today?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a)</td>
+<td>hand-crafted static structure adds nothing</td>
+<td><strong>answered, no</strong> (<code>cm13</code>/<code>cm14</code>)</td>
+</tr>
+<tr class="even">
+<td>(b)</td>
+<td>a <em>learned</em> static structural representation adds nothing</td>
+<td><strong>yes</strong> — this document</td>
+</tr>
+<tr class="odd">
+<td>(c)</td>
+<td>a learned <em>ensemble</em> representation adds nothing</td>
+<td>only with Gibbs weights</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="a">
+<li>is the gate, and it costs a few GPU-minutes. The threshold was fixed before any number existed (<code>reports/additional/PREREG_gibbs.md</code>).</li>
+</ol>
+<h1 id="the-probe">2. The probe</h1>
+<p>ProteinMPNN’s encoder: three message-passing layers over the backbone k-nearest-neighbour graph (k = 48), 1.66 M parameters, trained on the PDB for inverse folding. Two properties make it a clean probe here.</p>
+<p><strong>It never sees the sequence.</strong> <code>ProteinMPNN.forward</code> initialises the node states <code>h_V</code> to zeros and feeds only edge features <code>W_e(E)</code>; residue identity enters later, at the decoder, through <code>W_s</code>. So the block cannot launder sequence information the ESMC-6B embedding already holds — which is the standing confound in every structure-versus-sequence comparison in this project, since an AlphaFold model is itself predicted from sequence.</p>
+<p><strong>It is forced to be deterministic.</strong> The shipped weights were trained with 0.2 Å coordinate noise (<code>augment_eps</code>). Inference sets it to 0, or the representation would be stochastic and the comparison irreproducible.</p>
+<p>Per-residue states are pooled to 128 means + 128 standard deviations = 256 dimensions per protein. Coverage: <strong>11,508 of 11,570 campaign proteins (99.5 %)</strong>, 0 unparseable, 209 s on one RTX card.</p>
+<h1 id="guards">3. Guards</h1>
+<p>The project’s base rate is that a surprising result is a broken measurement, so the block was checked before it was used.</p>
+<table>
+<colgroup>
+<col style="width: 50%"></col>
+<col style="width: 50%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>guard</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Batch-composition invariance.</strong> The same 200 proteins encoded in a 200-protein run and in the full 11,508-protein run, so they fall in different batches with different padding</td>
+<td>max abs difference <strong>0.000e+00</strong> — bit-identical</td>
+</tr>
+<tr class="even">
+<td><strong>Not degenerate.</strong> Per-dimension spread across proteins</td>
+<td>sd 0.013 to 0.268</td>
+</tr>
+<tr class="odd">
+<td><strong>Encodes real geometry</strong> (the known-good-input test). Best abs Spearman of any of the 256 dims against the <code>cm13</code> features</td>
+<td><code>frac_buried</code> <strong>0.960</strong>, <code>plddt_mean</code> 0.916, <code>helix_frac</code> 0.886, <code>sheet_frac</code> 0.829, <code>rg_ratio</code> 0.821, <code>contact_order</code> 0.624</td>
+</tr>
+</tbody>
+</table>
+<p>The third guard is the one that matters. The block demonstrably contains the structural information <code>cm13</code> hand-coded, and recovers it better than most hand-coded features recover each other. Whatever the downstream result is, it is not that the block is empty.</p>
+<h1 id="result">4. Result</h1>
+<p>Cross-fitted ridge of the out-of-fold sequence-model residual on the 256-dimensional block, alpha chosen inside the training folds only. Folds, ceilings, out-of-fold predictions and the 400-draw paired cluster bootstrap are <strong>unchanged from <code>cm14</code></strong>; nothing in the evaluation was retuned for the new block.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">R²/ceiling, mean over the 11 IP fold changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sequence alone</td>
+<td style="text-align: right;">0.2061</td>
+</tr>
+<tr class="even">
+<td>+ ProteinMPNN block</td>
+<td style="text-align: right;"><strong>0.2027</strong></td>
+</tr>
+<tr class="odd">
+<td>mean gain</td>
+<td style="text-align: right;"><strong>−0.0033</strong>, cluster-bootstrap CI [−0.0038, −0.0024]</td>
+</tr>
+<tr class="even">
+<td>pre-registered threshold</td>
+<td style="text-align: right;">+0.020</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict: FAIL</strong>, and not marginally — the gain is on the wrong side of zero, by about six times the bootstrap’s own width.</p>
+<p>Across all 33 targets the gain is negative for every one, ranging from −0.0002 (<code>GA33_input</code>, <code>FS76_ip_base</code>) to −0.0066 (<code>GA22_part_salt120</code>). The largest absolute Spearman of <strong>any</strong> of the 256 dimensions with <strong>any</strong> target’s residual is <strong>0.055</strong> — below <code>cm13</code>’s hand-crafted 0.092.</p>
+<h1 id="reading">5. Reading</h1>
+<p><strong>The residual has no static-structure component, learned or hand-made.</strong> The block contains the geometry (guard 3); the residual simply does not want it. Adding 256 uninformative standardised dimensions to a cross-fitted ridge costs a little accuracy even with alpha tuned on the training folds, which is exactly what a small, uniformly negative gain looks like. The honest reading is “zero, with a variance penalty”, not “actively harmful”.</p>
+<p><strong>It is slightly worse than the hand-crafted block, which is informative.</strong> <code>cm13</code>‘s thirty numbers reach a residual correlation of 0.092; 256 learned dimensions reach 0.055. A learned representation that recovers <code>frac_buried</code> at ρ 0.96 extracts <em>less</em> residual signal than a feature list that includes <code>frac_buried</code> directly. That is what it looks like when the target has nothing to give: the hand-crafted features’ slightly higher number is noise over thirty tries rather than signal, and the learned block’s lower number over 256 tries is the same noise, better averaged.</p>
+<h1 id="what-is-wrong-with-this-test">6. What is wrong with this test</h1>
+<p><strong>The objective is the problem.</strong> ProteinMPNN’s encoder is trained so that a decoder can predict residue identity from it. Information present in the structure that does <em>not</em> help predict sequence is, to a first approximation, exactly what that training discards. The comparison is against ESMC-6B, which encodes sequence. So this probe is close to the <strong>worst case</strong> for the hypothesis it tests: a learned structural representation selected for redundancy with sequence, asked whether it adds to a sequence model.</p>
+<p>This is a real weakening and it should be read as one. The result licenses “a learned structural representation <em>trained for inverse folding</em> adds nothing here”, which is narrower than the claim the pre-registration named.</p>
+<p>What keeps it useful is the bracket. Two structural representations of quite different character — thirty hand-designed descriptors with no learned objective at all, and 256 dimensions learned for inverse folding — both land at approximately zero against the same residual, with the same folds and the same bootstrap. A third representation could still differ, but it would have to differ from both.</p>
+<p><strong>Mean-and-sd pooling is crude.</strong> A per-residue representation collapsed to two moments loses local detail, and the proteins are similar under it: mean pairwise correlation 0.963 across 400 proteins, with 18 % of pairs above 0.99. Pooling over <code>cm15</code>’s structural masks instead would be fairer. It is also unlikely to rescue anything, since <code>cm15</code> applied exactly that treatment to the ESMC states and gained +0.0025.</p>
+<p><strong>It says nothing about complexes.</strong> The standing result is that the residual is largely a property of the complex and of the lysate, not of the isolated chain. Every representation tested here, including this one, is of a single unbound chain. That is the known gap and this does not address it.</p>
+<h1 id="what-it-licenses-about-gibbs">7. What it licenses about Gibbs</h1>
+<p>Claim (c) — that a learned <em>ensemble</em> representation adds something beyond any static geometry — survives, because this test cannot reach it. But the prior on it is now lower, and the decision follows:</p>
+<p><strong>Do not reserve GPU-hours against Gibbs speculatively.</strong> The model’s own best margin over a PLM is +0.04 Spearman on the stability task it was built for, static structure adds ≈0 here in two independent representations, and the weights do not exist to download. If they are released under a licence permitting local use, the harness in <code>cm30b_mpnn_test.py</code> runs the same test on the same folds at the same +0.02 threshold, which does not get renegotiated.</p>
+<p>The pre-registration also records what <em>not</em> to do, and that is unchanged: Gibbs’s temperature conditioning must not be pointed at the GA_33 heat response. Measured melting temperature explains about 1 % of the 43 vs 35 °C response, and additional text 10 gives the reason — between 35 and 43 °C every protein melting above about 45 °C is native-dominant, so the response reports ΔH and is independent of <em>T</em>m. A predicted <em>T</em>m is a noisier proxy for a measured one that is already unidentifiable in this window.</p>
+<h1 id="reproducing">8. Reproducing</h1>
+<pre><code>sbatch slurm/cm30.sbatch         # ProteinMPNN encoder states -&gt; data/campaign/mpnn_emb.npz   (209 s, 1 RTX)
+sbatch slurm/cm30b.sbatch        # the test; prints PASS/FAIL against the pre-registered threshold</code></pre>
+<p><code>code/cm30b_mpnn_test.py</code> carries the threshold as <code>THRESH = 0.02</code> with a “do not edit” comment, so the pre-registration travels with the code. Jobs 65264150 (embedding) and 65264792 (test); results in <code>data/campaign/cm30_mpnn.json</code>.</p>
+</body>
+</html>
