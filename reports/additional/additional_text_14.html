@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-01" />
+  <title>Is the BAG6 complex specific to HSPB1? The reciprocal check across three baits</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header>
+<h1 class="title">Is the BAG6 complex specific to HSPB1? The reciprocal check across three baits</h1>
+<p class="date">2026-12-01</p>
+</header>
+<nav id="TOC">
+<ul>
+<li><a href="#the-question">1. The question</a></li>
+<li><a href="#is-it-an-enriched-partner-of-either-dnaj">2. Is it an enriched partner of either DNAJ?</a></li>
+<li><a href="#is-it-compartment-selective">3. Is it compartment-selective?</a></li>
+<li><a href="#does-it-respond-to-anything-in-ga_33">4. Does it respond to anything in GA_33?</a></li>
+<li><a href="#what-this-does-to-the-lithium-result">5. What this does to the lithium result</a></li>
+<li><a href="#what-this-cannot-settle-and-the-experiment-that-would">6. What this cannot settle, and the experiment that would</a></li>
+<li><a href="#reproducing">7. Reproducing</a></li>
+</ul>
+</nav>
+<h1 id="the-question">1. The question</h1>
+<p>FS_76 produced the one reproducible lithium effect in the whole screen: BAG6, GET4 and UBL4A fall together at 0.25 mM Mg²⁺ and not at 2.5 mM. Additional text 11 already narrowed that claim once — the complex sits at the bottom of the HSPB1 bound:free partition, so it is not an enriched HSPB1 partner and no interaction was claimed. What was left open, and offered at the time, is the reciprocal: <strong>does this complex behave the same way with a different bait?</strong></p>
+<p>GA_33 is the right experiment, because it has two baits of different character and, unlike GA_22/GA_24, a pre-IP input to divide by:</p>
+<ul>
+<li><strong>DNAJA1</strong> (“21A”), a cytosolic Hsp40</li>
+<li><strong>DNAJB11</strong> (“24”), an ER-lumenal Hsp40</li>
+</ul>
+<p>Both added as tagged recombinant protein to lysate, 6 biological replicates per condition, 35/37/43 °C × staurosporine 0 or 10 µM.</p>
+<h1 id="is-it-an-enriched-partner-of-either-dnaj">2. Is it an enriched partner of either DNAJ?</h1>
+<p>Enrichment over the reference input at 35 °C — the campaign targets <code>GA33_A1_enrich</code> and <code>GA33_B11_enrich</code>, split-half ceilings 0.990 and 0.993. Percentile is within each bait’s own distribution; 100 = most enriched.</p>
+<table>
+<thead>
+<tr class="header">
+<th>gene</th>
+<th style="text-align: right;">DNAJA1 enrich</th>
+<th style="text-align: right;">pct</th>
+<th style="text-align: right;">DNAJB11 enrich</th>
+<th style="text-align: right;">pct</th>
+<th style="text-align: right;">input level pct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>BAG6</strong></td>
+<td style="text-align: right;">−1.921</td>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;">−1.728</td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr class="even">
+<td><strong>GET4</strong></td>
+<td style="text-align: right;">−1.717</td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;">−1.632</td>
+<td style="text-align: right;"><strong>11</strong></td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr class="odd">
+<td><strong>UBL4A</strong></td>
+<td style="text-align: right;">−1.760</td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;">−1.065</td>
+<td style="text-align: right;"><strong>17</strong></td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr class="even">
+<td><strong>GET3</strong></td>
+<td style="text-align: right;">−3.099</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;">−2.431</td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="odd">
+<td>DNAJA1 (bait)</td>
+<td style="text-align: right;">+3.164</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">+0.565</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="even">
+<td>DNAJB11 (bait)</td>
+<td style="text-align: right;">−1.354</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">+0.550</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="odd">
+<td>HSPB1</td>
+<td style="text-align: right;">+1.066</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">+1.652</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td>HSPA8</td>
+<td style="text-align: right;">−1.848</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">−0.638</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr class="odd">
+<td>GAPDH</td>
+<td style="text-align: right;">−3.662</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−3.642</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">76</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No.</strong> Every member is <em>depleted</em> relative to input on both baits, between the 2nd and 17th percentile, despite sitting at the 47th–70th percentile of input abundance. This is the same answer the HSPB1 partition gave (BAG6 7th–10th, GET4 12th–22nd, UBL4A 11th–12th, GET3 6th–7th). <strong>Three baits, three times the same result:</strong> the BAG6 complex is carried along below background, not captured.</p>
+<p><strong>The control that did not behave, and why.</strong> DNAJA1 is cleanly enriched in its own pull-down (+3.164) against DNAJB11 in the same tubes (−1.354), a 4.5 log2 separation in the right direction. But in the <em>DNAJB11</em> pull-down the two baits are indistinguishable (+0.565 vs +0.550, both at the 47th percentile). That is an artefact of the denominator: the reference input is a single average over ten clean reactions (<code>ad08</code>), and those reactions contained different recombinant baits, so each bait’s “input level” is an average over reactions where it was present and reactions where it was not. Bait rows in this table are therefore unreliable by construction. Non-bait proteins, which are present in every input equally, are not affected — so the BAG6-complex rows stand, and the DNAJB11 self-enrichment column should not be used for anything.</p>
+<h1 id="is-it-compartment-selective">3. Is it compartment-selective?</h1>
+<p>The complex is cytosolic. If it were genuine cytosolic carry-over it should favour the cytosolic bait; if it is nonspecific background it should not care.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">DNAJA1 − DNAJB11 enrichment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>complex mean (BAG6, GET4, UBL4A, GET3)</td>
+<td style="text-align: right;"><strong>−0.410</strong></td>
+</tr>
+<tr class="even">
+<td>proteome mean</td>
+<td style="text-align: right;">−0.036</td>
+</tr>
+<tr class="odd">
+<td>abundance-matched null, 20,000 draws</td>
+<td style="text-align: right;">−0.074, 95 % [−0.585, +0.478]</td>
+</tr>
+<tr class="even">
+<td>two-sided <em>p</em></td>
+<td style="text-align: right;"><strong>0.165</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>No selectivity.</strong> The complex is as present on an ER-lumenal bait as on a cytosolic one, which is the signature of background rather than compartment-specific association. Per member: BAG6 −0.193, GET4 −0.085, UBL4A −0.695, GET3 −0.668.</p>
+<p>The caveat is that this is an <em>in vitro</em> reaction in lysate. Membranes are disrupted and compartment boundaries no longer confine anything, so “ER-lumenal” is a statement about DNAJB11’s provenance, not about where it can reach. The test is weaker than the same comparison would be in cells, and a null here is less informative than a positive would have been.</p>
+<h1 id="does-it-respond-to-anything-in-ga_33">4. Does it respond to anything in GA_33?</h1>
+<p>Joint model, all 12 conditions plus a BR block.</p>
+<table>
+<thead>
+<tr class="header">
+<th>contrast</th>
+<th style="text-align: right;">BAG6</th>
+<th style="text-align: right;">GET4</th>
+<th style="text-align: right;">UBL4A</th>
+<th style="text-align: right;">GET3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DNAJA1 43 vs 35 °C</td>
+<td style="text-align: right;">+0.430</td>
+<td style="text-align: right;">+1.441</td>
+<td style="text-align: right;">+0.811</td>
+<td style="text-align: right;">+2.631</td>
+</tr>
+<tr class="even">
+<td></td>
+<td style="text-align: right;"><em>pct 62, z +0.5</em></td>
+<td style="text-align: right;"><em>pct 81, z +1.4</em></td>
+<td style="text-align: right;"><em>pct 71, z +0.8</em></td>
+<td style="text-align: right;"><em>pct 89, z +2.5</em></td>
+</tr>
+<tr class="odd">
+<td>DNAJB11 43 vs 35 °C</td>
+<td style="text-align: right;">+0.968</td>
+<td style="text-align: right;">+1.716</td>
+<td style="text-align: right;">+1.430</td>
+<td style="text-align: right;">+2.588</td>
+</tr>
+<tr class="even">
+<td></td>
+<td style="text-align: right;"><em>pct 73, z +0.9</em></td>
+<td style="text-align: right;"><em>pct 83, z +1.6</em></td>
+<td style="text-align: right;"><em>pct 80, z +1.3</em></td>
+<td style="text-align: right;"><em>pct 89, z +2.4</em></td>
+</tr>
+<tr class="odd">
+<td>DNAJA1 37 vs 35 °C</td>
+<td style="text-align: right;">−0.122</td>
+<td style="text-align: right;">+0.110</td>
+<td style="text-align: right;">+0.186</td>
+<td style="text-align: right;">+0.520</td>
+</tr>
+<tr class="even">
+<td>DNAJB11 37 vs 35 °C</td>
+<td style="text-align: right;">−0.010</td>
+<td style="text-align: right;">+0.129</td>
+<td style="text-align: right;">+0.114</td>
+<td style="text-align: right;">+0.582</td>
+</tr>
+<tr class="odd">
+<td>DNAJA1 staurosporine</td>
+<td style="text-align: right;">−0.192</td>
+<td style="text-align: right;">−0.152</td>
+<td style="text-align: right;">+0.097</td>
+<td style="text-align: right;">−0.069</td>
+</tr>
+<tr class="even">
+<td>DNAJB11 staurosporine</td>
+<td style="text-align: right;">−0.137</td>
+<td style="text-align: right;">−0.275</td>
+<td style="text-align: right;">−0.144</td>
+<td style="text-align: right;">+0.041</td>
+</tr>
+</tbody>
+</table>
+<p>Every 43 °C cell above has q &lt; 0.001, <strong>and that is worth nothing</strong>: heat moves 7,026 of 9,032 proteins at q &lt; 0.05 in the DNAJA1 arm and 7,229 of 9,155 in DNAJB11. On the scale that matters — percentile and z against the proteome’s own spread — only <strong>GET3 is distinctive</strong> (89th percentile, z +2.5 in both baits). BAG6 itself reaches only the 62nd percentile in DNAJA1, which is unremarkable.</p>
+<p>So the honest statement is: the complex drifts up with heat along with most of the proteome, GET3 more than the rest, and nothing responds to staurosporine. It is <strong>not</strong> a distinctive heat responder.</p>
+<h1 id="what-this-does-to-the-lithium-result">5. What this does to the lithium result</h1>
+<p>The two findings pull in opposite directions, and that asymmetry is the point.</p>
+<table>
+<colgroup>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>lithium, FS_76</th>
+<th>heat, GA_33</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BAG6</td>
+<td>among 3 of only <strong>7 of 8,516</strong> proteins that were both monotone in dose and ≥ 0.7 log2</td>
+<td>62nd–73rd percentile</td>
+</tr>
+<tr class="even">
+<td>direction</td>
+<td>down</td>
+<td>up</td>
+</tr>
+<tr class="odd">
+<td>Mg²⁺ dependence</td>
+<td>abolished at 10× Mg²⁺</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td>how many others move</td>
+<td>almost none</td>
+<td>7,026 of 9,032</td>
+</tr>
+</tbody>
+</table>
+<p>In FS_76 this complex was genuinely exceptional. In GA_33 heat it is ordinary. <strong>The lithium response is specific in a way the heat response is not</strong>, and that survives the reciprocal check.</p>
+<p>What the check removes is any remaining reading in which HSPB1 matters. The complex is not captured by HSPB1, not by DNAJA1 and not by DNAJB11 — it is below background on all three — so the bait is almost certainly incidental to the lithium effect. The most defensible statement is now:</p>
+<blockquote>
+<p>Lithium reduces the recovery of the BAG6/GET4/UBL4A complex from lysate, Mg²⁺-competitively, in a chaperone pull-down. Nothing in these data makes that an HSPB1 phenomenon.</p>
+</blockquote>
+<h1 id="what-this-cannot-settle-and-the-experiment-that-would">6. What this cannot settle, and the experiment that would</h1>
+<p>GA_33 has no lithium arm, so this is not a replication of the lithium effect in another bait. It tests partnership and generic responsiveness only, and answers both negatively.</p>
+<p><strong>The decisive experiment is one lithium series with a DNAJ bait</strong> — DNAJA1 is the natural choice, cytosolic and already in hand — at 0.25 and 2.5 mM Mg²⁺, reading out BAG6, GET4, UBL4A and GET3. The prediction, if the reading above is right, is that lithium moves the complex there too and by a similar amount. If it does not, the effect really is bait-dependent and the HSPB1 reading comes back.</p>
+<p>Worth adding to that design, cheaply: keep the supernatant. Every statement in this document is about what came off the beads, and a complex that is <em>depleted</em> relative to input is exactly the case where the unbound pool tells you whether lithium changed binding or changed the lysate.</p>
+<h1 id="reproducing">7. Reproducing</h1>
+<pre><code>sbatch slurm/cm31.sbatch        # code/cm31_bag6_reciprocal.py -&gt; data/campaign/cm31_bag6.json</code></pre>
+<p>Job 65267565. Enrichment from the campaign targets <code>GA33_A1_enrich</code> / <code>GA33_B11_enrich</code>; GA_33 contrasts from the joint model with a BR block; the compartment null is 20,000 draws matched on input-abundance decile.</p>
+</body>
+</html>
