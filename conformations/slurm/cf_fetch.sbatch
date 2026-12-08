@@ -4,7 +4,7 @@
 #SBATCH -p kempner_cpu
 #SBATCH -c 12
 #SBATCH --mem=8G
-#SBATCH -t 0-06:00
+#SBATCH -t 0-12:00
 #SBATCH -o logs/cf_fetch_%j.log
 #SBATCH -e logs/cf_fetch_%j.log
 # Fetch the RCSB biological assemblies this project does not already have.
@@ -13,7 +13,8 @@
 # the card while this runs beside it.
 set -u
 export ESM_PROAE_ROOT=/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae
+export CONF_ROOT=$ESM_PROAE_ROOT/conformations
 cd $ESM_PROAE_ROOT
 df -h /n/netscratch | tail -1
-bash code/fetch_pdb_assemblies.sh data/conf/entries_to_fetch.txt
+bash code/fetch_pdb_assemblies.sh "${LIST:-$CONF_ROOT/work/entries_to_fetch.txt}"
 echo "CF_FETCH_EXIT=$?"

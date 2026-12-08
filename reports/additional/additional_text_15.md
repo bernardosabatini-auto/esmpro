@@ -207,10 +207,10 @@ unchanged at well under an hour. The download is the only real expense.
 (packaging), `code/cf06_figures.py`. Jobs: cf03 166858 (1 RTX), cf_fetch 147631 (no GPU), cf04 170720 (no
 GPU). Data: `data/conf/`.*
 
-![A protein that is merely flexible lies on the diagonal: its unbound structures differ from each other as much as they differ from its bound ones. The context tier is selected off the diagonal.](../figures/conf/f1_context_vs_floppy.png)
+![A protein that is merely flexible lies on the diagonal: its unbound structures differ from each other as much as they differ from its bound ones. The context tier is selected off the diagonal.](../../conformations/figures/f1_context_vs_floppy.png)
 
-![The cryo-EM confound, tested directly. Each point is one protein, scored twice on its own distance matrix: once with unbound/bound as the label, once with X-ray/cryo-EM. Above the line the partner explains more than the microscope; proteins imaged by only one method have no point.](../figures/conf/f2_method_confound.png)
+![The cryo-EM confound, tested directly. Each point is one protein, scored twice on its own distance matrix: once with unbound/bound as the label, once with X-ray/cryo-EM. Above the line the partner explains more than the microscope; proteins imaged by only one method have no point.](../../conformations/figures/f2_method_confound.png)
 
-![Hinge or refold. A large RMSD with a large rigid core is two rigid pieces moving; a large RMSD with no core is a different structure. TM-score colours the same distinction.](../figures/conf/f3_hinge_vs_refold.png)
+![Hinge or refold. A large RMSD with a large rigid core is two rigid pieces moving; a large RMSD with no core is a different structure. TM-score colours the same distinction.](../../conformations/figures/f3_hinge_vs_refold.png)
 
-![Where the 2 Å threshold cuts the distribution of all pairwise differences between two structures of the same human protein.](../figures/conf/f4_rmsd_distribution.png)
+![Where the 2 Å threshold cuts the distribution of all pairwise differences between two structures of the same human protein.](../../conformations/figures/f4_rmsd_distribution.png)

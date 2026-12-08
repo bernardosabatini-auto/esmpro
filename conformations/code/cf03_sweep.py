@@ -14,7 +14,7 @@ Positions observed in only one chain of an accession are dropped before padding:
 a pair, so they are pure padding waste. For a protein whose structures cover disjoint fragments this can
 shrink the width several-fold.
 
-Writes data/conf/chains.tsv (one row per chain) and data/conf/pairs.npz (one row per comparison, indexing
+Writes work/chains_<tag>.tsv (one row per chain) and work/pairs_<tag>.npz (one row per comparison, indexing
 into the chain table). Nothing is selected or filtered here beyond the hard minimums -- cf04 does that, so
 that the thresholds can be changed without re-running the sweep.
 """
@@ -24,11 +24,14 @@ import pandas as pd
 import torch
 
 ROOT = os.environ.get("ESM_PROAE_ROOT", "/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae")
-sys.path.insert(0, f"{ROOT}/code")
+PROJ = os.environ.get("CONF_ROOT", f"{ROOT}/conformations")
+WORK = f"{PROJ}/work"       # large intermediates, gitignored
+RESULTS = f"{PROJ}/results" # small, tracked outputs
+sys.path.insert(0, f"{PROJ}/code")
 import cf01_chains as C1
 import cf02_geom as G
 
-CONF = f"{ROOT}/data/conf"
+CONF = WORK
 MIN_SHARED = 40          # fewer shared residues than this and a superposition means nothing
 NMAX = 40                # chains per accession, stratified across context labels
 BUCKETS = (128, 256, 512, 1024, 2048, 4096, 8192, 16384)

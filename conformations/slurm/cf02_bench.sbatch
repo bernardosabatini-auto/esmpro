@@ -13,8 +13,9 @@
 set -u
 export ESM_PROAE_ROOT=/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae
 cd $ESM_PROAE_ROOT
-export PYTHONPATH=$ESM_PROAE_ROOT/code
+export CONF_ROOT=$ESM_PROAE_ROOT/conformations
+export PYTHONPATH=$CONF_ROOT/code
 PY=/n/home08/bsabatini/.conda/envs/proteinae/bin/python
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
-$PY -u code/cf02_geom.py --selftest --bench
+$PY -u $CONF_ROOT/code/cf02_geom.py --selftest --bench
 echo "CF02_BENCH_EXIT=$?"

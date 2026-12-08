@@ -15,7 +15,8 @@
 set -u
 export ESM_PROAE_ROOT=/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae
 cd $ESM_PROAE_ROOT
-export PYTHONPATH=$ESM_PROAE_ROOT/code
+export CONF_ROOT=$ESM_PROAE_ROOT/conformations
+export PYTHONPATH=$CONF_ROOT/code
 # proteinae, not dendritic_env: the RTX PRO 6000 is sm_120 (Blackwell) and dendritic_env's torch 2.5.1+cu121
 # has no kernel image for it. cf02's selftest caught that on the first launch rather than later, quietly.
 PY=/n/home08/bsabatini/.conda/envs/proteinae/bin/python
@@ -26,7 +27,7 @@ nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.used \
 SMI=$!
 trap 'kill $SMI 2>/dev/null' EXIT
 
-$PY -u code/cf03_sweep.py --entries "${ENTRIES:-data/conf/entries_cached.txt}" --tag "${TAG:-pass1}"
+$PY -u $CONF_ROOT/code/cf03_sweep.py --entries "${ENTRIES:-$CONF_ROOT/work/entries_cached.txt}" --tag "${TAG:-pass1}"
 RC=$?
 kill $SMI 2>/dev/null
 $PY - <<'EOF'

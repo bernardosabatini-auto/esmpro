@@ -20,7 +20,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.environ.get("ESM_PROAE_ROOT", "/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae")
-CONF = f"{ROOT}/data/conf"
+PROJ = os.environ.get("CONF_ROOT", f"{ROOT}/conformations")
+WORK = f"{PROJ}/work"       # large intermediates, gitignored
+RESULTS = f"{PROJ}/results" # small, tracked outputs
+CONF = WORK
 MMSEQS = os.environ.get("MMSEQS_BIN", "/n/home08/bsabatini/.conda/envs/proteinae/bin/mmseqs")
 MIN_LEN, MAX_LEN = 32, 512
 IDENT = 0.30
@@ -129,7 +132,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="pass1")
     ap.add_argument("--fasta", default=f"{CONF}/human_canonical.fasta.gz")
-    ap.add_argument("--out", default=f"{CONF}/conf_benchmark")
+    ap.add_argument("--out", default=f"{RESULTS}/conf_benchmark")
     a = ap.parse_args()
 
     ch = pd.read_csv(f"{CONF}/chains_{a.tag}.tsv", sep="\t")

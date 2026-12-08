@@ -13,12 +13,13 @@
 set -u
 export ESM_PROAE_ROOT=/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae
 cd $ESM_PROAE_ROOT
-export PYTHONPATH=$ESM_PROAE_ROOT/code
+export CONF_ROOT=$ESM_PROAE_ROOT/conformations
+export PYTHONPATH=$CONF_ROOT/code
 PY=/n/home08/bsabatini/.conda/envs/proteinae/bin/python
 TAG="${TAG:-pass1}"
-$PY -u code/cf04_select.py --tag "$TAG" \
+$PY -u $CONF_ROOT/code/cf04_select.py --tag "$TAG" \
   && echo "=== X-RAY ONLY CONTROL (the cryo-EM/bound confound) ===" \
-  && $PY -u code/cf04_select.py --tag "$TAG" --xray-only \
-  && $PY -u code/cf05_benchmark.py --tag "$TAG" \
-  && /n/home08/bsabatini/.conda/envs/dendritic_env/bin/python -u code/cf06_figures.py "$TAG"
+  && $PY -u $CONF_ROOT/code/cf04_select.py --tag "$TAG" --xray-only \
+  && $PY -u $CONF_ROOT/code/cf05_benchmark.py --tag "$TAG" \
+  && /n/home08/bsabatini/.conda/envs/dendritic_env/bin/python -u $CONF_ROOT/code/cf06_figures.py "$TAG"
 echo "CF04_EXIT=$?"

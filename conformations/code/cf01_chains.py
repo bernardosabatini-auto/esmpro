@@ -29,6 +29,9 @@ import os, sys, gzip, json, collections
 import numpy as np
 
 ROOT = os.environ.get("ESM_PROAE_ROOT", "/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae")
+PROJ = os.environ.get("CONF_ROOT", f"{ROOT}/conformations")
+WORK = f"{PROJ}/work"       # large intermediates, gitignored
+RESULTS = f"{PROJ}/results" # small, tracked outputs
 CIF = f"{ROOT}/data/external/pdb_assemblies/cif"
 
 AA3 = dict(ALA="A", ARG="R", ASN="N", ASP="D", CYS="C", GLN="Q", GLU="E", GLY="G", HIS="H", ILE="I", LEU="L",
@@ -262,11 +265,11 @@ def write_shard(rows, out):
 if __name__ == "__main__":
     import argparse, pandas as pd
     ap = argparse.ArgumentParser()
-    ap.add_argument("--entries", default=f"{ROOT}/data/conf/entries_needed.txt")
-    ap.add_argument("--accessions", default=f"{ROOT}/data/conf/human_accessions.txt")
+    ap.add_argument("--entries", default=f"{WORK}/entries_needed.txt")
+    ap.add_argument("--accessions", default=f"{WORK}/human_accessions.txt")
     ap.add_argument("--sifts", default=f"{ROOT}/data/external/sifts/pdb_chain_uniprot.tsv.gz")
-    ap.add_argument("--resolu", default=f"{ROOT}/data/conf/resolu.idx")
-    ap.add_argument("--out", default=f"{ROOT}/data/conf/smoke")
+    ap.add_argument("--resolu", default=f"{WORK}/resolu.idx")
+    ap.add_argument("--out", default=f"{WORK}/smoke")
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
 

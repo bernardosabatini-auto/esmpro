@@ -24,7 +24,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.environ.get("ESM_PROAE_ROOT", "/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae")
-CONF = f"{ROOT}/data/conf"
+PROJ = os.environ.get("CONF_ROOT", f"{ROOT}/conformations")
+WORK = f"{PROJ}/work"       # large intermediates, gitignored
+RESULTS = f"{PROJ}/results" # small, tracked outputs
+CONF = WORK
 
 # ---- filters (a pair failing any of these is not a measurement of anything)
 COV_MIN = 0.70        # shared residues / observed residues, for BOTH chains. Confound #2: a "conformational
@@ -299,6 +302,10 @@ def main():
     S = S.sort_values(["tierB_context", "F"], ascending=False)
     sfx = a.suffix or ("_xray" if a.xray_only else "")
     S.to_csv(f"{CONF}/accessions_{a.tag}{sfx}.tsv", sep="\t", index=False)
+    # the full catalogue is the real product, not just the tiers, so a compressed copy goes to
+    # results/ where it is tracked; the uncompressed one stays in work/ with the intermediates.
+    os.makedirs(RESULTS, exist_ok=True)
+    S.to_csv(f"{RESULTS}/accessions_human{sfx}.tsv.gz", sep="\t", index=False, compression="gzip")
     if not sfx:
         pr.to_csv(f"{CONF}/pairs_{a.tag}_filtered.tsv.gz", sep="\t", index=False, compression="gzip")
     tested = int(np.isfinite(S["p"].values).sum())

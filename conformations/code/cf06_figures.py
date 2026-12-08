@@ -13,8 +13,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = os.environ.get("ESM_PROAE_ROOT", "/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae")
-CONF = f"{ROOT}/data/conf"
-FIG = f"{ROOT}/reports/figures/conf"; os.makedirs(FIG, exist_ok=True)
+PROJ = os.environ.get("CONF_ROOT", f"{ROOT}/conformations")
+WORK = f"{PROJ}/work"       # large intermediates, gitignored
+RESULTS = f"{PROJ}/results" # small, tracked outputs
+CONF = WORK
+FIG = f"{PROJ}/figures"; os.makedirs(FIG, exist_ok=True)
 BLUE, ORANGE, AQUA, VIOLET = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6"
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#d8d7d2"
 plt.rcParams.update({"font.size": 8, "axes.edgecolor": INK2, "axes.labelcolor": INK,
