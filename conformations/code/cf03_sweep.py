@@ -18,7 +18,7 @@ Writes work/chains_<tag>.tsv (one row per chain) and work/pairs_<tag>.npz (one r
 into the chain table). Nothing is selected or filtered here beyond the hard minimums -- cf04 does that, so
 that the thresholds can be changed without re-running the sweep.
 """
-import os, sys, time, json, argparse, collections
+import os, sys, time, json, zlib, argparse, collections
 import numpy as np
 import pandas as pd
 import torch
@@ -148,9 +148,21 @@ class Bucket:
         self.reset()
 
 
+def acc_rng(acc, seed):
+    """A generator that depends ONLY on this accession and the seed.
+
+    It used to be one generator for the whole sweep, drawn from in accession order. That made which 40
+    chains an accession got depend on how many accessions happened to precede it, so adding other species
+    to the run silently resampled every capped human protein: 586 human accessions changed chain set and
+    41 moved in or out of the isolation tier, with no code change and no warning. Chains parsed identically
+    both times -- only the draw moved. A protein's answer must rest on its own structures and nothing else,
+    which is also what makes "ask the question in each species" mean anything.
+    """
+    return np.random.default_rng([seed, zlib.crc32(acc.encode())])
+
+
 def sweep(df, coords, dev, nmax=NMAX, seed=0):
     """All within-accession pairs, bucketed by padded width."""
-    rng = np.random.default_rng(seed)
     out = []
     buckets = {M: Bucket(M, dev, out) for M in BUCKETS}
     upos, xyz, aa, off = coords
@@ -159,7 +171,7 @@ def sweep(df, coords, dev, nmax=NMAX, seed=0):
     for ai, (acc, sub) in enumerate(df.groupby("accession", sort=False)):
         if len(sub) < 2:
             continue
-        sel = stratified_cap(sub, nmax, rng)
+        sel = stratified_cap(sub, nmax, acc_rng(acc, seed))
         sub = sub.iloc[sel]
         gi = sub.index.values
         # union of positions, keeping only those seen in >= 2 chains (a position in one chain only can

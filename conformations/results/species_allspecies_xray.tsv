@@ -1,0 +1,3735 @@
+species	n_analysed	n_tested	tierA_isolation	tierB_context	tierC_foldswitch	any_tier
+Homo sapiens	4329	705	553	26	101	596
+Escherichia coli	1328	191	143	9	43	157
+Mycobacterium tuberculosis	469	41	53	3	8	56
+Mus musculus	926	103	44	1	12	49
+Saccharomyces cerevisiae	892	73	29	2	15	40
+Thermus thermophilus	434	31	21	2	22	39
+Pseudomonas aeruginosa	445	28	37	1	3	37
+Rattus norvegicus	313	30	26	4	6	30
+Staphylococcus aureus	407	23	22	1	8	25
+Bos taurus	225	20	23	1	5	25
+Bacillus subtilis	347	35	22	0	6	22
+Arabidopsis thaliana	414	22	17	0	2	19
+(unknown)	354	6	18	0	1	18
+Deinococcus radiodurans	101	4	5	0	10	15
+Thermotoga maritima	190	14	15	0	2	15
+Salmonella typhimurium	173	12	15	0	4	15
+Sus scrofa	91	6	10	0	2	12
+Vibrio cholerae serotype O1	120	10	10	0	4	11
+Gallus gallus	112	6	10	0	3	11
+Methanocaldococcus jannaschii	110	7	10	0	1	10
+Influenza A virus	184	20	8	0	0	8
+Archaeoglobus fulgidus	91	11	8	0	0	8
+Saccharolobus solfataricus	94	9	6	2	3	7
+Mycolicibacterium smegmatis	115	6	7	0	0	7
+Haemophilus influenzae	60	6	6	1	0	7
+Plasmodium falciparum (isolate 3D7)	58	6	7	0	0	7
+Drosophila melanogaster	204	17	5	0	1	6
+Trypanosoma brucei brucei	79	0	6	0	0	6
+Enterobacteria phage T4	40	11	5	0	1	6
+Pseudomonas putida	101	5	5	0	1	6
+Acinetobacter baumannii	96	2	6	0	0	6
+Candida albicans	187	1	6	0	0	6
+Corynebacterium glutamicum	62	4	6	0	0	6
+Bacillus anthracis	58	1	5	0	2	6
+Oryctolagus cuniculus	47	2	5	1	1	5
+Synechocystis sp.	79	4	5	0	0	5
+Aquifex aeolicus	100	11	4	0	1	5
+Helicobacter pylori	135	13	5	0	1	5
+Geobacillus stearothermophilus	84	5	5	0	0	5
+Listeria monocytogenes serovar 1/2a	40	9	5	0	0	5
+Clostridium botulinum	24	3	5	1	1	5
+Thermus aquaticus	16	8	3	1	2	5
+Pyrococcus horikoshii	112	4	5	0	2	5
+Thermococcus kodakarensis	47	6	5	0	2	5
+Borreliella burgdorferi	29	4	5	0	1	5
+Bacillus cereus	58	2	5	0	1	5
+Trypanosoma cruzi	34	3	4	0	0	4
+Synechococcus elongatus	32	4	4	1	1	4
+Klebsiella pneumoniae	58	3	4	0	1	4
+Streptomyces coelicolor	60	3	4	0	0	4
+Bacteroides thetaiotaomicron	87	1	4	0	0	4
+Campylobacter jejuni subsp. jejuni serotype O:2	36	0	3	0	1	4
+Shigella flexneri	29	6	4	0	0	4
+Pyrococcus furiosus	92	10	4	0	1	4
+Lactiplantibacillus plantarum	23	0	3	0	0	3
+Caenorhabditis elegans	100	6	3	0	0	3
+Sulfurisphaera tokodaii	33	2	3	0	0	3
+Neisseria gonorrhoeae	40	3	3	0	0	3
+Equus caballus	15	1	3	0	1	3
+Enterococcus faecalis	60	2	3	0	0	3
+Legionella pneumophila subsp. pneumophila	73	9	2	0	1	3
+Severe acute respiratory syndrome coronavirus	4	1	3	0	2	3
+Severe acute respiratory syndrome coronavirus 2	10	0	3	0	0	3
+Danio rerio	62	1	3	0	0	3
+Yersinia pestis	56	2	3	0	0	3
+Nostoc sp.	49	2	3	0	0	3
+Aspergillus terreus	11	0	3	0	0	3
+Kluyveromyces lactis	21	2	3	0	0	3
+Streptococcus pneumoniae	64	0	3	0	1	3
+Zea mays	50	3	2	0	1	3
+Human herpesvirus 1	13	1	3	0	0	3
+Streptococcus pyogenes serotype M1	22	3	3	1	1	3
+Toxoplasma gondii	35	2	3	0	1	3
+Human respiratory syncytial virus A	4	3	1	1	1	2
+Pisum sativum	27	1	0	0	2	2
+White spot syndrome virus (isolate Shrimp/China/Tongan/1996)	2	0	2	0	0	2
+Allostigmatella aurantiaca	5	0	2	0	0	2
+Pyrococcus abyssi	31	5	2	0	0	2
+Bdellovibrio bacteriovorus	20	2	1	0	1	2
+Priestia megaterium	23	1	2	0	0	2
+Geobacter sulfurreducens	10	0	2	0	0	2
+Bifidobacterium longum subsp. longum	8	0	2	0	0	2
+Francisella tularensis subsp. tularensis	22	1	2	0	0	2
+Aggregatibacter actinomycetemcomitans	4	0	2	0	0	2
+Canis lupus familiaris	21	3	2	0	0	2
+Capra hircus	8	0	2	0	0	2
+Caulobacter vibrioides	38	4	1	0	1	2
+Aspergillus fumigatus	68	1	2	0	0	2
+Streptomyces lividans	6	1	2	0	0	2
+Streptococcus thermophilus	11	3	2	0	0	2
+Streptococcus pneumoniae serotype 4	62	1	2	0	0	2
+Classical swine fever virus	2	0	2	0	1	2
+Clostridium tetani	3	0	2	0	0	2
+Stenotrophomonas maltophilia	18	0	2	0	0	2
+Burkholderia thailandensis	26	1	2	0	0	2
+Campylobacter jejuni	17	0	2	0	0	2
+Cupriavidus metallidurans	7	0	2	0	0	2
+Serratia marcescens	31	1	2	0	0	2
+Caldanaerobacter subterraneus subsp. tengcongensis	16	0	2	0	1	2
+Schizosaccharomyces pombe	119	12	2	0	1	2
+Schistosoma mansoni	23	0	2	0	0	2
+Azospirillum brasilense	6	0	2	0	0	2
+Thermosynechococcus vestitus	49	2	1	0	1	2
+Escherichia phage T7	9	1	1	0	2	2
+Vibrio harveyi	11	2	2	0	0	2
+Rhizobium etli	8	0	2	0	1	2
+Comamonas testosteroni	17	0	2	0	0	2
+Neomoorella thermoacetica	7	2	1	0	2	2
+Norovirus	2	0	2	0	0	2
+Neisseria meningitidis serogroup B	35	1	2	0	0	2
+Xanthomonas campestris pv. campestris	24	1	2	0	0	2
+Lactococcus lactis subsp. cremoris	12	0	2	0	0	2
+Lactococcus lactis subsp. lactis	18	2	2	0	1	2
+Xenopus laevis	32	1	2	0	0	2
+Acinetobacter baylyi	11	1	2	0	0	2
+Methanosarcina thermophila	3	0	2	0	0	2
+Oryza sativa subsp. japonica	65	1	2	0	0	2
+Methanosarcina mazei	13	2	2	0	0	2
+Methanosarcina barkeri	6	1	2	0	0	2
+Klebsiella aerogenes	17	0	2	0	0	2
+Klebsiella pneumoniae subsp. pneumoniae	32	0	2	0	0	2
+Legionella pneumophila	22	1	2	0	0	2
+Aeropyrum pernix	28	3	2	0	0	2
+Leishmania donovani	12	0	2	0	0	2
+Escherichia coli O157:H7	49	9	2	0	0	2
+Methanococcus voltae	2	0	1	0	0	1
+Chroococcidiopsis thermalis	1	0	1	0	0	1
+Streptomyces albogriseolus	4	0	1	0	0	1
+Chloroflexus aurantiacus	8	0	1	0	0	1
+Chlorobium limicola	3	1	1	0	0	1
+Streptomyces antibioticus	9	1	1	0	0	1
+Chlamydomonas reinhardtii	39	4	1	0	0	1
+Streptomyces griseoviridis	1	0	1	0	0	1
+Chlamydia trachomatis serovar L2	6	1	1	0	0	1
+Chlamydia trachomatis serovar D	10	0	1	0	0	1
+Chlamydia trachomatis	1	0	1	0	1	1
+Catharanthus roseus	6	0	1	0	0	1
+Cauliflower mosaic virus	1	0	1	0	0	1
+Streptomyces avermitilis	16	1	1	0	0	1
+Methanococcus maripaludis	10	0	1	0	0	1
+Streptomyces avidinii	1	0	1	0	0	1
+Mesoplasma florum	1	0	1	0	0	1
+Streptomyces chartreusis	1	0	1	0	0	1
+Cereibacter sphaeroides	47	3	1	0	0	1
+Nitrosopumilus maritimus	2	0	1	0	0	1
+Streptomyces clavuligerus	21	0	1	0	0	1
+Mesorhizobium tianshanense	1	0	1	0	1	1
+Streptomyces cyanogenus	2	0	1	0	0	1
+Streptomyces hygroscopicus subsp. hygroscopicus	1	0	1	0	0	1
+Clostridium rhizosphaerae	1	0	1	0	0	1
+Novosphingobium aromaticivorans	12	0	1	0	0	1
+Clostridium symbiosum	3	0	1	0	0	1
+Maricaulis maris	1	0	1	0	0	1
+Obelia longissima	1	0	1	0	0	1
+Staphylococcus phage S phi-C	1	0	1	0	0	1
+Odinarchaeota yellowstonii	1	0	1	0	0	1
+Meleagris gallopavo	8	1	0	1	0	1
+Comamonas thiooxydans	1	0	1	0	0	1
+Magnetospirillum gryphiswaldense	4	1	1	0	0	1
+Stachybotrys chlorohalonatus	1	0	1	0	0	1
+Cordyceps militaris	1	0	1	0	0	1
+Spiroplasma melliferum	1	0	1	0	1	1
+Spinacia oleracea	28	1	1	0	0	1
+Corynebacterium ammoniagenes	3	0	1	0	0	1
+Corynebacterium diphtheriae	14	1	1	1	1	1
+Omphalotus olearius	1	0	1	0	0	1
+Streptococcus suis	10	0	1	0	0	1
+Chrysiogenes arsenatis	1	0	1	0	0	1
+Streptomyces hygroscopicus subsp. limoneus	1	0	1	0	0	1
+Citrobacter freundii	9	0	1	0	0	1
+Streptococcus pyogenes phage H4489A	1	0	1	0	0	1
+Streptococcus pyogenes	22	2	1	0	0	1
+Melanotaenia fluviatilis	1	0	1	0	0	1
+Nostoc ellipsosporum	1	0	1	0	1	1
+Medicago truncatula	22	0	1	0	0	1
+Cloacimonas acidaminovorans	2	0	1	0	0	1
+Streptococcus mutans serotype c	20	0	1	0	0	1
+Streptococcus gordonii	9	0	1	0	0	1
+Streptococcus dysgalactiae	1	1	1	0	0	1
+Norovirus Hu/GII.4/Sydney/NSW0514/2012/AU	2	0	1	0	0	1
+Streptococcus agalactiae	11	1	1	0	1	1
+Clostridium perfringens	39	4	1	0	0	1
+Mediterraneibacter gnavus	9	0	1	0	0	1
+Streptosporangium roseum	1	0	1	0	0	1
+Stutzerimonas stutzeri	20	0	1	0	0	1
+Microbacterium arborescens	1	0	1	0	0	1
+Microbacterium maritypicum	1	0	1	0	0	1
+Microcystis aeruginosa	2	0	1	0	0	1
+Suid herpesvirus 1	5	0	1	0	0	1
+Micromonospora rosaria	1	0	1	0	0	1
+Sulfolobus acidocaldarius	20	2	1	0	0	1
+Bordetella pertussis	20	1	1	0	0	1
+Bordetella bronchiseptica	10	0	1	0	0	1
+Myxococcus xanthus	21	1	1	0	0	1
+Micromonospora viridifaciens	1	0	1	0	0	1
+Blastomyces gilchristii	2	0	1	0	0	1
+Blastocystis sp. subtype 1	1	0	1	0	0	1
+Methanopyrus kandleri	6	1	1	0	1	1
+Synechococcus sp.	7	0	1	0	0	1
+Monkeypox virus	11	2	1	0	0	1
+Mycolicibacterium hassiacum	5	0	1	0	0	1
+Bifidobacterium bifidum	7	0	1	0	0	1
+Bifidobacterium adolescentis	4	0	1	0	0	1
+Mycobacterium phage D29	1	0	1	0	0	1
+Tannerella forsythia	8	0	1	0	0	1
+Bacteroides xylanisolvens	2	1	0	1	1	1
+Mycetohabitans rhizoxinica	2	0	1	0	0	1
+Bacteroides fragilis	20	0	1	0	0	1
+Thermobifida fusca	22	0	1	0	0	1
+Murid herpesvirus 4	4	1	1	0	1	1
+Bacillus stercoris	1	0	1	0	0	1
+Thermochromatium tepidum	8	0	0	0	1	1
+Thermococcus gorgonarius	1	1	1	0	0	1
+Mytilus edulis	1	0	1	0	0	1
+Streptomyces kanamyceticus	3	0	1	0	0	1
+Cannabis sativa	4	0	1	0	0	1
+Nitrosomonas europaea	11	0	1	0	0	1
+Streptomyces lavendulae	7	0	1	0	0	1
+Streptomyces lavendulae subsp. lavendulae	4	0	1	0	0	1
+Streptomyces lincolnensis	2	0	1	0	0	1
+Magnetococcus marinus	4	0	1	0	0	1
+Methanosarcina acetivorans	12	1	1	0	0	1
+Candida boidinii	2	0	1	0	0	1
+Canavalia ensiformis	5	1	1	0	0	1
+Nitratireductor indicus C115	1	0	1	0	0	1
+Camelus dromedarius	3	0	1	0	0	1
+Streptomyces purpurascens	2	0	1	0	0	1
+Streptomyces racemochromogenes	1	0	1	0	0	1
+Neisseria wadsworthii 9715	1	0	1	0	0	1
+New Jersey polyomavirus-2013	1	0	1	0	0	1
+Burkholderia sp. DNT	1	0	1	0	0	1
+Burkholderia pseudomallei	48	3	1	0	0	1
+Burkholderia lata	5	0	1	0	1	1
+Brucella melitensis biotype 1	10	0	1	0	1	1
+Brucella abortus	24	1	1	0	0	1
+Brevundimonas diminuta	6	0	1	0	0	1
+Brevibacillus parabrevis	2	0	1	0	1	1
+Bradyrhizobium diazoefficiens	18	1	1	0	0	1
+Neurospora crassa	20	1	1	0	0	1
+Streptomyces verticillus	2	0	1	0	0	1
+Bovine papillomavirus type 1	2	1	1	0	0	1
+Streptomyces xiamenensis	2	0	1	0	0	1
+Streptomyces xinghaiensis	2	0	1	0	0	1
+Streptomyces yokosukanensis	1	0	1	0	0	1
+Niallia circulans	14	0	1	0	0	1
+Pseudomonas fluorescens	47	2	1	0	0	1
+Haemophilus parainfluenzae	1	1	1	0	1	1
+Haemophilus parahaemolyticus	1	1	0	1	0	1
+Lacticaseibacillus rhamnosus	9	0	1	0	0	1
+Pseudomonas phage phi12	2	0	1	0	0	1
+Paucimonas lemoignei	1	0	1	0	0	1
+Pseudomonas savastanoi pv. phaseolicola	3	0	1	0	0	1
+Pseudomonas sp. MIS38	1	0	1	0	0	1
+Pseudomonas syringae pv. actinidiae	2	1	1	0	1	1
+Gibberella zeae	8	0	1	0	0	1
+Pseudonocardia autotrophica	1	0	1	0	0	1
+Pasteurella multocida	6	0	1	0	0	1
+Geobacter metallireducens	8	0	1	0	0	1
+Pseudoxanthomonas mexicana	2	0	1	0	0	1
+Psophocarpus tetragonolobus	3	1	1	0	0	1
+Oncorhynchus keta	2	0	1	0	0	1
+Lactococcus phage p2	2	1	0	1	0	1
+Paramagnetospirillum magnetotacticum	1	0	1	0	0	1
+Paramagnetospirillum magneticum	2	0	1	0	0	1
+Ralstonia pickettii	6	0	1	0	0	1
+Foot-and-mouth disease virus serotype O	2	0	1	0	0	1
+Lassa virus	4	1	1	0	0	1
+Flavobacterium johnsoniae	6	0	1	0	0	1
+Renilla reniformis	2	2	1	0	0	1
+Reovirus type 3	4	2	1	0	0	1
+Paracoccus pantotrophus	2	0	1	0	0	1
+Faecalibacterium duncaniae	2	0	1	0	0	1
+Rhizobium meliloti	30	0	1	0	0	1
+Euprosthenops australis	1	0	1	0	0	1
+Rhodobacter capsulatus	19	1	1	0	0	1
+Paracoccus denitrificans	26	1	1	0	0	1
+Pasteurella dagmatis	1	0	1	0	0	1
+Phocaeicola plebeius	4	0	1	0	0	1
+Influenza B virus	16	2	1	0	0	1
+Phaedon cochleariae	1	0	1	0	0	1
+Photinus pyralis	2	0	1	0	0	1
+Physalis mottle virus	1	1	1	0	0	1
+Hydrogenobacter thermophilus	7	1	1	0	1	1
+Petroselinum crispum	1	0	1	0	0	1
+Picosynechococcus sp.	4	0	1	0	0	1
+Kitasatospora setae	5	0	1	0	0	1
+Human parainfluenza 3 virus	2	0	1	0	0	1
+Human papillomavirus type 16	2	0	0	0	1	1
+Plasmodium falciparum	28	2	1	0	0	1
+Human immunodeficiency virus type 1 group M subtype B (isolate HXB2)	3	1	1	0	1	1
+Klebsiella oxytoca	7	0	1	0	0	1
+Human immunodeficiency virus type 1 group M subtype B (isolate BH10)	4	1	1	0	1	1
+Haliotis rufescens	2	1	1	0	0	1
+Plasmodium falciparum (isolate HB3)	4	0	1	0	0	1
+Plasmodium falciparum (isolate NF54)	2	0	1	0	0	1
+Human cytomegalovirus	15	1	1	0	0	1
+Human adenovirus C serotype 5	3	0	1	0	0	1
+Penicillium chrysogenum	4	0	1	0	0	1
+Porphyromonas gingivalis	23	2	1	0	0	1
+Kutzneria viridogrisea DSM 43870	2	0	1	0	0	1
+Hepatitis C virus genotype 2a (isolate JFH-1)	1	1	1	0	0	1
+Proteus hauseri	1	1	0	1	0	1
+Hepatitis C virus genotype 1b (isolate Con1)	1	0	1	0	0	1
+Hepatitis B virus genotype D subtype adw (isolate United Kingdom/adyw/1979)	1	0	1	0	0	1
+Hepatitis B virus	2	0	1	0	0	1
+Pseudoalteromonas rubra	2	1	1	0	0	1
+Lachancea kluyveri	2	0	1	0	0	1
+Halobacterium salinarum	9	1	1	0	0	1
+Human immunodeficiency virus type 1	61	3	1	0	0	1
+Saccharopolyspora spinosa	4	0	1	0	0	1
+Listeria innocua serovar 6a	7	0	1	0	1	1
+Salmonella phage P22	7	1	1	0	0	1
+Oxynema acuminatum PCC 6304	1	0	1	0	0	1
+Dictyostelium discoideum	27	1	1	0	0	1
+Dickeya chrysanthemi	9	0	1	0	0	1
+Satellite tobacco mosaic virus	1	1	1	0	0	1
+Dianlovirus menglaense	2	0	1	0	0	1
+Schistosoma japonicum	5	1	1	0	1	1
+Lithobates pipiens	2	0	1	0	0	1
+Ovis aries	17	2	1	0	0	1
+Dengue virus type 4	5	1	1	0	0	1
+Dengue virus type 2	7	1	1	0	0	1
+Ostreococcus tauri	1	0	1	0	0	1
+Lodderomyces parapsilosis	8	0	1	0	0	1
+Escherichia phage lambda	14	6	1	0	1	1
+Lolium perenne	1	0	1	0	0	1
+Lymphocytic choriomeningitis virus	3	0	1	0	0	1
+Lyngbya majuscula	4	0	1	0	0	1
+Lysinibacillus composti	1	0	1	0	0	1
+Shewanella oneidensis	32	3	1	0	0	1
+Oplophorus gracilirostris	1	0	1	0	0	1
+Cyanidioschyzon merolae	4	0	1	0	0	1
+Cutaneotrichosporon cutaneum	1	0	1	0	0	1
+Cupriavidus pinatubonensis	3	0	1	0	0	1
+Cupriavidus necator	16	1	1	0	0	1
+Solanum lycopersicum	16	1	1	0	0	1
+Sordaria araneosa	1	0	1	0	0	1
+Crotalus atrox	4	0	1	0	0	1
+Cricetulus griseus	4	2	1	0	1	1
+Corynephage beta	1	0	1	0	1	1
+Serratia sp.	3	0	1	0	0	1
+Escherichia phage RB69	6	1	0	1	0	1
+Escherichia phage P2	2	0	1	0	0	1
+Escherichia phage P1	4	2	1	0	0	1
+Escherichia phage 186	2	1	1	0	1	1
+Escherichia coli O83:H1	1	0	1	0	0	1
+Escherichia coli O6:H1	13	0	1	0	0	1
+Leishmania major	9	0	1	0	0	1
+Escherichia coli O139:H28	7	0	0	0	1	1
+Escherichia coli O127:H6	8	0	1	0	1	1
+Rhodopseudomonas palustris	27	1	1	0	0	1
+Leishmania mexicana	11	0	1	0	0	1
+Erwinia tracheiphila	1	0	1	0	0	1
+Ricinus communis	3	1	1	0	0	1
+Eremothecium gossypii	4	0	1	0	0	1
+Leisingera caerulea	1	0	1	0	0	1
+Saccharopolyspora erythraea	11	1	1	0	0	1
+Epstein-Barr virus	15	3	1	0	0	1
+Roseiflexus castenholzii	4	0	1	0	0	1
+Enterococcus faecium	21	0	1	0	0	1
+Parabacteroides distasonis	2	0	1	0	0	1
+Enterococcus casseliflavus	2	0	1	0	0	1
+Rous sarcoma virus subgroup B	1	0	1	0	0	1
+Rous sarcoma virus subgroup C	2	0	1	0	0	1
+Papaver somniferum	5	0	1	0	0	1
+Ruegeria lacuscaerulensis	2	0	1	0	0	1
+Ruegeria pomeroyi	7	0	1	0	0	1
+Enterobacteria phage HK620	2	0	1	0	0	1
+Enterobacter cloacae subsp. cloacae	4	0	1	0	0	1
+Saccharolobus shibatae	16	1	1	0	0	1
+Ligilactobacillus ruminis ATCC 25644	1	0	1	0	0	1
+Limosilactobacillus fermentum	1	0	1	0	0	1
+Equine arteritis virus	1	0	1	0	0	1
+Agaricus bisporus	4	1	1	0	0	1
+Aedes aegypti	15	0	1	0	0	1
+Aspergillus nidulans	15	1	1	0	0	1
+Aspergillus niger	24	0	1	0	0	1
+Amycolatopsis keratiniphila	1	0	1	0	0	1
+Thermomyces lanuginosus	1	0	1	0	0	1
+Aspergillus novofumigatus	2	0	1	0	0	1
+Vaucheria frigida	1	0	1	0	0	1
+Vibrio sp. DAT722	1	0	1	0	0	1
+Xenopus tropicalis	14	2	1	0	1	1
+Trichomonas vaginalis	22	0	1	0	0	1
+Thogoto virus (isolate SiAr 126)	3	0	1	0	0	1
+human metapneumovirus	5	1	1	0	1	1
+Achromobacter denitrificans	2	1	1	0	1	1
+Achromobacter cycloclastes	3	0	1	0	0	1
+Xanthomonas oryzae pv. oryzae	9	0	1	0	0	1
+Aspergillus sp	1	0	1	0	0	1
+Apis mellifera	8	0	1	0	0	1
+Bacillus phage phi29	11	2	1	0	0	1
+Thiomonas intermedia	1	0	1	0	0	1
+African swine fever virus	17	1	1	0	0	1
+Aspergillus oryzae	25	0	1	0	0	1
+BK polyomavirus	1	0	1	0	0	1
+Agrobacterium tumefaciens	14	0	1	0	0	1
+Yersinia enterocolitica	13	0	1	0	0	1
+Aspergillus carbonarius	1	0	1	0	0	1
+Bacillus caldotenax	1	1	1	0	0	1
+Thermosulfidibacter takaii	1	0	1	0	0	1
+Yersinia frederiksenii	1	0	1	0	0	1
+[Leptolyngbya] sp. JSC-1	1	0	1	0	0	1
+Agrobacterium fabrum	43	1	1	0	0	1
+Thermus caliditerrae	1	0	1	0	0	1
+Bacillus phage SP01	1	0	1	0	0	1
+Ureaplasma parvum serovar 3	3	0	1	0	0	1
+Bacillus paralicheniformis	1	0	1	0	0	1
+Yersinia pseudotuberculosis serotype O:3	3	1	1	0	0	1
+Trypanosoma brucei	8	0	1	0	0	1
+Vibrio vulnificus	24	0	1	0	0	1
+Thosea asigna virus	1	1	1	0	0	1
+Thermus oshimai JL-2	1	1	0	0	1	1
+Bacillus phage SF6	1	0	1	0	1	1
+Zaire ebolavirus	10	4	1	1	0	1
+Alkalilimnicola ehrlichii	1	0	1	0	0	1
+Akkermansia muciniphila	15	0	1	0	0	1
+Alicyclobacillus acidocaldarius subsp. acidocaldarius	6	0	1	0	0	1
+uncultured Acidihalobacter sp	1	0	1	0	0	1
+Aeromonas hydrophila	6	0	1	0	0	1
+Trichoderma viride	1	0	1	0	0	1
+Avena sativa	2	0	1	0	0	1
+Actinia fragacea	1	0	1	0	0	1
+Aeromonas caviae	3	0	1	0	0	1
+Vibrio fluvialis	1	0	1	0	0	1
+Autographa californica nuclear polyhedrosis virus	5	1	1	0	0	1
+Alcaligenes sp. AL3007	1	0	1	0	0	1
+Aeromonas hydrophila subsp. hydrophila	7	0	1	0	0	1
+Treponema denticola	13	0	1	0	0	1
+Sarocladium schorii	1	0	1	0	0	1
+Anemonia sulcata	1	0	1	0	0	1
+Zymomonas mobilis subsp. mobilis	11	1	1	0	0	1
+Aerococcus viridans	2	0	1	0	0	1
+Plesiocystis pacifica SIR-1	1	0	0	0	0	0
+Pochonia chlamydosporia 170	1	0	0	0	0	0
+Plesiomonas shigelloides	1	0	0	0	0	0
+Plesiomonas shigelloides 302-73	1	0	0	0	0	0
+Pleurocybella porrigens	1	0	0	0	0	0
+Pleurotus eryngii	3	0	0	0	0	0
+Pleurotus ostreatus	5	0	0	0	0	0
+Prochlorococcus marinus	2	0	0	0	0	0
+Plexaura homomalla	1	0	0	0	0	0
+Plodia interpunctella	1	0	0	0	0	0
+Plutella xylostella	1	0	0	0	0	0
+Pneumocystis carinii	2	0	0	0	0	0
+Waddlia chondrophila	1	0	0	0	0	0
+Priestia aryabhattai	1	0	0	0	0	0
+Plasmodium falciparum (isolate FC27 / Papua New Guinea)	1	1	0	0	0	0
+Plasmodium falciparum (isolate FCR-3 / Gambia)	2	0	0	0	0	0
+West Nile virus	2	0	0	0	0	0
+Prolixibacter bellariivorans	1	0	0	0	0	0
+Prodigiosinella confusarubida	5	0	0	0	0	0
+Wesselsbron virus	1	0	0	0	0	0
+Plasmodium falciparum (isolate K1 / Thailand)	4	0	0	0	0	0
+Wenyingzhuangia fucanilytica	5	0	0	0	0	0
+Prochloron didemni	2	0	0	0	0	0
+Prochlorococcus marinus str. MIT 9302	1	0	0	0	0	0
+Plasmodium falciparum (isolate Palo Alto / Uganda)	1	0	0	0	0	0
+Weissella viridescens	1	1	0	0	0	0
+Plasmodium knowlesi	1	0	0	0	0	0
+Plasmodium vivax	20	1	0	0	0	0
+Plasmodium yoelii yoelii	1	0	0	0	0	0
+Platypodium elegans	1	0	0	0	0	0
+Prochlorococcus marinus subsp. pastoris	2	0	0	0	0	0
+Weissella paramesenteroides ATCC 33313	1	0	0	0	0	0
+Podocnemis unifilis	2	0	0	0	0	0
+Prochlorococcus phage P-SSM2	1	0	0	0	0	0
+Polybetes pythagoricus	1	0	0	0	0	0
+Polygonatum cyrtonema	1	0	0	0	0	0
+Polysiphonia urceolata	1	0	0	0	0	0
+Pomacea maculata	1	0	0	0	0	0
+Pongo pygmaeus	1	0	0	0	0	0
+Porcine circovirus 2	2	0	0	0	0	0
+Pontastacus leptodactylus	1	0	0	0	0	0
+Pontellina plumata	1	0	0	0	0	0
+Prescottella soli	1	0	0	0	0	0
+Populus trichocarpa x Populus deltoides	1	0	0	0	0	0
+Populus trichocarpa	7	0	0	0	0	0
+Populus tremuloides	1	0	0	0	0	0
+Populus tremula x Populus tremuloides	3	0	0	0	0	0
+Populus tremula	1	0	0	0	0	0
+Populus canescens	1	0	0	0	0	0
+Populus jackii	1	0	0	0	0	0
+Populus nigra	2	0	0	0	0	0
+Populus tomentosa	1	0	0	0	0	0
+Porcine adenovirus B serotype 4	1	0	0	0	0	0
+Podophyllum peltatum	1	0	0	0	0	0
+Prevotella intermedia	1	0	0	0	0	0
+Podospora anserina	5	0	0	0	0	0
+Waitea arvalis	1	0	0	0	0	0
+Polaromonas naphthalenivorans	1	0	0	0	0	0
+Polaromonas sp.	3	0	0	0	0	0
+Poliovirus 1	1	0	0	0	0	0
+Porphyromonas endodontalis	1	0	0	0	0	0
+Porcine coronavirus HKU15	1	0	0	0	0	0
+Porcine transmissible gastroenteritis coronavirus	2	0	0	0	0	0
+Porcine torovirus	1	0	0	0	0	0
+Poliovirus type 1	1	1	0	0	0	0
+Porcine reproductive and respiratory syndrome virus	3	0	0	0	0	0
+Weissella ceti	1	0	0	0	0	0
+Polyandrocarpa misakiensis	1	0	0	0	0	0
+Porcine hemagglutinating encephalomyelitis virus	1	0	0	0	0	0
+Porcine epidemic diarrhea virus	6	0	0	0	0	0
+Porcine deltacoronavirus	2	0	0	0	0	0
+Porphyridium purpureum	2	0	0	0	0	0
+Phaeodactylum tricornutum	5	0	0	0	0	0
+Phaffia rhodozyma	1	0	0	0	0	0
+Phanerodontia chrysosporium	19	0	0	0	0	0
+Phascolopsis gouldii	1	0	0	0	0	0
+Phaseolus vulgaris	8	0	0	0	0	0
+Phasianus colchicus colchicus	1	0	0	0	0	0
+Phlebotomus duboscqi	1	0	0	0	0	0
+Phleum pratense	6	0	0	0	0	0
+Phocaeicola paurosaccharolyticus	1	0	0	0	0	0
+Wolbachia sp. subsp. Brugia malayi	1	0	0	0	0	0
+Phocaeicola salanitronis	1	0	0	0	0	0
+Planktothrix rubescens CCAP 1459/22	1	0	0	0	0	0
+Wolbachia endosymbiont of Culex pipiens	1	0	0	0	0	0
+Pholiota squarrosa	2	0	0	0	0	0
+Phoma	1	0	0	0	0	0
+Phormidium lapideum	1	0	0	0	0	0
+Phormidium rubidum A09DM	2	0	0	0	0	0
+Wisteria floribunda	1	0	0	0	0	0
+Photobacterium angustum	1	0	0	0	0	0
+Photobacterium damselae	1	0	0	0	0	0
+Photobacterium kishitanii	1	0	0	0	0	0
+Photobacterium leiognathi	2	0	0	0	0	0
+Photobacterium phosphoreum	1	0	0	0	0	0
+Phocaeicola vulgatus	7	0	0	0	0	0
+Xanthobacter versatilis	8	0	0	0	0	0
+Penicillium sp	1	0	0	0	0	0
+Penicillium terrenum	1	0	0	0	0	0
+Peniophora sp.	1	0	0	0	0	0
+Pentadiplandra brazzeana	1	0	0	0	0	0
+Xanthobacter autotrophicus	2	0	0	0	0	0
+Peptacetobacter hiranonis	1	0	0	0	0	0
+Peptostreptococcus anaerobius	1	0	0	0	0	0
+Wuhan spiny eel influenza virus	1	0	0	0	0	0
+Perca flavescens	2	0	0	0	0	0
+Wuhan asiatic toad influenza virus	1	0	0	0	0	0
+Wolinella succinogenes	7	0	0	0	0	0
+Perinereis brevicirris	1	0	0	0	0	0
+Persephonella marina	2	0	0	0	0	0
+Persicaria hydropiper	1	0	0	0	0	0
+Persicaria tinctoria	1	0	0	0	0	0
+Persicobacter sp. CCB-QB2	1	0	0	0	0	0
+Pestivirus strain D32/00_HoBi	1	0	0	0	0	0
+Peterkaempfera bronchialis	1	0	0	0	0	0
+Petromyzon marinus	5	0	0	0	0	0
+Woodchuck hepatitis B virus (isolate 1)	1	0	0	0	0	0
+Petrotoga mobilis	1	0	0	0	0	0
+Petunia hybrida	3	0	0	0	0	0
+Phacoides pectinatus	3	1	0	0	0	0
+Peribacillus saganii	1	0	0	0	0	0
+Piromyces finnis	1	0	0	0	0	0
+Piromyces rhizinflatus	1	0	0	0	0	0
+Piromyces sp.	1	0	0	0	0	0
+Whitewater Arroyo mammarenavirus (isolate Rat/United States/AV 9310135/1995)	1	0	0	0	0	0
+White-tufted-ear marmoset simian foamy virus	1	0	0	0	0	0
+Placopecten magellanicus	4	0	0	0	0	0
+Planctopirus limnophila	2	0	0	0	0	0
+Planktothricoides raciborskii FACHB-1370	1	1	0	0	0	0
+Planktothrix agardhii	2	0	0	0	0	0
+Planktothrix agardhii NIES-596	1	0	0	0	0	0
+Planktothrix paucivesiculata PCC 9631	1	0	0	0	0	0
+Photobacterium profundum	2	0	0	0	0	0
+Planobispora rosea	1	0	0	0	0	0
+Planococcus halocryophilus	1	0	0	0	0	0
+Planomicrobium okeanokoites	1	0	0	0	0	0
+Planomonospora sp	1	0	0	0	0	0
+Plantago major	1	0	0	0	0	0
+Plasmodium berghei	4	1	0	0	0	0
+White bream virus (isolate Blicca bjoerkna L./Germany/DF24/00)	1	0	0	0	0	0
+Whispovirus xiabaidian	1	0	0	0	0	0
+Plasmodium falciparum (isolate CDC / Honduras)	1	1	0	0	0	0
+Wheat dwarf virus (isolate Sweden)	1	0	0	0	0	0
+Plasmodium falciparum (isolate Camp / Malaysia)	1	0	0	0	0	0
+Promethearchaeum syntrophicum	3	0	0	0	0	0
+Photobacterium sp. J15(2011)	1	0	0	0	0	0
+Photorhabdus asymbiotica subsp. asymbiotica	2	0	0	0	0	0
+Photorhabdus laumondii subsp. laumondii	15	0	0	0	0	0
+Photorhabdus luminescens	5	0	0	0	0	0
+Phrixothrix hirtus	1	0	0	0	0	0
+Phyla dulcis	1	0	0	0	0	0
+Physcomitrium patens	8	1	0	0	0	0
+Physeter macrocephalus	1	0	0	0	0	0
+Phytolacca americana	5	0	0	0	0	0
+Phytolacca dioica	2	0	0	0	0	0
+Winmispira thermophila	3	0	0	0	0	0
+Piromyces equi	1	0	0	0	0	0
+Phytophthora cinnamomi	1	0	0	0	0	0
+Phytophthora cryptogea	1	0	0	0	0	0
+Phytophthora infestans	1	0	0	0	0	0
+Phytophthora sojae	1	0	0	0	0	0
+Picea abies	1	0	0	0	0	0
+Pichia angusta	4	0	0	0	0	0
+Williopsis saturnus	1	0	0	0	0	0
+Picrophilus torridus	1	0	0	0	0	0
+Pieris brassicae	1	0	0	0	0	0
+Pieris rapae	1	0	0	0	0	0
+Williopsis jadinii	2	1	0	0	0	0
+Pinus sylvestris	1	0	0	0	0	0
+Phytophthora capsici	1	0	0	0	0	0
+Pseudooceanicola atlanticus	1	0	0	0	0	0
+Pseudooceanicola lipolyticus	1	1	0	0	0	0
+Pseudopedobacter saltans	3	0	0	0	0	0
+Pseudophaeobacter arcticus	1	0	0	0	0	0
+Vibrio splendidus	3	0	0	0	0	0
+Pseudoplectania nigrella	1	0	0	0	0	0
+Pseudorhizobium banfieldiae	4	0	0	0	0	0
+Pseudothermotoga thermarum DSM 5069	1	0	0	0	0	0
+Pseudovibrio brasiliensis	1	0	0	0	0	0
+Vibrio sp. PA-44	1	0	0	0	0	0
+Psilocybe cubensis	3	0	0	0	0	0
+Vreelandella halophila	1	0	0	0	0	0
+Psychrobacter arcticus	4	1	0	0	0	0
+Psychrobacter cryohalolentis	4	0	0	0	0	0
+Psychrobacter sp. B6	1	0	0	0	0	0
+Psychromonas ingrahamii	2	0	0	0	0	0
+Pteria penguin	2	2	0	0	0	0
+Pteris ryukyuensis	1	0	0	0	0	0
+Pterocarpus angolensis	1	0	0	0	0	0
+Pteropus alecto	2	0	0	0	0	0
+Puccinia striiformis	1	0	0	0	0	0
+Vibrio sp.	1	0	0	0	0	0
+Pueraria montana var. lobata	1	0	0	0	0	0
+Punavirus P1	1	0	0	0	0	0
+Vibrio sp. G15-21	1	0	0	0	0	0
+Pseudomonas sp.	28	1	0	0	0	0
+Pseudomonas sp. 'TAC II 18'	2	0	0	0	0	0
+Pseudomonas sp. 130	1	0	0	0	0	0
+Pseudomonas sp. 19-rlim	1	0	0	0	0	0
+Pseudomonas sp. ECU1011	1	0	0	0	0	0
+Pseudomonas sp. GK16	1	0	0	0	0	0
+Pseudomonas sp. MC1	1	0	0	0	0	0
+Vicugna pacos	1	1	0	0	0	0
+Pseudomonas sp. OX1	3	0	0	0	0	0
+Pseudomonas syringae	4	0	0	0	0	0
+Vibrionales bacterium	1	0	0	0	0	0
+Pseudonocardia thermophila	3	0	0	0	0	0
+Pseudomonas syringae pv. avii	1	0	0	0	0	0
+Pseudomonas syringae pv. maculicola	1	0	0	0	0	0
+Pseudomonas syringae pv. maculicola str. ES4326	2	0	0	0	0	0
+Pseudomonas syringae pv. syringae	3	0	0	0	0	0
+Pseudomonas syringae pv. tomato	8	0	0	0	0	0
+Pseudomonas taiwanensis	1	0	0	0	0	0
+Pseudomonas tructae	1	1	0	0	0	0
+Pseudomonas veronii	2	0	0	0	0	0
+Pseudomonas viridiflava	1	0	0	0	0	0
+Pseudonaja textilis	1	0	0	0	0	0
+Pseudonaja textilis textilis	1	1	0	0	0	0
+Vibrio variabilis	1	0	0	0	0	0
+Pseudomonas syringae pv. aptata	1	0	0	0	0	0
+Ralstonia solanacearum K60	1	0	0	0	0	0
+Ralstonia sp	1	0	0	0	0	0
+Vibrio phage ICP1_2011_A	4	0	0	0	0	0
+Ralstonia sp. 4506	1	0	0	0	0	0
+Ralstonia sp. A-471	1	0	0	0	0	0
+Ralstonia sp. DSMZ 6428	1	0	0	0	0	0
+Ralstonia sp. E2	1	0	0	0	0	0
+Ramazzottius varieornatus	5	0	0	0	0	0
+Rasamsonia emersonii	1	0	0	0	0	0
+Rat coronavirus	1	0	0	0	0	0
+Vibrio parahaemolyticus serotype O3:K6	15	4	0	0	0	0
+Purpureocillium lilacinum	1	0	0	0	0	0
+Ravinvirus N15	1	1	0	0	0	0
+Recombinant Hepatitis C virus HK6a/JFH-1	1	1	0	0	0	0
+Recombinant vesicular stomatitis Indiana virus rVSV-G/GFP	1	0	0	0	0	0
+Vibrio parahaemolyticus	7	0	0	0	0	0
+Renibacterium salmoninarum	1	0	0	0	0	0
+Renilla muelleri	1	0	0	0	0	0
+Vibrio nigripulchritudo	1	0	0	0	0	0
+Reovirus type 1	3	1	0	0	0	0
+Vibrio metschnikovii	1	0	0	0	0	0
+Respiratory syncytial virus	1	0	0	0	0	0
+Reston ebolavirus	1	0	0	0	0	0
+Rhesus cytomegalovirus	1	0	0	0	0	0
+Rauvolfia serpentina	5	0	0	0	0	0
+Puumala virus	1	0	0	0	0	0
+Pygoscelis papua	1	0	0	0	0	0
+Pyrenochaetopsis sp	1	0	0	0	0	0
+Pyrenophora teres f. teres	1	0	0	0	0	0
+Pyrenophora tritici-repentis	1	0	0	0	0	0
+Pyricularia grisea	1	0	0	0	0	0
+Pyricularia oryzae	17	0	0	0	0	0
+Pyrobaculum aerophilum	13	0	0	0	0	0
+Pyrobaculum calidifontis	7	0	0	0	0	0
+Pyrobaculum ferrireducens	1	0	0	0	0	0
+Pyrobaculum neutrophilum	2	0	0	0	0	0
+Ralstonia solanacearum	3	0	0	0	0	0
+Vibrio rotiferianus	1	0	0	0	0	0
+Pyrococcus furiosus COM1	2	0	0	0	0	0
+Vibrio proteolyticus NBRC 13287	1	0	0	0	0	0
+Pyrococcus woesei	3	1	0	0	0	0
+Pyropia yezoensis	1	0	0	0	0	0
+Pythium aphanidermatum	1	0	0	0	0	0
+Vibrio proteolyticus	2	0	0	0	0	0
+Rabbit hemorrhagic disease virus	4	0	0	0	0	0
+Rabies virus	3	0	0	0	0	0
+Radianthus crispa	1	0	0	0	0	0
+Ralstonia nicotianae	4	0	0	0	0	0
+Vibrio phage phiVC8	1	0	0	0	0	0
+Vibrio sp	1	0	0	0	0	0
+Pseudechis porphyriacus	1	0	0	0	0	0
+Pseudideonella sakaiensis	3	0	0	0	0	0
+Volvariella volvacea	1	0	0	0	0	0
+Pseudo-nitzschia multiseries	2	0	0	0	0	0
+Pseudoalteromonas carrageenovora	1	0	0	0	0	0
+Pseudoalteromonas carrageenovora IAM 12662	5	0	0	0	0	0
+Pseudoalteromonas distincta	1	0	0	0	0	0
+Pseudoalteromonas fuliginea	4	0	0	0	0	0
+Pseudoalteromonas haloplanktis	3	0	0	0	0	0
+Pseudoalteromonas issachenkonii	1	0	0	0	0	0
+Pseudoalteromonas lipolytica	1	0	0	0	0	0
+Pseudomonas sp	7	0	0	0	0	0
+Pseudoalteromonas luteoviolacea DSM 6061	1	0	0	0	0	0
+Pseudoalteromonas phage PM2	2	0	0	0	0	0
+Vitreoscilla stercoraria	1	0	0	0	0	0
+Pseudoalteromonas sp.	1	0	0	0	0	0
+Pseudoalteromonas sp. AS-11	1	0	0	0	0	0
+Pseudoalteromonas sp. BB1	1	0	0	0	0	0
+Pseudoalteromonas sp. K8	1	0	0	0	0	0
+Pseudoalteromonas sp. SM0524	1	0	0	0	0	0
+Pseudoalteromonas tetraodonis GFC	1	0	0	0	0	0
+Pseudoalteromonas translucida	1	0	0	0	0	0
+Pseudobacillus wudalianchiensis	1	0	0	0	0	0
+Pseudobacteroides cellulosolvens	1	0	0	0	0	0
+Pseudoalteromonas luteoviolacea	1	0	0	0	0	0
+Propionibacterium freudenreichii subsp. shermanii	6	0	0	0	0	0
+Prosthecobacter dejongeii	1	0	0	0	0	0
+Prosthecochloris aestuarii	1	0	0	0	0	0
+Prosthecochloris vibrioformis	1	1	0	0	0	0
+Vulpes vulpes	1	0	0	0	0	0
+Proteomonas sulcata	2	0	0	0	0	0
+Vulcanisaeta moutnovskia	1	0	0	0	0	0
+Proteus inconstans	2	0	0	0	0	0
+Proteus mirabilis	16	0	0	0	0	0
+Proteus myxofaciens	1	0	0	0	0	0
+Proteus vulgaris	7	2	0	0	0	0
+Pseudarthrobacter siccitolerans	2	0	0	0	0	0
+Penicillium simplicissimum	2	0	0	0	0	0
+Protobothrops flavoviridis	3	0	0	0	0	0
+Protobothrops mucrosquamatus	1	0	0	0	0	0
+Providencia alcalifaciens DSM 30120	2	0	0	0	0	0
+Providencia phage vB_PreS_PR1	2	0	0	0	0	0
+Providencia stuartii	2	0	0	0	0	0
+Prunus dulcis	4	0	0	0	0	0
+Prunus persica	1	0	0	0	0	0
+Pseudaminobacter salicylatoxidans	1	0	0	0	0	0
+Pseudanabaena yagii GIHE-NHR1	1	0	0	0	0	0
+Pseudarthrobacter chlorophenolicus	1	0	0	0	0	0
+Pseudarthrobacter phenanthrenivorans	2	0	0	0	0	0
+Vreelandella titanicae BH1	1	0	0	0	0	0
+Vipera ammodytes meridionalis	2	0	0	0	0	0
+Viola philippica	1	0	0	0	0	0
+Pseudomonas neustonica	1	0	0	0	0	0
+Pseudomonas nitroreducens	2	0	0	0	0	0
+Pseudomonas paraeruginosa	3	0	0	0	0	0
+Pseudomonas pavonaceae	3	0	0	0	0	0
+Pseudomonas phage 201phi2-1	1	0	0	0	0	0
+Pseudomonas phage DMS3	1	0	0	0	0	0
+Pseudomonas phage EL	1	0	0	0	0	0
+Pseudomonas phage JBD30	1	1	0	0	0	0
+Pseudomonas phage JBD5	2	1	0	0	0	0
+Pseudobacteroides cellulosolvens ATCC 35603 = DSM 2933	1	0	0	0	0	0
+Pseudomonas phage PRR1	1	0	0	0	0	0
+Pseudomonas phage PaMx11	2	0	0	0	0	0
+Pseudomonas phage PaMx33	1	0	0	0	0	0
+Vigna unguiculata subsp. cylindrica	2	0	0	0	0	0
+Pseudomonas phage phi6	3	1	0	0	0	0
+Pseudomonas phage phi8	2	0	0	0	0	0
+Pseudomonas phage phiKZ	4	0	0	0	0	0
+Pseudomonas phage phiYY	1	0	0	0	0	0
+Vigna radiata var. radiata	2	0	0	0	0	0
+Pseudomonas reinekei	1	0	0	0	0	0
+Pseudomonas savastanoi pv. glycinea	1	1	0	0	0	0
+Vigna radiata	1	0	0	0	0	0
+Pseudomonas phage JG004	1	0	0	0	0	0
+Pseudocnus echinatus	3	0	0	0	0	0
+Pseudofrankia inefficax	1	0	0	0	0	0
+Pseudogemmobacter blasticus	2	0	0	0	0	0
+Pseudogluconobacter saccharoketogenes	1	0	0	0	0	0
+Vitis vinifera	6	0	0	0	0	0
+Pseudomonas aeruginosa 2192	1	0	0	0	0	0
+Pseudomonas aeruginosa PA14	1	0	0	0	0	0
+Pseudomonas alkylphenolica	1	0	0	0	0	0
+Pseudomonas amygdali pv. tabaci	1	0	0	0	0	0
+Pseudomonas bharatica CSV86	1	0	0	0	0	0
+Pseudomonas capeferrum	2	0	0	0	0	0
+Vitis rotundifolia	1	0	0	0	0	0
+Pseudomonas mevalonii	1	0	0	0	0	0
+Pseudomonas cichorii	1	0	0	0	0	0
+Pseudomonas citronellolis	1	0	0	0	0	0
+Pseudomonas entomophila	1	0	0	0	0	0
+Viscum album	5	0	0	0	0	0
+Pseudomonas fluorescens biotype A	1	0	0	0	0	0
+Pseudomonas fragi	3	0	0	0	0	0
+Pseudomonas gorinensis	1	0	0	0	0	0
+Pseudomonas jessenii	1	0	0	0	0	0
+Pseudomonas knackmussii	1	0	0	0	0	0
+Pseudomonas lactis	1	0	0	0	0	0
+Pseudomonas marvdashtae	1	0	0	0	0	0
+Virgibacillus salexigens	1	0	0	0	0	0
+Pseudomonas chlororaphis O6	2	0	0	0	0	0
+Nitrosococcus halophilus	1	1	0	0	0	0
+Acidianus two-tailed virus	1	0	0	0	0	0
+Acidianus tengchongensis	1	0	0	0	0	0
+Nitrosomonas ureae	1	0	0	0	0	0
+Acidianus sp.	1	0	0	0	0	0
+Nitrosospira multiformis	1	0	0	0	0	0
+Acidianus filamentous virus 1 (isolate United States/Yellowstone)	2	0	0	0	0	0
+Nitrosotalea devaniterrae	1	0	0	0	0	0
+Nitrospira defluvii	1	0	0	0	0	0
+Nocardia asteroides NBRC 15531	1	0	0	0	0	0
+Nocardia brasiliensis	2	1	0	0	0	0
+Penaeus monodon	1	0	0	0	0	0
+Nocardia farcinica	3	0	0	0	0	0
+Nocardia iowensis	1	0	0	0	0	0
+Nocardia mangyaensis	1	0	0	0	0	0
+Nocardia otitidiscaviarum	1	1	0	0	0	0
+Nocardia sp. ATCC 202099	1	0	0	0	0	0
+Abrus precatorius	2	0	0	0	0	0
+Nocardia uniformis subsp. tsuyamanensis	2	0	0	0	0	0
+Nocardiopsis eucommiae	1	0	0	0	0	0
+Nocardiopsis flavescens	1	0	0	0	0	0
+unidentified entomopoxvirus	1	0	0	0	0	0
+Nomascus leucogenys	1	0	0	0	0	0
+Nocardia cyriacigeorgica	1	0	0	0	0	0
+Nesterenkonia sp. 10004	1	0	0	0	0	0
+Acinetobacter cumulans	1	1	0	0	0	0
+Acinetobacter calcoaceticus	3	0	0	0	0	0
+Newcastle disease virus	3	0	0	0	0	0
+Acinetobacter bereziniae NIPH 3	1	0	0	0	0	0
+Niastella koreensis	1	0	0	0	0	0
+Nicotiana alata	1	0	0	0	0	0
+Nicotiana benthamiana	3	0	0	0	0	0
+Nicotiana glutinosa	1	0	0	0	0	0
+Nicotiana suaveolens	1	0	0	0	0	0
+Nicotiana tabacum	16	1	0	0	0	0
+Nitrolancea hollandica Lb	1	1	0	0	0	0
+Nipponoluciola cruciata	1	0	0	0	0	0
+Nitratidesulfovibrio vulgaris	29	3	0	0	0	0
+Nitratifractor salsuginis	1	0	0	0	0	0
+Acidothermus cellulolyticus	4	1	0	0	0	0
+Abies grandis	1	0	0	0	0	0
+Acidithiobacillus ferrooxidans	5	0	0	0	0	0
+Acidithiobacillus ferridurans	1	0	0	0	0	0
+Acidilobus saccharovorans	1	0	0	0	0	0
+Nitratireductor pacificus pht-3B	1	0	0	0	0	0
+Nitratiruptor phage NrS-1	1	0	0	0	0	0
+Nitratiruptor sp.	1	0	0	0	0	0
+Nipah virus	4	1	0	0	0	0
+Norovirus Hu/Texas/TCH04-577/2004/US	1	0	0	0	0	0
+Norovirus NLV/IF1998/2003/Iraq	1	0	0	0	0	0
+Norovirus cat/GIV.2/CU081210E/USA/2010	1	0	0	0	0	0
+Norwalk virus	2	1	0	0	0	0
+Norwalk-like virus	2	0	0	0	0	0
+uncultured methanogenic archaeon	1	0	0	0	0	0
+Nostoc linckia z7	1	0	0	0	0	0
+Nostoc punctiforme	7	1	0	0	0	0
+uncultured bacterium pG7	1	0	0	0	0	0
+Nostoc sp. WR13	2	0	0	0	0	0
+Notechis scutatus scutatus	1	0	0	0	0	0
+Nonlabens marinus S1-08	1	0	0	0	0	0
+Notothenia coriiceps	2	0	0	0	0	0
+Nototodarus sloanii	1	0	0	0	0	0
+Novacetimonas hansenii ATCC 23769	1	0	0	0	0	0
+Novipirellula artificiosorum	1	0	0	0	0	0
+uncultured bacterium pDL136	1	0	0	0	0	0
+Novosphingobium cyanobacteriorum	1	0	0	0	0	0
+uncultured bacterium esnapd13	1	0	0	0	0	0
+Novosphingobium decolorationis	1	0	0	0	0	0
+Novosphingobium sp.	1	0	0	0	0	0
+Ntaya virus	1	0	0	0	0	0
+Numida meleagris	1	0	0	0	0	0
+Nothoceros aenigmaticus	1	0	0	0	0	0
+Nonlabens ulvanivorans	1	0	0	0	0	0
+Nonomuraea coxensis DSM 45129	1	0	0	0	0	0
+Nonomuraea gerenzanensis	1	0	0	0	0	0
+Norovirus (isolate Mouse/NoV/United States/MNV1/2002/GV)	3	1	0	0	0	0
+Norovirus 13-BH-1/2013/GII.17	1	0	0	0	0	0
+Norovirus GII	3	0	0	0	0	0
+Norovirus GII.17	2	0	0	0	0	0
+Norovirus GII.4	2	0	0	0	0	0
+unidentified	2	0	0	0	0	0
+Norovirus Hu/GI.3/1999	1	0	0	0	0	0
+Norovirus Hu/GI.7/TCH-060/USA/2003	1	0	0	0	0	0
+Norovirus Hu/GII/JP/2015/GII.P17_GII.17/Kawasaki308	1	0	0	0	0	0
+Norovirus Hu/GII-4/Kumamoto5/2006/JP	1	0	0	0	0	0
+Norovirus Hu/GII-4/Saga4/2006/JP	1	0	0	0	0	0
+Norovirus Hu/GII.1/7EK/Hawaii/1971/USA	1	0	0	0	0	0
+Norovirus Hu/GII.13/10N4598/2010/NP	1	0	0	0	0	0
+Norovirus Hu/GII.4/2004/NL	1	0	0	0	0	0
+Norovirus Hu/GII.4/C00007916/2011/UK	1	0	0	0	0	0
+uncultured soil bacterium	1	0	0	0	0	0
+uncultured organism	3	0	0	0	0	0
+Norovirus Hu/GII.4/CHDC2094/1974/US	1	0	0	0	0	0
+Norovirus Hu/GII.4/Farmington Hills/2004/USA	1	0	0	0	0	0
+uncultured microorganism	1	0	0	0	0	0
+Norovirus Hu/GII.4/Sydney348/97O/AU	1	0	0	0	0	0
+Norovirus Hu/GI/Vancouver730/2004/CAN	1	0	0	0	0	0
+Mycobacteroides abscessus subsp. abscessus	1	0	0	0	0	0
+Mycolicibacterium austroafricanum	1	0	0	0	0	0
+Mycolicibacterium fortuitum	2	0	0	0	0	0
+Acrocephalus arundinaceus	2	0	0	0	0	0
+Acinetobacter wuhouensis	1	0	0	0	0	0
+Mycolicibacterium neoaurum	1	0	0	0	0	0
+Mycolicibacterium paratuberculosis	3	0	0	0	0	0
+Mycolicibacterium phlei DSM 43239 = CCUG 21000	1	0	0	0	0	0
+Acinetobacter sp. enrichment culture clone 8407	1	0	0	0	0	0
+Mycolicibacterium thermoresistibile	11	0	0	0	0	0
+Mycolicibacterium vanbaalenii	3	0	0	0	0	0
+Nerita versicolor	1	0	0	0	0	0
+Mycoplasma capricolum subsp. capricolum	1	0	0	0	0	0
+Mycoplasma mycoides subsp. mycoides SC	2	0	0	0	0	0
+Mycoplasmoides genitalium	6	2	0	0	0	0
+Mycoplasmoides pneumoniae	5	0	0	0	0	0
+Mycoplasmopsis arginini	1	0	0	0	0	0
+Mycoplasmopsis synoviae	2	0	0	0	0	0
+Mycosarcoma maydis	7	2	0	0	0	0
+Mycothermus thermophilus	9	0	0	0	0	0
+Myotis lucifugus	1	0	0	0	0	0
+Myrciaria dubia	1	0	0	0	0	0
+Myroides sp. CSLB8	1	0	0	0	0	0
+Mycoplana ramosa	1	0	0	0	0	0
+Actinidia deliciosa	1	0	0	0	0	0
+Mus musculus molossinus	1	0	0	0	0	0
+Mus sp	1	0	0	0	0	0
+Musa acuminata	2	0	0	0	0	0
+Musa acuminata subsp. malaccensis	1	0	0	0	0	0
+Musca domestica	4	0	0	0	0	0
+Actinidia arguta	1	0	0	0	0	0
+Muscovy duck circovirus	1	0	0	0	0	0
+Mustelus griseus	2	0	0	0	0	0
+Mycobacterium avium	4	0	0	0	0	0
+Mycobacterium avium subsp. avium	1	0	0	0	0	0
+Mycobacteroides abscessus	12	1	0	0	0	0
+Mycobacterium intracellulare	1	0	0	0	0	0
+Mycobacterium intracellulare 1956	1	0	0	0	0	0
+Mycobacterium kansasii	2	0	0	0	0	0
+Mycobacterium kansasii ATCC 12478	1	0	0	0	0	0
+Mycobacterium leprae	2	0	0	0	0	0
+Mycobacterium marinum	11	0	0	0	0	0
+Actinia equina	1	0	0	0	0	0
+Mycobacterium phage DS6A	1	0	0	0	0	0
+Mycobacterium phage L5	1	0	0	0	0	0
+Mycobacterium sp.	4	1	0	0	0	0
+Actinacidiphila reveromycinica	2	0	0	0	0	0
+Mycobacterium ulcerans	4	0	0	0	0	0
+Mycobacterium bovis	3	0	0	0	0	0
+Acinetobacter pittii ANC 4050	1	0	0	0	0	0
+Neisseria meningitidis	19	3	0	0	0	0
+Neisseria meningitidis alpha522	1	0	0	0	0	0
+Neisseria meningitidis serogroup A	1	0	0	0	0	0
+Acinetobacter pittii	1	0	0	0	0	0
+Neisseria meningitidis serogroup A / serotype 4A	4	0	0	0	0	0
+Acinetobacter phage phiAB6	1	0	0	0	0	0
+Acinetobacter nosocomialis	2	0	0	0	0	0
+Neisseria meningitidis serogroup B / serotype 15	2	0	0	0	0	0
+Neisseria meningitidis serogroup C	2	1	0	0	0	0
+Neisseria meningitidis serogroup C / serotype 2a	2	0	0	0	0	0
+Mytilisepta virgata	1	0	0	0	0	0
+Neisseria sicca ATCC 29256	1	0	0	0	0	0
+Acinetobacter haemolyticus	1	0	0	0	0	0
+Nematostella vectensis	2	0	0	0	0	0
+Nemophila menziesii	1	0	0	0	0	0
+Neocallimastix patriciarum	1	0	0	0	0	0
+Neogale vison	1	0	0	0	0	0
+Acinetobacter guillouiae	1	0	0	0	0	0
+Neospora caninum	1	0	0	0	0	0
+Neotermes koshunensis	1	0	0	0	0	0
+Nepenthes alata	1	0	0	0	0	0
+Neptunomonas marina	1	0	0	0	0	0
+Neisseria polysaccharea	2	0	0	0	0	0
+Mytilus californianus	1	0	0	0	0	0
+Acinetobacter sp. DL-28	1	0	0	0	0	0
+Mytilus galloprovincialis	2	0	0	0	0	0
+Myxococcus stipitatus	1	0	0	0	0	0
+Acinetobacter sp.	3	0	0	0	0	0
+Myxoma virus	2	0	0	0	0	0
+Naegleria fowleri	8	0	0	0	0	0
+Naegleria gruberi	1	0	0	0	0	0
+Naja atra	10	0	0	0	0	0
+Naja kaouthia	2	0	0	0	0	0
+Naja naja	3	1	0	0	0	0
+Necator americanus	2	0	0	0	0	0
+Naja sagittifera	3	0	0	0	0	0
+Namalycastis sp. ST01	1	0	0	0	0	0
+Nannospalax galili	2	0	0	0	0	0
+Nanoarchaeum equitans	5	1	0	0	0	0
+Nanorana parkeri	1	0	0	0	0	0
+Narcissus aff. pseudonarcissus MK-2014	1	0	0	0	0	0
+Narcissus pseudonarcissus	2	0	0	0	0	0
+Nasonia vitripennis	1	0	0	0	0	0
+Acinetobacter radioresistens	1	0	0	0	0	0
+Nasutitermes takasagoensis	1	0	0	0	0	0
+Natronomonas pharaonis	4	1	0	0	0	0
+Naumovozyma castellii	1	0	0	0	0	0
+Naja pallida	2	0	0	0	0	0
+Xenorhabdus nematophila	1	0	0	0	0	0
+Paracoccus sp. 32d	1	0	0	0	0	0
+Paracoccus sp. SSG05	2	0	0	0	0	0
+Paracoccus versutus	4	0	0	0	0	0
+Paradendryphiella salina	2	0	0	0	0	0
+Paradevosia tibetensis	1	0	0	0	0	0
+Parageobacillus caldoxylosilyticus NBRC 107762	1	0	0	0	0	0
+Parageobacillus thermoglucosidasius	3	0	0	0	0	0
+Xenorhabdus hominickii	1	0	0	0	0	0
+Paraglaciecola mesophila	2	0	0	0	0	0
+Parainfluenza virus 5	5	1	0	0	0	0
+uncultured bacterium BLR5	1	0	0	0	0	0
+Xenorhabdus bovienii	3	0	0	0	0	0
+Paramecium bursaria Chlorella virus 1	10	1	0	0	0	0
+Paramecium bursaria Chlorella virus IL3A	1	0	0	0	0	0
+Paramecium bursaria Chlorella virus NY2A	1	0	0	0	0	0
+Paramecium caudatum	1	0	0	0	0	0
+Paramecium tetraurelia	2	0	0	0	0	0
+Paramphistomum epiclitum	1	0	0	0	0	0
+Paraphoma sp. B47-9	1	0	0	0	0	0
+Parastagonospora nodorum	1	0	0	0	0	0
+Xanthomonas phaseoli pv. phaseoli	1	0	0	0	0	0
+Xanthomonas oryzae pv. oryzicola	2	0	0	0	0	0
+Paralcaligenes ureilyticus	1	0	0	0	0	0
+Panulirus interruptus	1	0	0	0	0	0
+Panulirus versicolor	1	0	0	0	0	0
+Panus similis	2	0	0	0	0	0
+Yasminevirus sp. GU-2018	1	0	0	0	0	0
+Yarrowia lipolytica	3	0	0	0	0	0
+Parabacteroides merdae	1	0	0	0	0	0
+Paraburkholderia acidicola	1	0	0	0	0	0
+Paraburkholderia graminis	2	0	0	0	0	0
+Paraburkholderia phymatum	1	0	0	0	0	0
+Paraburkholderia phytofirmans	2	0	0	0	0	0
+Paraburkholderia xenovorans	12	0	0	0	0	0
+Paracoccus litorisediminis	1	0	0	0	0	0
+Paracidovorax avenae	1	0	0	0	0	0
+Paraclostridium sordellii	1	0	0	0	0	0
+Xylophilus ampelinus	1	0	0	0	0	0
+Xylella fastidiosa subsp. sandyi Ann-1	1	0	0	0	0	0
+Paracoccaceae	1	0	0	0	0	0
+Xylella fastidiosa	6	0	0	0	0	0
+Paracoccus aminophilus JCM 7686	1	0	0	0	0	0
+Xerocomellus chrysenteron	1	0	0	0	0	0
+Paracoccus kondratievae	1	0	0	0	0	0
+Xenotropic MuLV-related virus (isolate VP62)	1	0	0	0	0	0
+Xenotropic MuLV-related virus (isolate VP35)	1	0	0	0	0	0
+Paracoccus laeviglucosivorans	1	0	0	0	0	0
+Yaba-like disease virus	2	0	0	0	0	0
+Pelomicrobium methylotrophicum	1	0	0	0	0	0
+Pelophylax perezi	1	0	0	0	0	0
+Pelotomaculum thermopropionicum	1	0	0	0	0	0
+Penaeus japonicus	1	0	0	0	0	0
+Rheum palmatum	1	0	0	0	0	0
+Penaeus vannamei	6	0	0	0	0	0
+Penguinpox virus	1	0	0	0	0	0
+Penicillium aethiopicum	2	0	0	0	0	0
+Penicillium brasilianum	2	0	0	0	0	0
+Penicillium brevicompactum	2	0	0	0	0	0
+Penicillium citrinum	1	0	0	0	0	0
+Parengyodontium album	1	0	0	0	0	0
+Penicillium digitatum	1	0	0	0	0	0
+Xanthomonas campestris pv. armoraciae	1	0	0	0	0	0
+Penicillium expansum	3	0	0	0	0	0
+Penicillium fellutanum	2	0	0	0	0	0
+Penicillium herquei	1	0	0	0	0	0
+Penicillium janthinellum	2	0	0	0	0	0
+Penicillium ochrochloron	1	0	0	0	0	0
+Xanthomonas albilineans	3	0	0	0	0	0
+Penicillium oxalicum	1	0	0	0	0	0
+Penicillium roqueforti	1	0	0	0	0	0
+Penicillium rubens	4	0	0	0	0	0
+Penicillium crustosum	1	0	0	0	0	0
+Parkia platycephala	1	0	0	0	0	0
+Parthenium argentatum	1	0	0	0	0	0
+Passiflora edulis	1	0	0	0	0	0
+Xanthomonas euvesicatoria pv. vesicatoria	1	1	0	0	0	0
+Xanthomonas citri pv. citri	19	1	0	0	0	0
+Pavo cristatus	1	0	0	0	0	0
+Pecten maximus	1	0	0	0	0	0
+Pectobacterium atrosepticum	8	1	0	0	0	0
+Pectobacterium brasiliense	1	0	0	0	0	0
+Xanthomonas campestris pv. glycines	1	0	0	0	0	0
+Pectobacterium brasiliense PBR1692	1	0	0	0	0	0
+Pelobacter acidigallici	2	0	0	0	0	0
+Pectobacterium carotovorum subsp. carotovorum	4	0	0	0	0	0
+Pectobacterium phage ZF40	1	1	0	0	0	0
+Pediculus humanus subsp. corporis	2	0	0	0	0	0
+Pediococcus acidilactici DSM 20284	2	0	0	0	0	0
+Pediococcus pentosaceus	2	0	0	0	0	0
+Pedobacter heparinus	7	0	0	0	0	0
+Pedobacter panaciterrae	1	0	0	0	0	0
+Pedobacter terrae	1	0	0	0	0	0
+Pedobacter yulinensis	1	0	0	0	0	0
+Peduovirus P2	1	0	0	0	0	0
+Pelagibacter sp.	1	0	0	0	0	0
+Pelagibacter ubique	4	0	0	0	0	0
+Pectobacterium carotovorum	2	0	0	0	0	0
+Ophiostoma novo-ulmi subsp. americana	1	0	0	0	0	0
+Ophiostoma piceae	1	0	0	0	0	0
+Opisthocomus hoazin	1	0	0	0	0	0
+Opisthorchis viverrini	1	0	0	0	0	0
+Opitutus terrae	1	0	0	0	0	0
+uncultured Desulfobacterium sp	1	0	0	0	0	0
+Opsanus tau	1	0	0	0	0	0
+Orectolobus maculatus	2	1	0	0	0	0
+uncultured Bdellovibrionales bacterium	1	0	0	0	0	0
+Oreochromis niloticus	1	0	0	0	0	0
+uncultured Actinomycetes bacterium	1	0	0	0	0	0
+Pantoea stewartii subsp. stewartii	1	0	0	0	0	0
+Orgyia pseudotsugata cypovirus	1	0	0	0	0	0
+Orientia tsutsugamushi	1	0	0	0	0	0
+Ornithodoros moubata	2	1	0	0	0	0
+Ornithorhynchus anatinus	2	0	0	0	0	0
+Orobanche cernua var. cumana	1	0	0	0	0	0
+Orpinomyces sp. Y102	1	0	0	0	0	0
+Orthohantavirus hantanense	1	0	0	0	0	0
+Orthohepacivirus hominis	10	1	0	0	0	0
+Orthonairovirus haemorrhagiae	2	0	0	0	0	0
+unclassified bacterial viruses	1	0	0	0	0	0
+Oryza sativa	2	0	0	0	0	0
+Orf virus	3	0	0	0	0	0
+Obesumbacterium proteus ATCC 12841	1	0	0	0	0	0
+Oceanicola granulosus	2	0	0	0	0	0
+Oceanobacillus iheyensis	2	0	0	0	0	0
+Ochrobactrum sp. T63	1	0	0	0	0	0
+Ochromonas danica	1	0	0	0	0	0
+Ocimum basilicum	1	0	0	0	0	0
+Octopus bimaculoides	1	0	0	0	0	0
+uncultured bacterium AB1650	1	0	0	0	0	0
+Oenococcus oeni	1	0	0	0	0	0
+Oleidesulfovibrio alaskensis	4	0	0	0	0	0
+Oleispira antarctica	1	0	0	0	0	0
+Ophiorrhiza pumila	1	0	0	0	0	0
+Olindias formosus	1	0	0	0	0	0
+Olivierus martensii	2	0	0	0	0	0
+Omsk hemorrhagic fever virus	1	0	0	0	0	0
+uncultured bacterium	4	0	0	0	0	0
+Onchocerca volvulus	1	0	0	0	0	0
+uncultured archaeon MedDCM-OCT-S05-C57	1	0	0	0	0	0
+Oncomelania hupensis	1	0	0	0	0	0
+Oncomelania hupensis hupensis	1	0	0	0	0	0
+uncultured Microbacterium sp	1	0	0	0	0	0
+Oncorhynchus mykiss	5	0	0	0	0	0
+Onion yellows phytoplasma	1	0	0	0	0	0
+Operophtera brumata cypovirus 18	1	0	0	0	0	0
+Oligobrachia mashikoi	5	0	0	0	0	0
+Paenibacillus glycanilyticus	1	0	0	0	0	0
+Paenibacillus lautus	3	0	0	0	0	0
+Paenibacillus macerans	2	0	0	0	0	0
+Paenibacillus mucilaginosus K02	1	0	0	0	0	0
+Paenibacillus pabuli	1	0	0	0	0	0
+Paenibacillus polymyxa	6	0	0	0	0	0
+Paenibacillus relictisesami	1	0	0	0	0	0
+Paenibacillus sp	1	0	0	0	0	0
+Paenibacillus sp.	1	0	0	0	0	0
+Paenibacillus sp. 598K	2	0	0	0	0	0
+Paenibacillus sp. A11-2	1	0	0	0	0	0
+metagenomes	1	0	0	0	0	0
+Paenibacillus sp. TS12	2	0	0	0	0	0
+Paenibacillus sp. YM1	1	0	0	0	0	0
+Paenibacillus thiaminolyticus	1	0	0	0	0	0
+Paeniglutamicibacter gangotriensis Lz1y	1	0	0	0	0	0
+Paenisporosarcina sp. TG-14	1	0	0	0	0	0
+Palaeococcus pacificus DY20341	1	0	0	0	0	0
+Pan troglodytes	2	0	0	0	0	0
+Panax ginseng	2	0	0	0	0	0
+Pandalus borealis	1	0	0	0	0	0
+Pandoraea apista	1	0	0	0	0	0
+Panicum virgatum	4	0	0	0	0	0
+Paenibacillus sp. FPU-7	1	0	0	0	0	0
+Oryza sativa subsp. indica	3	0	0	0	0	0
+metagenome	2	0	0	0	0	0
+Oryzias latipes	2	0	0	0	0	0
+Osmanthus fragrans	1	0	0	0	0	0
+human intestinal bacterium PUE	3	0	0	0	0	0
+Ostrinia furnacalis	6	0	0	0	0	0
+hepatitis C virus genotype 1a	4	0	0	0	0	0
+Oxalobacter formigenes	3	0	0	0	0	0
+endosymbiont of Tevnia jerichonana	1	0	0	0	0	0
+coryneform bacterium	2	0	0	0	0	0
+Oxidus gracilis	1	0	0	0	0	0
+Paenibacillus fukuinensis	1	0	0	0	0	0
+Pachyrhizus erosus	2	0	0	0	0	0
+Pachysandra terminalis	1	0	0	0	0	0
+bacterium CSBL00001	1	0	0	0	0	0
+Paecilomyces sp. 'thermophila'	1	0	0	0	0	0
+Paenarthrobacter aurescens	6	0	0	0	0	0
+Paenarthrobacter nicotinovorans	2	0	0	0	0	0
+Paenarthrobacter nitroguajacolicus	1	0	0	0	0	0
+Paenarthrobacter ureafaciens	5	0	0	0	0	0
+Paenibacillus alvei	1	0	0	0	0	0
+Paenibacillus barcinonensis	4	0	0	0	0	0
+adeno-associated virus 5	1	0	0	0	0	0
+Paenibacillus barengoltzii	3	0	0	0	0	0
+candidate division MSBL1 archaeon SCGC-AAA259E19	1	0	0	0	0	0
+Streptomyces griseoluteus	1	0	0	0	0	0
+Streptomyces griseorubiginosus	1	0	0	0	0	0
+Streptomyces griseus	7	2	0	0	0	0
+Streptomyces griseus subsp. griseus	4	0	0	0	0	0
+Streptomyces halstedii	5	0	0	0	0	0
+Streptomyces heliomycini	1	0	0	0	0	0
+Streptomyces himastatinicus ATCC 53653	2	0	0	0	0	0
+Streptomyces hygroscopicus	8	0	0	0	0	0
+Streptomyces kaniharaensis	2	0	0	0	0	0
+Thomasclavelia ramosa	3	0	0	0	0	0
+Streptomyces kasugaensis	1	0	0	0	0	0
+Vibrio maritimus	2	0	0	0	0	0
+Streptomyces koyangensis	1	0	0	0	0	0
+Streptomyces lasalocidi	4	0	0	0	0	0
+Streptomyces laurentii	1	0	0	0	0	0
+Thlaspi arvense	1	0	0	0	0	0
+Thiobacillus thioparus	4	0	0	0	0	0
+Streptomyces lividans TK24	6	0	0	0	0	0
+Streptomyces lonegramiae	1	0	0	0	0	0
+Streptomyces longisporoflavus	1	0	0	0	0	0
+Streptomyces luridus	1	0	0	0	0	0
+Streptomyces lusitanus	1	0	0	0	0	0
+Streptomyces luteocolor	1	0	0	0	0	0
+Streptomyces katrae	1	0	0	0	0	0
+Streptomyces coelicoflavus	1	0	0	0	0	0
+Thunnus thynnus	2	0	0	0	0	0
+Streptomyces coeruleorubidus	3	0	0	0	0	0
+Streptomyces cremeus	1	0	0	0	0	0
+Thunnus orientalis	1	0	0	0	0	0
+Streptomyces davaonensis	2	0	0	0	0	0
+Streptomyces diastaticus	1	0	0	0	0	0
+Streptomyces drozdowiczii	1	0	0	0	0	0
+Streptomyces exfoliatus	6	0	0	0	0	0
+Streptomyces ficellus	1	0	0	0	0	0
+Streptomyces fimbriatus	1	0	0	0	0	0
+Streptomyces griseolus	1	0	0	0	0	0
+Streptomyces fradiae	5	0	0	0	0	0
+Streptomyces galilaeus	1	0	0	0	0	0
+Streptomyces gandocaensis	1	0	0	0	0	0
+Streptomyces glaucescens	2	0	0	0	0	0
+Streptomyces globisporus	3	0	0	0	0	0
+Streptomyces goshikiensis	1	0	0	0	0	0
+Thunnus atlanticus	1	0	0	0	0	0
+Streptomyces griseochromogenes	2	0	0	0	0	0
+Streptomyces griseoflavus	3	0	0	0	0	0
+Thunnus alalunga	1	0	0	0	0	0
+Thuja plicata	1	0	0	0	0	0
+Streptomyces griseofuscus	1	0	0	0	0	0
+Streptomyces flavidovirens	2	0	0	0	0	0
+Streptomyces paromomycinus	1	0	0	0	0	0
+Streptomyces peucetius	4	0	0	0	0	0
+Streptomyces phage phiC31	1	0	0	0	0	0
+Streptomyces phytohabitans	1	0	0	0	0	0
+Streptomyces pilosus	1	0	0	0	0	0
+Streptomyces platensis	2	0	0	0	0	0
+Streptomyces plicatus	2	0	0	0	0	0
+Streptomyces pratensis	1	0	0	0	0	0
+Streptomyces pristinaespiralis	3	0	0	0	0	0
+Streptomyces pseudogriseolus	1	0	0	0	0	0
+Thermus thermophilus JL-18	1	0	0	0	0	0
+Streptomyces lydicus	1	0	0	0	0	0
+Streptomyces pyridomyceticus	2	0	0	0	0	0
+Thermus sp. IM6501	1	0	0	0	0	0
+Thermus sp. GH5	1	0	0	0	0	0
+Streptomyces rapamycinicus	1	0	0	0	0	0
+Streptomyces resistomycificus	1	0	0	0	0	0
+Streptomyces reticuli	1	0	0	0	0	0
+Streptomyces rimofaciens	2	0	0	0	0	0
+Streptomyces rochei	3	0	0	0	0	0
+Thermus sp.	1	1	0	0	0	0
+Streptomyces rochei subsp. volubilis	1	0	0	0	0	0
+Streptomyces roseifaciens	1	0	0	0	0	0
+Streptomyces purpureus	1	0	0	0	0	0
+Streptomyces malaysiense	1	0	0	0	0	0
+Streptomyces marincola	1	0	0	0	0	0
+Streptomyces maritimus	1	0	0	0	0	0
+Streptomyces matensis	1	0	0	0	0	0
+Thiobacillus denitrificans	3	0	0	0	0	0
+Thioalkalivibrio paradoxus ARh 1	2	1	0	0	0	0
+Streptomyces melanosporofaciens	1	0	0	0	0	0
+Streptomyces mobaraensis	2	0	0	0	0	0
+Streptomyces morookaense	1	0	0	0	0	0
+Thioalkalivibrio paradoxus	1	0	0	0	0	0
+Streptomyces muensis	1	0	0	0	0	0
+Streptomyces pactum	1	0	0	0	0	0
+Streptomyces nigra	1	0	0	0	0	0
+Streptomyces niveiscabiei	1	0	0	0	0	0
+Streptomyces nodosus	1	0	0	0	0	0
+Thioalkalivibrio nitratireducens	1	0	0	0	0	0
+Streptomyces nogalater	5	0	0	0	0	0
+Thermus virus P23-77	2	0	0	0	0	0
+Streptomyces noursei	1	0	0	0	0	0
+Streptomyces odorifer	1	0	0	0	0	0
+Streptomyces olivaceoviridis	2	0	0	0	0	0
+Thermus virus P23-45	2	0	0	0	0	0
+Streptomyces olivochromogenes	1	0	0	0	0	0
+Streptomyces ossamyceticus	1	0	0	0	0	0
+Streptomyces natalensis	1	0	0	0	0	0
+Streptococcus phage C1	2	1	0	0	0	0
+Streptococcus phage Cp-1	1	0	0	0	0	0
+Trematomus newnesi	2	0	0	0	0	0
+Streptococcus pneumoniae SP3-BS71	2	0	0	0	0	0
+Streptococcus pneumoniae serotype 2	11	1	0	0	0	0
+Trematomus bernacchii	2	0	0	0	0	0
+Streptococcus pseudopneumoniae	1	0	0	0	0	0
+Trametes versicolor	5	0	0	0	0	0
+Streptococcus pyogenes ATCC 10782	1	0	0	0	0	0
+Streptococcus pyogenes M1 476	1	0	0	0	0	0
+Streptococcus pyogenes MGAS1882	1	0	0	0	0	0
+Tick-borne encephalitis virus European subtype	1	0	0	0	0	0
+Trametes ochracea	1	0	0	0	0	0
+Trametes hirsuta	1	0	0	0	0	0
+Streptococcus pyogenes serotype M18	1	0	0	0	0	0
+Streptococcus pyogenes serotype M3	4	1	0	0	0	0
+Streptococcus pyogenes serotype M49	4	1	0	0	0	0
+Streptococcus pyogenes serotype M5	2	0	0	0	0	0
+Streptococcus pyogenes serotype M6	2	0	0	0	0	0
+Streptococcus sanguinis	5	0	0	0	0	0
+Streptococcus sanguinis SK1 = NCTC 7863	1	0	0	0	0	0
+Trachyphyllia geoffroyi	1	0	0	0	0	0
+Streptococcus sp. group G	2	0	0	0	0	0
+Trametes pubescens	1	0	0	0	0	0
+Streptoalloteichus hindustanus	3	0	0	0	0	0
+Streptoalloteichus tenebrarius	2	0	0	0	0	0
+Streptobacillus moniliformis	1	0	0	0	0	0
+Tribolium castaneum	3	1	0	0	0	0
+Streptococcus agalactiae serotype III	10	1	0	0	0	0
+Streptococcus agalactiae serotype Ia	1	0	0	0	0	0
+Streptococcus agalactiae serotype V	8	0	0	0	0	0
+Streptococcus anginosus	1	0	0	0	0	0
+Treponema vincentii ATCC 35580	1	0	0	0	0	0
+Streptococcus canis	1	0	0	0	0	0
+Streptococcus cristatus	1	0	0	0	0	0
+Streptococcus parasuis	1	0	0	0	0	0
+Streptococcus dysgalactiae subsp. equisimilis	2	0	0	0	0	0
+Streptococcus equi subsp. zooepidemicus Sz105	1	0	0	0	0	0
+Treponema pallidum	10	0	0	0	0	0
+Streptococcus intermedius	2	1	0	0	0	0
+Streptococcus intermedius B196	1	1	0	0	0	0
+Streptococcus mitis	1	0	0	0	0	0
+Streptococcus mutans	3	0	0	0	0	0
+Treponema lecithinolyticum	1	0	0	0	0	0
+Treponema denticola SP33	1	0	0	0	0	0
+Streptococcus oralis	1	0	0	0	0	0
+Streptococcus parasanguinis	1	0	0	0	0	0
+Streptococcus parasanguinis FW213	1	0	0	0	0	0
+Treponema succinifaciens	1	1	0	0	0	0
+Streptomyces atroolivaceus	1	0	0	0	0	0
+Streptomyces aureus	1	0	0	0	0	0
+Tobacco streak virus	1	0	0	0	0	0
+Tobacco mosaic virus	1	0	0	0	0	0
+Tobacco etch virus	1	0	0	0	0	0
+Tityus serrulatus	1	0	0	0	0	0
+Tipula oleracea nudivirus	1	0	0	0	0	0
+Streptomyces bikiniensis	1	0	0	0	0	0
+Streptomyces bingchenggensis	1	0	0	0	0	0
+Streptomyces blastmyceticus	3	0	0	0	0	0
+Streptomyces bottropensis	1	0	0	0	0	0
+Toxascaris leonina	1	0	0	0	0	0
+Streptomyces caespitosus	2	1	0	0	0	0
+Streptomyces candidus	1	0	0	0	0	0
+Streptomyces carpinensis	1	0	0	0	0	0
+Streptomyces carzinostaticus	2	0	0	0	0	0
+Streptomyces carzinostaticus subsp. neocarzinostaticus	1	0	0	0	0	0
+Streptomyces castaneoglobisporus	2	0	0	0	0	0
+Streptomyces cavourensis	1	0	0	0	0	0
+Streptomyces chattanoogensis	1	0	0	0	0	0
+Streptomyces cinnabarigriseus	1	0	0	0	0	0
+Tick-borne encephalitis virus Far Eastern subtype	1	0	0	0	0	0
+Streptomyces cinnamoneus	2	0	0	0	0	0
+Streptomyces cirratus	1	0	0	0	0	0
+Streptomyces caelestis	3	1	0	0	0	0
+Toscana virus	2	1	0	0	0	0
+Streptococcus uberis	1	0	0	0	0	0
+Streptococcus vestibularis F0396	1	0	0	0	0	0
+Streptomyces	2	0	0	0	0	0
+Tomato spotted wilt virus	2	1	0	0	0	0
+Streptomyces achromogenes	1	0	0	0	0	0
+Streptomyces achromogenes subsp. streptozoticus	1	0	0	0	0	0
+Streptomyces acidiscabies	1	0	0	0	0	0
+Streptomyces actuosus	2	0	0	0	0	0
+Streptomyces albidoflavus	2	0	0	0	0	0
+Tomato mosaic virus	1	0	0	0	0	0
+Todarodes pacificus	3	0	0	0	0	0
+Streptomyces albus	5	0	0	0	0	0
+Tomato bushy stunt virus	1	0	0	0	0	0
+Streptomyces ambofaciens	2	0	0	0	0	0
+Streptomyces ansochromogenes	1	0	0	0	0	0
+Tomato aspermy virus	1	0	0	0	0	0
+Tokunagayusurika akamusi	1	0	0	0	0	0
+Streptomyces antioxidans	1	0	0	0	0	0
+Streptomyces anulatus	2	0	0	0	0	0
+Streptomyces arenae	1	0	0	0	0	0
+Streptomyces argillaceus	3	0	0	0	0	0
+Streptomyces asoensis	6	0	0	0	0	0
+Streptomyces atratus	2	0	0	0	0	0
+Streptomyces alboniger	2	0	0	0	0	0
+Talaromyces pinophilus	2	0	0	0	0	0
+Talaromyces purpureogenus	1	0	0	0	0	0
+Talaromyces stipitatus	1	0	0	0	0	0
+Talaromyces thermophilus	1	0	0	0	0	0
+Talaromyces verruculosus	2	0	0	0	0	0
+Tamarindus indica	2	0	0	0	0	0
+Thermomonospora curvata	12	0	0	0	0	0
+Taxus brevifolia	1	0	0	0	0	0
+Taxus chinensis	1	0	0	0	0	0
+Taxus cuspidata	1	0	0	0	0	0
+Taylorella equigenitalis	1	0	0	0	0	0
+Streptomyces roseochromogenus subsp. oscitans	1	0	0	0	0	0
+Tenacibaculum discolor	1	0	0	0	0	0
+Tenebrio molitor	2	0	0	0	0	0
+Tepidibacillus decaturensis	1	0	0	0	0	0
+Tepidiphilus thermophilus	1	0	0	0	0	0
+Teredinibacter turnerae	3	0	0	0	0	0
+Terrestrivirus sp	1	0	0	0	0	0
+Tetradesmus obliquus	2	0	0	0	0	0
+Tetrahymena pyriformis	1	0	0	0	0	0
+Tetrahymena thermophila	10	0	0	0	0	0
+Tetranychus urticae	6	0	0	0	0	0
+Tetraodon nigroviridis	2	0	0	0	0	0
+Tegillarca granosa	1	0	0	0	0	0
+Thermosinus carboxydivorans Nor1	1	0	0	0	0	0
+Sutcliffiella halmapala	1	0	0	0	0	0
+Thermoproteus uzoniensis	2	0	0	0	0	0
+Thermoproteus tenax	3	0	0	0	0	0
+Swine acute diarrhea syndrome coronavirus	1	0	0	0	0	0
+Symbiobacterium thermophilum	2	0	0	0	0	0
+Symbiotic protist of Reticulitermes speratus	1	0	0	0	0	0
+Synechococcus phage S-SSM7	1	0	0	0	0	0
+Thermopolyspora flexuosa	1	0	0	0	0	0
+Synechococcus sp. A15-62	1	0	0	0	0	0
+Thermoplasma volcanium	4	0	0	0	0	0
+Talaromyces minioluteus	1	0	0	0	0	0
+Thermoplasma acidophilum	30	2	0	0	0	0
+Syntrophobacter fumaroxidans	1	0	0	0	0	0
+Tabanus yao	1	0	0	0	0	0
+Tabernanthe iboga	1	0	0	0	0	0
+Tacheng Tick Virus 1	2	0	0	0	0	0
+Tachypleus tridentatus	1	0	0	0	0	0
+Taenia solium	1	0	0	0	0	0
+Taeniopygia guttata	1	0	0	0	0	0
+Taiwanofungus camphoratus	1	0	0	0	0	0
+Takifugu rubripes	4	0	0	0	0	0
+Talaromyces funiculosus	2	0	0	0	0	0
+Talaromyces marneffei	1	0	0	0	0	0
+Synechocystis sp. PCC 7509	1	0	0	0	0	0
+Thermoascus crustaceus	1	0	0	0	0	0
+Thermobacillus xylanilyticus	1	0	0	0	0	0
+Thermobaculum terrenum	3	0	0	0	0	0
+Thermobifida alba	1	0	0	0	0	0
+Thermobifida cellulosilytica	1	0	0	0	0	0
+Thermoflavifilum thermophilum	2	0	0	0	0	0
+Thermobispora bispora	4	0	0	0	0	0
+Thermocatellispora tengchongensis	1	0	0	0	0	0
+Thermofilum sp.	1	0	0	0	0	0
+Thermochaetoides thermophila	36	2	0	0	0	0
+Thermocrispum sp. RD004668	1	0	0	0	0	0
+Tetronarce californica	1	0	0	0	0	0
+Thermoclostridium stercorarium	1	0	0	0	0	0
+Thermococcus celer	1	0	0	0	0	0
+Thermococcus chitonophagus	2	0	0	0	0	0
+Thermococcus gammatolerans	3	0	0	0	0	0
+Thermocrispum agreste	1	0	0	0	0	0
+Thermococcus thioreducens	4	0	0	0	0	0
+Thermococcus litoralis	4	0	0	0	0	0
+Thermococcus onnurineus	10	2	0	0	0	0
+Thermococcus paralvinellae	1	0	0	0	0	0
+Thermococcus profundus	1	0	0	0	0	0
+Thermococcus sibiricus	3	0	0	0	0	0
+Thermococcus sp.	2	0	0	0	0	0
+Thermocrispum municipale	1	0	0	0	0	0
+Thermomicrobium roseum	1	0	0	0	0	0
+Thalassovita gelatinovora	1	0	0	0	0	0
+Thalictrum flavum subsp. glaucum	4	0	0	0	0	0
+Thauera aromatica	7	0	0	0	0	0
+Thermogutta terrifontis	4	0	0	0	0	0
+Thauera chlorobenzoica	4	0	0	0	0	0
+Thaumatococcus daniellii	2	0	0	0	0	0
+Thelypteris parasitica	1	0	0	0	0	0
+Themiste dyscrita	1	0	0	0	0	0
+Themiste hennahi	1	0	0	0	0	0
+Thermaerobacter marianensis	1	0	0	0	0	0
+Thermoascus aurantiacus	4	0	0	0	0	0
+Thermoanaerobacter brockii	1	1	0	0	0	0
+Thermoanaerobacter brockii subsp. finnii	1	1	0	0	0	0
+Thermoanaerobacter ethanolicus JW 200	1	1	0	0	0	0
+Thermoanaerobacter ethanolicus subsp. thermohydrosulfuricus	1	0	0	0	0	0
+Thermoanaerobacter italicus	1	0	0	0	0	0
+Thermoanaerobacter pseudethanolicus	3	0	0	0	0	0
+Thermoanaerobacter sp.	2	0	0	0	0	0
+Thermoanaerobacterales bacterium	1	0	0	0	0	0
+Thermoanaerobacterium saccharolyticum	5	0	0	0	0	0
+Thermoanaerobacterium thermosaccharolyticum	4	0	0	0	0	0
+Thermoanaerobacterium thermosulfurigenes	1	0	0	0	0	0
+Thermoanaerobacterium xylanolyticum	1	0	0	0	0	0
+Thermoactinomyces vulgaris	6	0	0	0	0	0
+Streptomyces sp. NRRL 2288	1	0	0	0	0	0
+Streptomyces sp. NRRL F-5053	2	0	0	0	0	0
+Streptomyces sp. NRRL S-1868	1	0	0	0	0	0
+Thermus phage P74-26	2	0	0	0	0	0
+Streptomyces sp. PGA64	1	0	0	0	0	0
+Streptomyces sp. RI18	1	0	0	0	0	0
+Streptomyces sp. RM-5-8	1	0	0	0	0	0
+Thermus phage G20c	2	0	0	0	0	0
+Streptomyces sp. SCSIO 01934	1	0	0	0	0	0
+Thermus parvatiensis	1	0	0	0	0	0
+Streptomyces sp. SF2575	1	0	0	0	0	0
+Sus barbatus	2	0	0	0	0	0
+Streptomyces sp. SK	1	0	0	0	0	0
+Streptomyces sp. Sp080513GE-23	1	0	0	0	0	0
+Streptomyces sp. TP-A0274	1	0	0	0	0	0
+Streptomyces sp. Tu 6176	2	0	0	0	0	0
+Streptomyces sp. Tu6071	1	0	0	0	0	0
+Streptomyces sp. ZJ306	1	0	0	0	0	0
+Streptomyces spectabilis	2	0	0	0	0	0
+Streptomyces sviceus	3	0	0	0	0	0
+Streptomyces tendae	3	0	0	0	0	0
+Streptomyces thermolilacinus	1	0	0	0	0	0
+Streptomyces thermoviolaceus	2	0	0	0	0	0
+Streptomyces sp. SID7499	1	0	0	0	0	0
+Streptomyces rugosporus	2	0	0	0	0	0
+Streptomyces sahachiroi	3	0	0	0	0	0
+Streptomyces salinarius	1	0	0	0	0	0
+Streptomyces salyersiae	1	0	0	0	0	0
+Streptomyces scabiei	3	0	0	0	0	0
+Thermus scotoductus	2	0	0	0	0	0
+Streptomyces sclerotialus	1	0	0	0	0	0
+Streptomyces seoulensis	1	0	0	0	0	0
+Streptomyces showdoensis	1	0	0	0	0	0
+Thermus phage phiYS40	1	0	0	0	0	0
+Streptomyces sp	9	0	0	0	0	0
+Streptomyces sp. MSC090213JE08	2	0	0	0	0	0
+Streptomyces sp. 307-9	2	0	0	0	0	0
+Streptomyces sp. ATCC 700974	1	0	0	0	0	0
+Streptomyces sp. Acta 2897	2	1	0	0	0	0
+Streptomyces sp. BC16019	2	0	0	0	0	0
+Streptomyces sp. CM020	2	0	0	0	0	0
+Streptomyces sp. CNH189	1	0	0	0	0	0
+Streptomyces sp. CNQ-525	1	0	0	0	0	0
+Streptomyces sp. CNQ431	1	0	0	0	0	0
+Streptomyces sp. FLA	1	0	0	0	0	0
+Streptomyces sp. HKI0576	1	0	0	0	0	0
+Streptomyces sp. JP95	1	0	0	0	0	0
+Streptomyces sp. MJ635-86F5	1	0	0	0	0	0
+Streptomyces sp.	15	0	0	0	0	0
+Striga hermonthica	4	0	0	0	0	0
+Strongyloides stercoralis	1	0	0	0	0	0
+Struthio camelus	3	0	0	0	0	0
+Thermothelomyces thermophilus	7	0	0	0	0	0
+Stylophora pistillata	1	0	0	0	0	0
+Subtercola sp	1	0	0	0	0	0
+Thermothelomyces myriococcoides	1	0	0	0	0	0
+Sudan ebolavirus	3	0	0	0	0	0
+Sulfitobacter litoralis	1	0	0	0	0	0
+Sulfitobacter sp.	1	0	0	0	0	0
+Sulfitobacter undariae	1	0	0	0	0	0
+Streptomyces thermoviolaceus subsp. thermoviolaceus	1	0	0	0	0	0
+Thermostichus vulcanus str. Copeland	1	0	0	0	0	0
+Sulfolobus islandicus rod-shaped virus 1	2	1	0	0	0	0
+Thermostichus vulcanus	12	0	0	0	0	0
+Sulfolobus islandicus rod-shaped virus 3	1	1	0	0	0	0
+Sulfolobus spindle-shape virus 1	1	0	0	0	0	0
+Thermosipho melanesiensis	2	0	0	0	0	0
+Sulfolobus turreted icosahedral virus 1	3	0	0	0	0	0
+Sulfolobus turreted icosahedral virus 2	1	0	0	0	0	0
+Sulfurihydrogenibium yellowstonense SS-5	1	0	0	0	0	0
+Thermosipho africanus	1	0	0	0	0	0
+Sulfurospirillum multivorans	2	0	0	0	0	0
+Suregada multiflora	1	0	0	0	0	0
+Sulfobacillus acidophilus	1	0	0	0	0	0
+Streptomyces thioluteus	2	0	0	0	0	0
+Streptomyces tokunonensis	1	0	0	0	0	0
+Streptomyces torulosus	1	0	0	0	0	0
+Streptomyces toyocaensis	3	0	0	0	0	0
+Streptomyces tsukubensis	1	0	0	0	0	0
+Streptomyces tsusimaensis	1	0	0	0	0	0
+Streptomyces typhae	1	0	0	0	0	0
+Streptomyces venezuelae	16	0	0	0	0	0
+Thermus caldophilus	1	0	0	0	0	0
+Streptomyces vinaceus	1	0	0	0	0	0
+Streptomyces violaceoruber	1	0	0	0	0	0
+Streptosporangium sibiricum	1	0	0	0	0	0
+Streptomyces virginiae	7	1	0	0	0	0
+Streptomyces viridochromogenes	4	0	0	0	0	0
+Streptomyces viridochromogenes Tue57	1	0	0	0	0	0
+Streptomyces viridosporus	4	0	0	0	0	0
+Thermovibrio ammonificans	1	0	0	0	0	0
+Streptomyces wadayamensis	1	0	0	0	0	0
+Streptomyces wedmorensis	2	0	0	0	0	0
+Streptomyces wuyuanensis	1	0	0	0	0	0
+Streptomyces xantholiticus	1	0	0	0	0	0
+Thermotoga petrophila	3	0	0	0	0	0
+Thermotoga neapolitana	3	0	0	0	0	0
+Thermothielavioides terrestris	1	0	0	0	0	0
+Streptomyces violaceus subsp. violarus	1	0	0	0	0	0
+Ureibacillus thermosphaericus	1	0	0	0	0	0
+Ruminiclostridium josui	1	0	0	0	0	0
+Ruminococcoides intestinale	1	0	0	0	0	0
+Ruminococcus bicirculans	1	0	0	0	0	0
+Ruminococcus bromii	3	0	0	0	0	0
+Ruminococcus champanellensis	1	0	0	0	0	0
+Ruminococcus flavefaciens	5	0	0	0	0	0
+Ruminococcus flavefaciens FD-1	2	0	0	0	0	0
+Runella slithyformis	1	0	0	0	0	0
+Rutstroemia sp.	1	0	0	0	0	0
+Ryegrass mottle virus	1	0	0	0	0	0
+Streptantibioticus cattleyicolor	7	0	0	0	0	0
+SARS coronavirus CUHK-L2	1	0	0	0	0	0
+SFTS phlebovirus (isolate SFTSV/Human/China/HB29/2010)	1	0	0	0	0	0
+Saccharicrinis fermentans DSM 9555 = JCM 21142	1	0	0	0	0	0
+Saccharolobus islandicus	10	3	0	0	0	0
+Saccharolobus islandicus LAL14/1	1	0	0	0	0	0
+Ureaplasma urealyticum serovar 8 str. ATCC 27618	1	0	0	0	0	0
+Saccharomonospora viridis	3	0	0	0	0	0
+Ureaplasma diversum NCTC 246	1	0	0	0	0	0
+Saccharomyces cerevisiae virus L-A	1	0	0	0	0	0
+Saccharomyces eubayanus	4	0	0	0	0	0
+Saccharomyces pastorianus	1	0	0	0	0	0
+Urechis caupo	1	0	0	0	0	0
+Variola virus	2	0	0	0	0	0
+Roseobacter denitrificans	3	1	0	0	0	0
+Roseobacter phage RDJL Phi 1	1	0	0	0	0	0
+Roseovarius indicus	1	0	0	0	0	0
+Roseovarius nubinhibens	3	0	0	0	0	0
+Rotavirus A	11	2	0	0	0	0
+Rotavirus A (isolate RVA/Monkey/South Africa/SA11-H96/1958/G3P5B[2])	2	0	0	0	0	0
+Varicella-zoster virus	3	0	0	0	0	0
+Rotavirus A (isolate RVA/Pig/Australia/CRW-8/1987/G3P9[7])	1	0	0	0	0	0
+Vaccinia virus	33	1	0	0	0	0
+Rotavirus C (isolate RVC/Human/United Kingdom/Bristol/1989)	1	0	0	0	0	0
+Ruminiclostridium cellulolyticum	7	0	0	0	0	0
+Rotavirus sp	1	0	0	0	0	0
+Rous sarcoma virus subgroup A	1	0	0	0	0	0
+Ustilago trichophora	1	0	0	0	0	0
+Ustilago sphaerogena	1	0	0	0	0	0
+Rubella virus	2	0	0	0	0	0
+Ustilago maydis P6 virus	1	0	0	0	0	0
+Rubrivivax gelatinosus	2	0	0	0	0	0
+Rubrobacter radiotolerans	1	0	0	0	0	0
+Rubrobacter xylanophilus	1	0	0	0	0	0
+Ruegeria intermedia	1	0	0	0	0	0
+Urtica dioica	2	0	0	0	0	0
+Urocitellus parryii	1	0	0	0	0	0
+Usutu virus	1	0	0	0	0	0
+Salmonella enterica subsp. enterica serovar Typhi str. CT18	1	1	0	0	0	0
+Salmonella enterica subsp. enterica serovar Typhimurium str. DT104	1	0	0	0	0	0
+Salmonella enteritidis	3	0	0	0	0	0
+Salmonella enteritidis PT4	1	0	0	0	0	0
+Uncultured bacterium HF130_AEPn_1	1	0	0	0	0	0
+Salmonella paratyphi A	1	0	0	0	0	0
+Salmonella phage Det7	1	0	0	0	0	0
+Ulex europaeus	2	0	0	0	0	0
+Salmonella phage SJ46	1	0	0	0	0	0
+Salmonella phage SPC32H	1	1	0	0	0	0
+Salmonella phage epsilon15	1	0	0	0	0	0
+Saccharomycopsis fibuligera	1	0	0	0	0	0
+Tyrophagus putrescentiae	1	0	0	0	0	0
+Salpingoeca rosetta	1	0	0	0	0	0
+Salvia miltiorrhiza	1	0	0	0	0	0
+Salvia officinalis	1	0	0	0	0	0
+Sambucus ebulus	1	0	0	0	0	0
+Sambucus nigra	1	0	0	0	0	0
+Sander vitreus	1	0	0	0	0	0
+Santalum album	2	0	0	0	0	0
+Saponaria officinalis	1	0	0	0	0	0
+Sapporo virus	1	0	0	0	0	0
+Typhula ishikariensis	1	0	0	0	0	0
+Sarcocystis muris	1	0	0	0	0	0
+Salmonella typhi	8	1	0	0	0	0
+Saccharophagus degradans	8	0	0	0	0	0
+Uranotaenia sapphirina cypovirus	1	0	0	0	0	0
+Saccharopolyspora flava	1	0	0	0	0	0
+Unknown prokaryotic organism	5	0	0	0	0	0
+Saccharothrix algeriensis	1	0	0	0	0	0
+Saccharothrix mutabilis subsp. capreolus	4	0	0	0	0	0
+Saccharothrix syringae	3	0	0	0	0	0
+Saccharum officinarum	1	0	0	0	0	0
+Sagittula stellata	1	0	0	0	0	0
+Saguinus oedipus	4	0	0	0	0	0
+Saimiri boliviensis boliviensis	1	0	0	0	0	0
+Salmonella enterica subsp. enterica serovar Cubana str. 76814	2	0	0	0	0	0
+Salegentibacter sp. Hel_I_6	1	0	0	0	0	0
+Salinibacter ruber	1	0	0	0	0	0
+Salinicola salarius	1	0	0	0	0	0
+Salinispora arenicola	1	0	0	0	0	0
+Salinispora tropica	1	0	0	0	0	0
+Salipaludibacillus agaradhaerens	2	0	0	0	0	0
+Salipiger bermudensis	1	0	0	0	0	0
+Salix babylonica	2	0	0	0	0	0
+Salmo salar	3	1	0	0	0	0
+Salmonella bongori N268-08	1	0	0	0	0	0
+Salmonella choleraesuis	1	0	0	0	0	0
+Salmonella enterica	3	0	0	0	0	0
+Saimiriine herpesvirus 2	2	1	0	0	0	0
+Rhizomucor miehei CAU432	1	0	0	0	0	0
+Rhizopus chinensis	1	0	0	0	0	0
+Rhizopus microsporus var. rhizopodiformis	1	0	0	0	0	0
+Rhizopus oryzae	2	0	0	0	0	0
+Rhizorhabdus wittichii	5	0	0	0	0	0
+Rhodnius prolixus	7	0	0	0	0	0
+Vibrio coralliirubri	1	0	0	0	0	0
+Rhodobacter ferrooxidans	1	0	0	0	0	0
+Rhodobacter sp. 140A	1	0	0	0	0	0
+Vibrio cholerae	16	1	0	0	0	0
+Rhodoblastus acidophilus	2	0	0	0	0	0
+Roseibium aggregatum	2	0	0	0	0	0
+Vibrio campbellii	3	1	0	0	0	0
+Rhodococcus equi	2	0	0	0	0	0
+Rhodococcus erythropolis	11	0	0	0	0	0
+Vibrio anguillarum	2	0	0	0	0	0
+Rhodococcus erythropolis R138	2	0	0	0	0	0
+Vibrio alginolyticus	6	0	0	0	0	0
+Vesicular stomatitis Indiana virus	4	1	0	0	0	0
+Rhodococcus hoagii	1	0	0	0	0	0
+Rhodococcus jostii	13	0	0	0	0	0
+Rhodococcus opacus	6	0	0	0	0	0
+Rhodococcus qingshengii	1	0	0	0	0	0
+Rhodococcus coprophilus	1	0	0	0	0	0
+Rhincodon typus	1	0	0	0	0	0
+Rhinella arenarum	1	0	0	0	0	0
+Rhinocladiella mackenziei	1	0	0	0	0	0
+Rhinolophus affinis	1	0	0	0	0	0
+Rhinopithecus bieti	1	0	0	0	0	0
+Rhipicephalus appendiculatus	3	0	0	0	0	0
+Rhipicephalus bursa	1	0	0	0	0	0
+Rhipicephalus pulchellus	1	0	0	0	0	0
+Rhipicephalus sanguineus	2	0	0	0	0	0
+Rhizobacter gummiphilus	1	0	0	0	0	0
+Vibrio metoecus	1	0	0	0	0	0
+Rhizomucor miehei	5	0	0	0	0	0
+Rhizobium freirei PRF 81	1	0	0	0	0	0
+Rhizobium johnstonii	2	0	0	0	0	0
+Rhizobium leguminosarum	1	0	0	0	0	0
+Rhizobium leguminosarum bv. trifolii	2	0	0	0	0	0
+Rhizobium leguminosarum bv. trifolii WSM597	1	0	0	0	0	0
+Rhizobium leguminosarum bv. viciae	1	0	0	0	0	0
+Rhizobium loti	1	0	0	0	0	0
+Vibrio jasicida	1	0	0	0	0	0
+Rhizobium rhizogenes	2	0	0	0	0	0
+Rhizobium sp.	1	0	0	0	0	0
+Rhizobium sp. MX-45	2	0	0	0	0	0
+Rhizobium tropici	1	0	0	0	0	0
+Rhizobium fredii	1	1	0	0	0	0
+Rice dwarf virus (isolate Akita)	1	1	0	0	0	0
+Varroa destructor	1	0	0	0	0	0
+Rice yellow mottle virus	1	0	0	0	0	0
+Variovorax sp.	2	0	0	0	0	0
+Rickettsia conorii	2	0	0	0	0	0
+Rickettsia prowazekii	4	0	0	0	0	0
+Rickettsia rickettsii	1	0	0	0	0	0
+Rickettsia typhi	3	0	0	0	0	0
+Variovorax paradoxus NBRC 15149	1	0	0	0	0	0
+Riemerella anatipestifer	1	0	0	0	0	0
+Variovorax paradoxus B4	1	0	0	0	0	0
+Rhodococcus rhodochrous	4	0	0	0	0	0
+Rippkaea orientalis	1	0	0	0	0	0
+Robinia pseudoacacia	1	0	0	0	0	0
+Rosa hybrid cultivar	1	0	0	0	0	0
+Roseateles saccharophilus	1	0	0	0	0	0
+Variovorax paradoxus	5	0	0	0	0	0
+Roseburia amylophila	1	0	0	0	0	0
+Roseburia faecis	1	0	0	0	0	0
+Variola virus (isolate Human/India/Ind3/1967)	1	0	0	0	0	0
+Roseburia hominis	1	0	0	0	0	0
+Roseburia intestinalis L1-82	1	0	0	0	0	0
+Roseburia intestinalis XB6B4	1	0	0	0	0	0
+Roseburia inulinivorans	1	0	0	0	0	0
+Rift valley fever virus	4	1	0	0	0	0
+Rhodococcus ruber	3	0	0	0	0	0
+Rhodococcus sp	4	0	0	0	0	0
+Verticillium dahliae	1	0	0	0	0	0
+Rhodococcus sp.	2	0	0	0	0	0
+Rhodococcus sp. EG-5	1	0	0	0	0	0
+Verrucomicrobium spinosum	1	0	0	0	0	0
+Rhodococcus sp. HI-31	1	0	0	0	0	0
+Rhodococcus sp. Mel	1	0	0	0	0	0
+Verminephrobacter eiseniae	1	0	0	0	0	0
+Rhodococcus sp. NCIMB 12038	2	0	0	0	0	0
+Rhodococcus sp. Phi1	1	0	0	0	0	0
+Rhyzopertha dominica	1	0	0	0	0	0
+Rhodococcus wratislaviensis NBRC 100605	1	0	0	0	0	0
+Venezuelan equine encephalitis virus	2	0	0	0	0	0
+Veillonella parvula	2	0	0	0	0	0
+Rhodomonas sp.	3	0	0	0	0	0
+Rhodospirillum rubrum	11	2	0	0	0	0
+Rhodothermus marinus	10	0	0	0	0	0
+Vatairea macrocarpa	1	0	0	0	0	0
+Rhodotorula dairenensis	1	0	0	0	0	0
+Rhodotorula graminis	1	0	0	0	0	0
+Rhodotorula toruloides	2	0	0	0	0	0
+Rhodovulum sulfidophilum	2	0	0	0	0	0
+Rhyparobia maderae	1	0	0	0	0	0
+Rhodococcus wratislaviensis	2	0	0	0	0	0
+Sphingobium lignivorans	5	0	0	0	0	0
+Sphingobium sp.	12	0	0	0	0	0
+Sphingobium sp. MI1205	1	0	0	0	0	0
+Sphingobium sp. TCM1	1	0	0	0	0	0
+Sphingobium yanoikuyae	2	0	0	0	0	0
+Sphingomonas alpina	1	0	0	0	0	0
+Sphingomonas paucimobilis	7	0	0	0	0	0
+Sphingomonas sp	1	0	0	0	0	0
+Sphingomonas sp.	1	0	0	0	0	0
+Trichormus variabilis	3	0	0	0	0	0
+Sphingomonas sp. A1	7	1	0	0	0	0
+Murraya koenigii	1	0	0	0	0	0
+Sphingomonas sp. TTNP3	2	0	0	0	0	0
+Sphingopyxis alaskensis	3	0	0	0	0	0
+Sphingopyxis granuli	1	0	0	0	0	0
+Sphingopyxis macrogoltabida	2	0	0	0	0	0
+Trichoplax adhaerens	3	0	0	0	0	0
+Trichophyton rubrum	2	0	0	0	0	0
+Sphingosinicella xenopeptidilytica	1	0	0	0	0	0
+Trichonephila clavipes	2	0	0	0	0	0
+Spiroplasma citri	1	0	0	0	0	0
+Spiroplasma eriocheiris	1	0	0	0	0	0
+Trichonephila clavata	2	0	0	0	0	0
+Sphingomonas sp. KT-1	1	0	0	0	0	0
+Trichuris suis	1	0	0	0	0	0
+Solanum melongena	1	0	0	0	0	0
+Solanum pimpinellifolium	1	0	0	0	0	0
+Solanum tuberosum	14	1	0	0	0	0
+Solibacter usitatus	1	0	0	0	0	0
+Solidesulfovibrio fructosivorans	2	0	0	0	0	0
+Solidesulfovibrio fructosivorans JJ]	2	0	0	0	0	0
+Solidesulfovibrio magneticus	2	0	0	0	0	0
+Sorangium cellulosum	7	0	0	0	0	0
+Trichosurus vulpecula	1	0	0	0	0	0
+Sorghum bicolor	11	0	0	0	0	0
+Sphingobium indicum	1	0	0	0	0	0
+Trichosanthes kirilowii	1	0	0	0	0	0
+Sparus aurata	1	0	0	0	0	0
+Spatholobus parviflorus	2	0	0	0	0	0
+Sphaerobacter thermophilus	2	0	0	0	0	0
+Sphingobacterium multivorum	1	0	0	0	0	0
+Sphingobacterium siyangense	1	0	0	0	0	0
+Sphingobacterium spiritivorum	1	0	0	0	0	0
+Sphingobium chlorophenolicum	1	0	0	0	0	0
+Trichosanthes anguina	1	0	0	0	0	0
+Sphingobium faniae	1	0	0	0	0	0
+Sphingobium fuliginis	2	0	0	0	0	0
+Sphingobium herbicidovorans	1	0	0	0	0	0
+Southampton virus	1	0	0	0	0	0
+Staphylococcus phage K	2	0	0	0	0	0
+Staphylococcus phage PVL	1	0	0	0	0	0
+Trichoderma longibrachiatum ATCC 18648	1	0	0	0	0	0
+Staphylococcus phage phi11	1	1	0	0	0	0
+Staphylococcus pseudintermedius	2	0	0	0	0	0
+Staphylococcus saprophyticus subsp. saprophyticus	1	0	0	0	0	0
+Staphylococcus schleiferi	1	0	0	0	0	0
+Staphylococcus simulans	1	0	0	0	0	0
+Staphylococcus warneri	1	0	0	0	0	0
+Staphylothermus marinus	1	0	0	0	0	0
+Steccherinum ochraceum	1	0	0	0	0	0
+Spodoptera frugiperda	4	0	0	0	0	0
+Trichoderma harzianum	5	0	0	0	0	0
+Trichoderma atroviride	2	0	0	0	0	0
+Stenotrophomonas terrae	1	0	0	0	0	0
+Sterkiella nova	2	0	0	0	0	0
+Trichocladium griseum	1	0	0	0	0	0
+Sterolibacterium denitrificans	2	0	0	0	0	0
+Stevia rebaudiana	1	0	0	0	0	0
+Trichinella spiralis	2	0	0	0	0	0
+Stichodactyla helianthus	2	0	0	0	0	0
+Stieleria marina	1	0	0	0	0	0
+Stratiformator vulcanicus	1	0	0	0	0	0
+Streptacidiphilus jiangxiensis	2	0	0	0	0	0
+Trichoderma longibrachiatum	1	0	0	0	0	0
+Sporidiobolus salmonicolor	1	0	0	0	0	0
+Sporomusa ovata	2	0	0	0	0	0
+Sporosarcina globispora	1	0	0	0	0	0
+Sporosarcina pasteurii	6	0	0	0	0	0
+Squalus acanthias	3	0	0	0	0	0
+Trichodysplasia spinulosa-associated polyomavirus	1	0	0	0	0	0
+Stackebrandtia nassauensis	1	0	0	0	0	0
+Staphylococcus argenteus	1	0	0	0	0	0
+Trichodesmium erythraeum	2	0	0	0	0	0
+Staphylococcus aureus M1064	1	0	0	0	0	0
+Staphylococcus aureus subsp. aureus RN4220	1	0	0	0	0	0
+Staphylococcus phage J-Sa36	1	0	0	0	0	0
+Trichoderma reesei	19	0	0	0	0	0
+Staphylococcus carnosus	1	0	0	0	0	0
+Staphylococcus delphini	1	0	0	0	0	0
+Staphylococcus epidermidis	18	2	0	0	0	0
+Staphylococcus equorum	1	0	0	0	0	0
+Staphylococcus haemolyticus	3	0	0	0	0	0
+Staphylococcus hominis	2	0	0	0	0	0
+Staphylococcus lugdunensis	1	0	0	0	0	0
+Staphylococcus phage 69	1	0	0	0	0	0
+Staphylococcus phage 80alpha	1	0	0	0	0	0
+Staphylococcus phage G1	1	0	0	0	0	0
+Staphylococcus phage GRCS	1	0	0	0	0	0
+Staphylococcus capitis	1	0	0	0	0	0
+Tuber melanosporum	1	0	0	0	0	0
+Sedimentibacter hydroxybenzoicus	2	0	0	0	0	0
+Tsukamurella paurometabola	1	0	0	0	0	0
+Segatella baroniae B14	1	0	0	0	0	0
+Segatella bryantii	1	0	0	0	0	0
+Segatella copri DSM 18205	2	0	0	0	0	0
+Segniliparus rugosus	1	0	0	0	0	0
+Selaginella moellendorffii	3	0	0	0	0	0
+Selenomonas ruminantium	3	0	0	0	0	0
+Semliki forest virus	1	0	0	0	0	0
+Sendai virus	1	0	0	0	0	0
+Solanum habrochaites	2	0	0	0	0	0
+Seneca Valley virus (isolate -/United States/SSV-001/2002)	1	0	0	0	0	0
+Senecavirus A	1	0	0	0	0	0
+Serendipita indica	1	0	0	0	0	0
+Serratia fonticola	2	0	0	0	0	0
+Trypanosoma rangeli	1	0	0	0	0	0
+Serratia marcescens subsp. marcescens Db11	1	0	0	0	0	0
+Serratia nematodiphila	1	1	0	0	0	0
+Serratia plymuthica	2	0	0	0	0	0
+Serratia proteamaculans	6	0	0	0	0	0
+Trypanosoma congolense	3	0	0	0	0	0
+Sesbania mosaic virus	1	1	0	0	0	0
+Trypanosoma vivax	1	0	0	0	0	0
+Turnip yellows virus (isolate FL-1)	1	0	0	0	0	0
+Sarocladium strictum	1	0	0	0	0	0
+Satellite panicum mosaic virus	1	0	0	0	0	0
+Turnip yellow mosaic virus (isolate Australia)	1	1	0	0	0	0
+Satellite tobacco necrosis virus 1	1	0	0	0	0	0
+Saxidomus purpurata	2	0	0	0	0	0
+Scadoxus multiflorus	2	0	0	0	0	0
+Turnip yellow mosaic virus	2	1	0	0	0	0
+Scheffersomyces stipitis	3	0	0	0	0	0
+Schistosoma bovis	1	0	0	0	0	0
+Schistosoma haematobium	2	0	0	0	0	0
+Secale cereale	2	0	0	0	0	0
+Schizonepeta tenuifolia	1	0	0	0	0	0
+Schizophyllum commune	1	0	0	0	0	0
+Schizosaccharomyces japonicus	2	0	0	0	0	0
+Tulane virus	1	0	0	0	0	0
+Schwanniomyces occidentalis	2	0	0	0	0	0
+Sclerophytum lochmodes	1	0	0	0	0	0
+Sclerotinia sclerotiorum	1	0	0	0	0	0
+Scophthalmus maximus	1	0	0	0	0	0
+Scutellaria baicalensis	2	0	0	0	0	0
+Scytalidium lignicola	1	0	0	0	0	0
+Scytonema sp. PCC 10023	1	0	0	0	0	0
+Scytonema varium	1	0	0	0	0	0
+Tulasnella calospora MUT 4182	1	0	0	0	0	0
+Sideroxyarcus emersonii	1	0	0	0	0	0
+Simian foamy virus	1	0	0	0	0	0
+Simian immunodeficiency virus	3	0	0	0	0	0
+Simian immunodeficiency virus (isolate Mm142-83)	1	0	0	0	0	0
+Simian immunodeficiency virus (isolate Mm251)	1	0	0	0	0	0
+Simian rotavirus A/SA11	1	0	0	0	0	0
+Simian virus 40	2	1	0	0	0	0
+Simkania negevensis	1	0	0	0	0	0
+Sin Nombre orthohantavirus	1	0	0	0	0	0
+Tritrichomonas foetus	1	0	0	0	0	0
+Sinapis alba	2	0	0	0	0	0
+Trypanosoma brucei rhodesiense	2	0	0	0	0	0
+Sinopodophyllum hexandrum	1	0	0	0	0	0
+Tritonibacter mobilis	2	0	0	0	0	0
+Sinorhizobium fredii	1	0	0	0	0	0
+Sinorhizobium meliloti	2	0	0	0	0	0
+Sinorhizobium sp	1	0	0	0	0	0
+Triticum aestivum	14	0	0	0	0	0
+Trifolium subterraneum	1	0	0	0	0	0
+Trifolium repens	1	0	0	0	0	0
+Siraitia grosvenorii	2	0	0	0	0	0
+Slackia exigua	1	0	0	0	0	0
+Snake adenovirus serotype 1	2	0	0	0	0	0
+Solanum cardiophyllum	1	0	0	0	0	0
+Sindbis virus	2	0	0	0	0	0
+Trypanosoma brucei gambiense	4	0	0	0	0	0
+Sheeppox virus	1	0	0	0	0	0
+Shewanella amazonensis	1	0	0	0	0	0
+Shewanella baltica	1	0	0	0	0	0
+Shewanella benthica	1	0	0	0	0	0
+Shewanella benthica KT99	2	0	0	0	0	0
+Shewanella denitrificans	5	0	0	0	0	0
+Shewanella frigidimarina	3	0	0	0	0	0
+Shewanella loihica	3	0	0	0	0	0
+Trueperella pyogenes	1	0	0	0	0	0
+Shewanella putrefaciens	5	0	0	0	0	0
+Sicarius terrosus	1	0	0	0	0	0
+Shewanella sp. AS-11	1	0	0	0	0	0
+Shewanella sp. HRCR_06	1	0	0	0	0	0
+Shewanella violacea	1	0	0	0	0	0
+Shigella dysenteriae	3	0	0	0	0	0
+Tropaeolum majus	1	0	0	0	0	0
+Shigella flexneri serotype X	1	0	0	0	0	0
+Shigella phage Sf6	4	0	0	0	0	0
+Shigella sonnei	2	0	0	0	0	0
+Shimazuella kribbensis	1	0	0	0	0	0
+Shimwellia blattae	1	0	0	0	0	0
+Shinella zoogloeoides	1	0	0	0	0	0
+Shouchella clausii	2	0	0	0	0	0
+Shewanella sp.	3	0	0	0	0	0
+Carnation Italian ringspot virus	1	0	0	0	0	0
+Carnobacterium alterfunditum	1	0	0	0	0	0
+Castellaniella defragrans	1	0	0	0	0	0
+Catenaria anguillulae PL171	1	0	0	0	0	0
+Catenovulum maritimum	1	0	0	0	0	0
+Catenulispora acidiphila	4	0	0	0	0	0
+Caulobacter hibisci	1	0	0	0	0	0
+Caulobacter sp.	1	0	0	0	0	0
+Cavia porcellus	8	0	0	0	0	0
+Cecembia lonarensis	2	0	0	0	0	0
+Cedar virus	1	1	0	0	0	0
+Cellulomonas biazotea	1	0	0	0	0	0
+Methanosarcina barkeri MS	3	0	0	0	0	0
+Cellulomonas gilvus	1	0	0	0	0	0
+Cellulomonas parahominis	1	0	0	0	0	0
+Cellulomonas sp	1	0	0	0	0	0
+Cellulomonas uda	1	0	0	0	0	0
+Cellulosimicrobium	1	0	0	0	0	0
+Cellulosimicrobium cellulans	1	0	0	0	0	0
+Cellvibrio japonicus	17	0	0	0	0	0
+Cellvibrio mixtus	4	0	0	0	0	0
+Cenchrus americanus	1	0	0	0	0	0
+Centrolobium tomentosum	1	0	0	0	0	0
+Centruroides noxius	1	0	0	0	0	0
+Centruroides sculpturatus	1	0	0	0	0	0
+Cercospora beticola	3	0	0	0	0	0
+Cellulomonas fimi	2	0	0	0	0	0
+Candida tropicalis	6	2	0	0	0	0
+Candida tsukubaensis	1	0	0	0	0	0
+Candidatus Actinomarina minuta	1	0	0	0	0	0
+Candidatus Arsenophonus nilaparvatae	1	0	0	0	0	0
+Candidatus Brocadia fulgida	2	0	0	0	0	0
+Candidatus Cryosericum odellii	1	0	0	0	0	0
+Candidatus Liberibacter solanacearum	1	0	0	0	0	0
+Candidatus Magnetobacterium bavaricum	1	0	0	0	0	0
+Candidatus Methanoperedens nitratireducens	2	0	0	0	0	0
+Candidatus Methanoperedentaceae archaeon GB50	3	0	0	0	0	0
+Candidatus Micrarchaeum acidiphilum ARMAN-2	1	1	0	0	0	0
+Candidatus Scalindua brodae	1	1	0	0	0	0
+Carica papaya	5	1	0	0	0	0
+Candidozyma auris	1	0	0	0	0	0
+Candolleomyces aberdarensis	2	0	0	0	0	0
+Canine adenovirus serotype 2	1	1	0	0	0	0
+Canine coronavirus	1	0	0	0	0	0
+Canine parvovirustype 2 (isolate Dog/United States/CPV-d/1988)	1	1	0	0	0	0
+Capitella teleta	1	0	0	0	0	0
+Capnocytophaga canimorsus	1	0	0	0	0	0
+Capnocytophaga gingivalis	4	0	0	0	0	0
+Capnocytophaga ochracea	1	0	0	0	0	0
+Capsaspora owczarzaki	1	0	0	0	0	0
+Carboxydothermus hydrogenoformans	13	2	0	0	0	0
+Carboxydothermus islandicus	1	0	0	0	0	0
+Caretta caretta	1	0	0	0	0	0
+Candidatus Wolfebacteria bacterium GW2011_GWA2_47_9b	1	0	0	0	0	0
+Chlorocebus aethiops	1	0	0	0	0	0
+Chloroflexus aggregans	1	0	0	0	0	0
+Chondrostereum purpureum	1	0	0	0	0	0
+Choristoneura fumiferana	2	0	0	0	0	0
+Chromobacterium haemolyticum	1	0	0	0	0	0
+Chromobacterium sp. USM2	1	0	0	0	0	0
+Chromobacterium sphagni	3	0	0	0	0	0
+Chromobacterium violaceum	16	0	0	0	0	0
+Chromohalobacter israelensis	6	0	0	0	0	0
+Chromohalobacter sp. 560	1	0	0	0	0	0
+Chrysanthemum morifolium	1	0	0	0	0	0
+Chryseobacterium arthrosphaerae	1	0	0	0	0	0
+Cercospora nicotianae	1	0	0	0	0	0
+Chryseobacterium proteolyticum	1	0	0	0	0	0
+Chryseobacterium sp. CA49	1	0	0	0	0	0
+Chryseobacterium sp. StRB126	1	0	0	0	0	0
+Chrysocyon brachyurus	2	0	0	0	0	0
+Cicer arietinum	2	0	0	0	0	0
+Cichorium intybus	1	0	0	0	0	0
+Cimex lectularius	1	0	0	0	0	0
+Cinachyrella sp. IRI35	1	0	0	0	0	0
+Ciona intestinalis	4	0	0	0	0	0
+Citrobacter amalonaticus	2	0	0	0	0	0
+Citrobacter braakii	1	0	0	0	0	0
+Citrobacter koseri	3	0	0	0	0	0
+Citrobacter rodentium	1	0	0	0	0	0
+Chryseobacterium oncorhynchi	1	0	0	0	0	0
+Cercospora sp. JNU001	1	0	0	0	0	0
+Cerebratulus lacteus	1	0	0	0	0	0
+Cerioporus squamosus	1	0	0	0	0	0
+Cerrena caperata	1	0	0	0	0	0
+Cerrena unicolor	1	0	0	0	0	0
+Chaetomium globosum	2	0	0	0	0	0
+Chaetomium sp	1	0	0	0	0	0
+Chamberlinius hualienensis	1	0	0	0	0	0
+Chandipura virus	1	0	0	0	0	0
+Chelativorans sp.	2	0	0	0	0	0
+Chelatococcus composti	1	0	0	0	0	0
+Chiba virus	1	0	0	0	0	0
+Chikungunya virus	2	1	0	0	0	0
+Chlorobaculum tepidum	11	0	0	0	0	0
+Chironomus thummi thummi	1	0	0	0	0	0
+Chitiniphilus shinanonensis	1	0	0	0	0	0
+Chitinivibrio alkaliphilus ACht1	1	0	0	0	0	0
+Chitinophaga pinensis	2	0	0	0	0	0
+Chlamydia pneumoniae	5	1	0	0	0	0
+Chlamydia trachomatis serovar L2b	1	0	0	0	0	0
+Chlamydomonas moewusii	1	0	0	0	0	0
+Chloracidobacterium thermophilum	1	0	0	0	0	0
+Chlorella sorokiniana	1	0	0	0	0	0
+Chlorella variabilis	1	0	0	0	0	0
+Chlorella virus	1	0	0	0	0	0
+Chlorella vulgaris	1	0	0	0	0	0
+Chlorobaculum parvum	1	0	0	0	0	0
+Chiridius poppei	1	0	0	0	0	0
+Brassica campestris	1	0	0	0	0	0
+Brassica juncea	3	0	0	0	0	0
+Brassica napus	2	0	0	0	0	0
+Brassica rapa subsp. rapa	1	0	0	0	0	0
+Breda virus 1	1	0	0	0	0	0
+Brenneria nigrifluens DSM 30175 = ATCC 13028	1	0	0	0	0	0
+Brevibacillus	1	0	0	0	0	0
+Brevibacillus brevis	5	1	0	0	0	0
+Brevibacillus centrosporus	1	0	0	0	0	0
+Brevibacterium aurantiacum	1	0	0	0	0	0
+Brevibacterium fuscum	1	0	0	0	0	0
+Brevibacterium picturae	1	0	0	0	0	0
+Candida tenuis	1	0	0	0	0	0
+Brome mosaic virus	1	0	0	0	0	0
+Brucella abortus biovar 1	4	0	0	0	0	0
+Brucella anthropi	3	0	0	0	0	0
+Brucella melitensis	1	1	0	0	0	0
+Brucella melitensis biotype 2	1	0	0	0	0	0
+Brucella ovis	4	0	0	0	0	0
+Brucella suis	1	0	0	0	0	0
+Brucella suis biovar 1	4	0	0	0	0	0
+Brugia malayi	7	0	0	0	0	0
+Bubalus bubalis	3	0	0	0	0	0
+Bundibugyo ebolavirus	1	0	0	0	0	0
+Bungarus caeruleus	2	0	0	0	0	0
+Bungarus multicinctus	3	0	0	0	0	0
+Brevibacterium sterolicum	2	0	0	0	0	0
+Bothrops pauloensis	1	0	0	0	0	0
+Bothrops pirajai	2	0	0	0	0	0
+Botrytis aclada	1	0	0	0	0	0
+Botrytis cinerea	1	0	0	0	0	0
+Bourbon virus	1	0	0	0	0	0
+Bovine Schmallenberg virus (isolate Bovine/BH80/Germany/2011)	2	1	0	0	0	0
+Bovine coronavirus	1	0	0	0	0	0
+Bovine herpesvirus 1	1	0	0	0	0	0
+Bovine immunodeficiency virus	1	0	0	0	0	0
+Bovine leukemia virus	2	0	0	0	0	0
+Bovine rotavirus G10	1	0	0	0	0	0
+Bovine viral diarrhea virus	2	1	0	0	0	0
+Branchiostoma lanceolatum	3	0	0	0	0	0
+Brachybacterium faecium	1	0	0	0	0	0
+Brachypodium distachyon	1	0	0	0	0	0
+Brachypteracias leptosomus	1	0	0	0	0	0
+Bradyrhizobium aeschynomenes	2	0	0	0	0	0
+Bradyrhizobium denitrificans	1	0	0	0	0	0
+Bradyrhizobium elkanii	2	0	0	0	0	0
+Bradyrhizobium japonicum	1	0	0	0	0	0
+Bradyrhizobium oligotrophicum S58	1	0	0	0	0	0
+Bradyrhizobium sp	1	0	0	0	0	0
+Bradyrhizobium sp.	2	0	0	0	0	0
+Bradyrhizobium yuanmingense	1	0	0	0	0	0
+Branchiostoma belcheri tsingtauense	1	0	0	0	0	0
+Branchiostoma floridae	4	0	0	0	0	0
+Bovine viral diarrhea virus (isolate NADL)	1	0	0	0	0	0
+Caldicellulosiruptor acetigenus	1	0	0	0	0	0
+Caldicellulosiruptor bescii	5	0	0	0	0	0
+Caldicellulosiruptor hydrothermalis	1	0	0	0	0	0
+Caldicellulosiruptor owensensis	1	0	0	0	0	0
+Caldicellulosiruptor saccharolyticus	4	0	0	0	0	0
+Calditerrivibrio nitroreducens	1	0	0	0	0	0
+Calloselasma rhodostoma	8	0	0	0	0	0
+Caloramator australicus RC3	1	0	0	0	0	0
+Calotropis gigantea	1	0	0	0	0	0
+Calotropis procera	1	0	0	0	0	0
+Calystegia sepium	1	0	0	0	0	0
+Camellia sinensis	2	0	0	0	0	0
+Bunyamwera virus	1	0	0	0	0	0
+Camponotus floridanus	2	0	0	0	0	0
+Camponotus japonicus	1	0	0	0	0	0
+Campylobacter concisus	2	0	0	0	0	0
+Campylobacter jejuni subsp. jejuni PT14	1	0	0	0	0	0
+Campylobacter jejuni subsp. jejuni serotype O:23/36	6	0	0	0	0	0
+Campylobacter lari	1	0	0	0	0	0
+Canavalia boliviana	1	0	0	0	0	0
+Canavalia brasiliensis	1	0	0	0	0	0
+Canavalia cathartica	2	0	0	0	0	0
+Canavalia gladiata	1	0	0	0	0	0
+Canavalia lineata	1	1	0	0	0	0
+Canavalia rosea	3	0	0	0	0	0
+Candida glabrata	12	0	0	0	0	0
+Camellia sinensis var. sinensis	1	0	0	0	0	0
+Bunyavirus La Crosse	2	1	0	0	0	0
+Bunyavirus La Crosse (isolate Human/United States/L78/1978)	1	0	0	0	0	0
+Burkholderia ambifaria	4	0	0	0	0	0
+Burkholderia cenocepacia	22	0	0	0	0	0
+Burkholderia cepacia	9	0	0	0	0	0
+Burkholderia diffusa	1	0	0	0	0	0
+Burkholderia gladioli	2	0	0	0	0	0
+Burkholderia glumae	3	0	0	0	0	0
+Burkholderia multivorans	9	0	0	0	0	0
+Burkholderia oklahomensis	1	0	0	0	0	0
+Burkholderia plantarii	1	0	0	0	0	0
+Burkholderia sp	1	0	0	0	0	0
+Burkholderia stabilis	1	0	0	0	0	0
+Caldibacillus thermoamylovorans	1	0	0	0	0	0
+Burkholderia ubonensis subsp. mesacidophila	1	0	0	0	0	0
+Burkholderia vietnamiensis	5	0	0	0	0	0
+Butea monosperma	1	1	0	0	0	0
+Butyrivibrio proteoclasticus	2	0	0	0	0	0
+CAS virus	2	0	0	0	0	0
+Caenorhabditis japonica	1	0	0	0	0	0
+Caenorhabditis remanei	1	0	0	0	0	0
+Cafeteria roenbergensis virus	1	0	0	0	0	0
+Cafeteriavirus-dependent mavirus	2	0	0	0	0	0
+Caldalkalibacillus thermarum	5	0	0	0	0	0
+Caldanaerobacter subterraneus subsp. yonseiensis KB-1	1	0	0	0	0	0
+Caldanaerobius polysaccharolyticus	2	0	0	0	0	0
+Caldiarchaeum subterraneum	3	1	0	0	0	0
+Burkholderia stagnalis	1	0	0	0	0	0
+Cyanophora paradoxa	1	0	0	0	0	0
+Cyanothece sp.	2	0	0	0	0	0
+Cycas revoluta	1	0	0	0	0	0
+Cyclobacterium marinum	1	0	0	0	0	0
+Cyclocybe aegerita	4	0	0	0	0	0
+Cydia pomonella granulosis virus (isolate Mexico/1963)	1	0	0	0	0	0
+Cygnus atratus	1	0	0	0	0	0
+Cylindrospermopsis raciborskii T3	1	0	0	0	0	0
+Cylindrospermum licheniforme UTEX B 2014	2	0	0	0	0	0
+Cylindrospermum stagnale PCC 7417	1	0	0	0	0	0
+Cypridina noctiluca	1	0	0	0	0	0
+Cyprinid herpesvirus 3	1	1	0	0	0	0
+Citrobacter sedlakii	1	0	0	0	0	0
+Cystobacter fuscus	1	0	0	0	0	0
+Cystovirus phi6	1	0	0	0	0	0
+Cytaeis uchidae	1	0	0	0	0	0
+Cytobacillus firmus	1	0	0	0	0	0
+Cytophaga hutchinsonii	1	0	0	0	0	0
+DG-75 Murine leukemia virus	1	0	0	0	0	0
+Dabie bandavirus	4	0	0	0	0	0
+Daboia russelii	1	0	0	0	0	0
+Daboia siamensis	1	0	0	0	0	0
+Daphnia magna	1	0	0	0	0	0
+Daphnia pulex	1	0	0	0	0	0
+Datura metel	1	0	0	0	0	0
+Datura stramonium	1	0	0	0	0	0
+Cyprinus carpio	2	0	0	0	0	0
+Cryolaternula elliptica	1	0	0	0	0	0
+Cryphonectria parasitica	1	0	0	0	0	0
+Cryptococcus neoformans	5	0	0	0	0	0
+Cryptopygus antarcticus	1	0	0	0	0	0
+Cryptosporangium aurantiacum	1	0	0	0	0	0
+Cryptosporidium hominis	3	0	0	0	0	0
+Cryptosporidium parvum	6	0	0	0	0	0
+Ctenopharyngodon idella	3	0	0	0	0	0
+Cucumber mosaic virus	1	0	0	0	0	0
+Cucumis melo	3	0	0	0	0	0
+Cucumis sativus	1	0	0	0	0	0
+Cucurbita maxima	1	0	0	0	0	0
+Cyanophage S-TIM5	1	1	0	0	0	0
+Cucurbita pepo	1	0	0	0	0	0
+Cucurbita pepo var. melopepo	1	0	0	0	0	0
+Cupiennius salei	1	0	0	0	0	0
+Cupriavidus sp. P4-10-C	1	0	0	0	0	0
+Curcuma longa	1	0	0	0	0	0
+Curvularia inaequalis	1	0	0	0	0	0
+Cutaneotrichosporon moniliiforme	1	0	0	0	0	0
+Cutibacterium acnes	3	0	0	0	0	0
+Cutibacterium acnes subsp. acnes	1	0	0	0	0	0
+Cyanidioschyzon sp. 5508	1	0	0	0	0	0
+Cyanidium caldarium	2	0	0	0	0	0
+Cyanobacterium aponinum	1	0	0	0	0	0
+Cyanophage S-2L	1	0	0	0	0	0
+Cucurbita moschata	1	0	0	0	0	0
+Desulfarculus baarsii	1	0	0	0	0	0
+Desulfitobacterium hafniense	7	1	0	0	0	0
+Desulfobacula toluolica	1	0	0	0	0	0
+Desulfococcus multivorans	1	0	0	0	0	0
+Desulfocurvibacter africanus	3	0	0	0	0	0
+Desulfomicrobium baculatum	2	0	0	0	0	0
+Desulfomicrobium norvegicum	1	0	0	0	0	0
+Desulfotalea psychrophila	1	0	0	0	0	0
+Desulfovibrio desulfuricans	10	0	0	0	0	0
+Desulfurella acetivorans	1	0	0	0	0	0
+Desulfurobacterium thermolithotrophum	1	0	0	0	0	0
+Desulfurococcus amylolyticus	1	0	0	0	0	0
+Daucus carota	2	0	0	0	0	0
+Dianthus caryophyllus	1	0	0	0	0	0
+Diaphorobacter sp. DS2	1	0	0	0	0	0
+Diaporthe amygdali	1	0	0	0	0	0
+Diaporthe leptostromiformis	1	0	0	0	0	0
+Diaporthe longicolla	1	0	0	0	0	0
+Dichelobacter nodosus	1	0	0	0	0	0
+Dickeya dadantii	5	0	0	0	0	0
+Dictyoglomus thermophilum	3	0	0	0	0	0
+Digitalis lanata	1	0	0	0	0	0
+Dinoroseobacter shibae	2	0	0	0	0	0
+Dioclea guianensis	1	0	0	0	0	0
+Dioclea virgata	1	0	0	0	0	0
+Dioscorea japonica	1	0	0	0	0	0
+Desulfurococcus mucosus	1	0	0	0	0	0
+Davallia tyermanii	1	0	0	0	0	0
+Debaryomyces nepalensis	1	0	0	0	0	0
+Dechloromonas aromatica	2	0	0	0	0	0
+Deerpox virus	1	0	0	0	0	0
+Deferribacter desulfuricans	1	0	0	0	0	0
+Defluviitalea phaphyphila	1	0	0	0	0	0
+Deformed wing virus	1	0	0	0	0	0
+Dehalococcoides mccartyi	2	0	0	0	0	0
+Dehalococcoides mccartyi BTF08	1	0	0	0	0	0
+Deinagkistrodon acutus	7	0	0	0	0	0
+Deinococcus aerius	2	0	0	0	0	0
+Deinococcus deserti	2	0	0	0	0	0
+Deinococcus geothermalis	2	0	0	0	0	0
+Desert Shield virus	1	0	0	0	0	0
+Deinococcus wulumuqiensis	1	0	0	0	0	0
+Delftia acidovorans	3	0	0	0	0	0
+Delftia sp.	1	0	0	0	0	0
+Dendroaspis angusticeps	3	0	0	0	0	0
+Dendroaspis polylepis polylepis	2	0	0	0	0	0
+Dendronephthya sp. SSAL-2002	1	0	0	0	0	0
+Dendrothele bispora	1	0	0	0	0	0
+Dengue virus type 1	2	0	0	0	0	0
+Dengue virus type 3	8	0	0	0	0	0
+Denitrovibrio acetiphilus	1	0	0	0	0	0
+Dermatophagoides farinae	3	0	0	0	0	0
+Dermatophagoides pteronyssinus	2	0	0	0	0	0
+Deschampsia antarctica	1	0	0	0	0	0
+Deinococcus indicus	1	0	0	0	0	0
+Clostridium butyricum E4 str. BoNT E BL5262	1	0	0	0	0	0
+Clostridium cavendishii DSM 21758	1	0	0	0	0	0
+Clostridium cellulovorans	3	0	0	0	0	0
+Clostridium cochlearium	2	0	0	0	0	0
+Clostridium intestinale URNW	1	0	0	0	0	0
+Clostridium kluyveri	1	0	0	0	0	0
+Clostridium ljungdahlii	1	1	0	0	0	0
+Clostridium novyi	1	0	0	0	0	0
+Clostridium pasteurianum	5	1	0	0	0	0
+Clostridium perfringens B str. ATCC 3626	1	0	0	0	0	0
+Clostridium perfringens D str. JGS1721	1	0	0	0	0	0
+Clostridium scatologenes	2	0	0	0	0	0
+Crotalus durissus terrificus	4	0	0	0	0	0
+Clostridium tetanomorphum	1	0	0	0	0	0
+Clupea harengus	1	0	0	0	0	0
+Coccidioides immitis	2	0	0	0	0	0
+Coccidioides posadasii	1	0	0	0	0	0
+Coccomyxa sp. PA	1	0	0	0	0	0
+Cochliobolus lunatus	1	0	0	0	0	0
+Cocos nucifera	1	0	0	0	0	0
+Codakia orbicularis	1	0	0	0	0	0
+Coffea canephora	1	0	0	0	0	0
+Cohnella abietis	1	0	0	0	0	0
+Cohnella laeviribosi	1	0	0	0	0	0
+Coleus scutellarioides	2	0	0	0	0	0
+Colinus virginianus	1	0	0	0	0	0
+Clostridium scindens	1	0	0	0	0	0
+Citrobacter sp. MY-5	1	0	0	0	0	0
+Citrobacter sp. RFL231	1	1	0	0	0	0
+Citrobacter sp. S-77	2	0	0	0	0	0
+Citrullus lanatus	1	0	0	0	0	0
+Citrus sinensis	3	1	0	0	0	0
+Cladosporium halotolerans	1	0	0	0	0	0
+Cladosporium herbarum	1	0	0	0	0	0
+Clarkia breweri	1	0	0	0	0	0
+Classical swine fever virus - Alfort/187	1	0	0	0	0	0
+Clavibacter michiganensis subsp. michiganensis	1	0	0	0	0	0
+Clavularia sp.	1	0	0	0	0	0
+Clitocybe nebularis	1	0	0	0	0	0
+Clitoria ternatea	2	0	0	0	0	0
+Clostridium butyricum	1	0	0	0	0	0
+Clonostachys rosea	3	0	0	0	0	0
+Clostridioides difficile	43	2	0	0	0	0
+Clostridioides difficile ATCC 9689 = DSM 1296	1	0	0	0	0	0
+Clostridioides difficile NAP08	1	0	0	0	0	0
+Clostridioides mangenotii	1	1	0	0	0	0
+Clostridioides phage phiCD27	1	0	0	0	0	0
+Clostridium acetobutylicum	15	2	0	0	0	0
+Clostridium aminobutyricum	1	0	0	0	0	0
+Clostridium autoethanogenum DSM 10061	1	0	0	0	0	0
+Clostridium beijerinckii	7	0	0	0	0	0
+Clostridium botulinum B	1	0	0	0	0	0
+Clostridium botulinum C phage	5	0	0	0	0	0
+Clostridium botulinum D phage	2	1	0	0	0	0
+Clonorchis sinensis	2	0	0	0	0	0
+Corynebacterium glutamicum ATCC 14067	1	0	0	0	0	0
+Corynebacterium lipophiloflavum	1	0	0	0	0	0
+Corynebacterium pseudotuberculosis	1	0	0	0	0	0
+Corynebacterium sp.	5	0	0	0	0	0
+Corynebacterium striatum	1	0	0	0	0	0
+Corynebacterium ulcerans	1	0	0	0	0	0
+Coturnix japonica	1	0	0	0	0	0
+Cowpea mosaic virus	1	0	0	0	0	0
+Cowpox virus	2	0	0	0	0	0
+Coxiella burnetii	4	0	0	0	0	0
+Coxsackievirus A16	4	0	0	0	0	0
+Coxsackievirus A24	1	0	0	0	0	0
+Colletotrichum gloeosporioides	1	0	0	0	0	0
+Coxsackievirus B3	3	1	0	0	0	0
+Crambe hispanica subsp. abyssinica	1	0	0	0	0	0
+Crateva tapia	1	0	0	0	0	0
+Cratylia argentea	1	0	0	0	0	0
+Crenomytilus grayanus	1	0	0	0	0	0
+Cricetid gammaherpesvirus 2	1	0	0	0	0	0
+Crimean-Congo hemorrhagic fever virus	3	1	0	0	0	0
+Crithidia fasciculata	4	0	0	0	0	0
+Croceicoccus marinus	1	0	0	0	0	0
+Crocosphaera subtropica	3	0	0	0	0	0
+Cronobacter sakazakii	3	0	0	0	0	0
+Cronobacter turicensis	1	0	0	0	0	0
+Crotalus adamanteus	1	0	0	0	0	0
+Coxsackievirus B1	1	0	0	0	0	0
+Colletotrichum graminicola	2	0	0	0	0	0
+Colletotrichum higginsianum	1	0	0	0	0	0
+Colletotrichum tofieldiae	1	0	0	0	0	0
+Collinsella aerofaciens	2	0	0	0	0	0
+Colocasia esculenta	3	0	0	0	0	0
+Columba livia	3	0	0	0	0	0
+Colwellia psychrerythraea	6	1	0	0	0	0
+Comamonas aquatilis	1	0	0	0	0	0
+Comamonas sp	2	0	0	0	0	0
+Comamonas sp. JS765	2	0	0	0	0	0
+Comamonas testosteroni TK102	1	0	0	0	0	0
+Companilactobacillus farciminis	1	0	0	0	0	0
+Conger myriaster	2	0	0	0	0	0
+Corynactis californica	1	0	0	0	0	0
+Conticribra weissflogii	1	0	0	0	0	0
+Conus mucronatus	2	0	0	0	0	0
+Conus striatus	2	1	0	0	0	0
+Coprinopsis cinerea	12	0	0	0	0	0
+Coprinus comatus	1	0	0	0	0	0
+Coptis chinensis	1	0	0	0	0	0
+Coptis japonica	1	0	0	0	0	0
+Corallina pilulifera	1	0	0	0	0	0
+Corallococcus coralloides	1	0	0	0	0	0
+Coreopsis grandiflora	1	0	0	0	0	0
+Coriolopsis gallica	1	0	0	0	0	0
+Coriolopsis trogii	1	0	0	0	0	0
+Corticium sp.	1	0	0	0	0	0
+Conioselinum anthriscoides	1	0	0	0	0	0
+Allochromatium vinosum	8	0	0	0	0	0
+Alocasia macrorrhizos	1	0	0	0	0	0
+Aloe arborescens	1	0	0	0	0	0
+Alongshan virus	1	0	0	0	0	0
+Alopecurus myosuroides	1	0	0	0	0	0
+Alphamesonivirus 1 (isolate Aedes harrisoni/Cote d'Ivoire/C79/2004)	1	0	0	0	0	0
+Alphatron virus	1	0	0	0	0	0
+Altericroceibacterium indicum	3	0	0	0	0	0
+Alternaria alternata	1	0	0	0	0	0
+Alteromonas macleodii	1	0	0	0	0	0
+Alteromonas marina	1	0	0	0	0	0
+Alteromonas sp	1	0	0	0	0	0
+Bothrops moojeni	2	0	0	0	0	0
+Alvinella pompejana	1	0	0	0	0	0
+Amaranthus caudatus	1	0	0	0	0	0
+Amblyomma americanum	1	0	0	0	0	0
+Amblyomma cajennense	1	0	0	0	0	0
+Amborella trichopoda	1	0	0	0	0	0
+Ambrosia artemisiifolia	2	0	0	0	0	0
+Ambystoma mexicanum	1	0	0	0	0	0
+Aminobacter niigataensis	2	0	0	0	0	0
+Aminobacterium colombiense	1	0	0	0	0	0
+Amphibacillus xylanus	1	0	0	0	0	0
+Amphidinium carterae	1	0	0	0	0	0
+Amphimedon queenslandica	1	0	0	0	0	0
+Amphitrite ornata	2	0	0	0	0	0
+Alteromonas sp.	1	0	0	0	0	0
+Albidiferax ferrireducens	1	0	0	0	0	0
+Albifimbria verrucaria	1	0	0	0	0	0
+Alcaligenes faecalis	11	0	0	0	0	0
+Alcaligenes sp.	1	0	0	0	0	0
+Alcaligenes xylosoxydans xylosoxydans	6	1	0	0	0	0
+Alcanivorax borkumensis	1	0	0	0	0	0
+Alcanivorax sp. KX64203	1	1	0	0	0	0
+Aldabrachelys gigantea	2	0	0	0	0	0
+Aleuria aurantia	1	0	0	0	0	0
+Aliarcobacter butzleri	1	0	0	0	0	0
+Alicycliphilus denitrificans	1	0	0	0	0	0
+Alicyclobacillus acidocaldarius	1	0	0	0	0	0
+Allobosea massiliensis	1	0	0	0	0	0
+Alicyclobacillus sendaiensis	1	0	0	0	0	0
+Alicyclobacillus sp. TP7	1	0	0	0	0	0
+Aliivibrio fischeri	6	1	0	0	0	0
+Alistipes finegoldii	2	0	0	0	0	0
+Alistipes onderdonkii	1	0	0	0	0	0
+Alistipes onderdonkii subsp. vulgaris	1	0	0	0	0	0
+Alkalihalobacillus alcalophilus	1	0	0	0	0	0
+Alkalihalobacillus alcalophilus ATCC 27647 = CGMCC 1.3604	1	0	0	0	0	0
+Alkalihalophilus pseudofirmus	1	0	0	0	0	0
+Alkalimonas amylolytica	1	0	0	0	0	0
+Alkaliphilus oremlandii	3	1	0	0	0	0
+Allium cepa	1	0	0	0	0	0
+Allium sativum	1	0	0	0	0	0
+Alicyclobacillus acidoterrestris	2	0	0	0	0	0
+Andes orthohantavirus	1	0	0	0	0	0
+Androctonus australis	1	0	0	0	0	0
+Anemonia manjano	1	0	0	0	0	0
+Aneurinibacillus sp. AM-1	1	0	0	0	0	0
+Aneurinibacillus thermoaerophilus	2	0	0	0	0	0
+Anguilla japonica	1	0	0	0	0	0
+Anisodus acutangulus	1	0	0	0	0	0
+Ankistrodesmus falcatus	1	0	0	0	0	0
+Anolis carolinensis	1	0	0	0	0	0
+Anopheles culicifacies	3	0	0	0	0	0
+Anopheles darlingi	1	0	0	0	0	0
+Anopheles dirus	1	0	0	0	0	0
+Amycolatopsis azurea DSM 43854	1	0	0	0	0	0
+Anopheles gambiae	17	0	0	0	0	0
+Anopheles stephensi	1	0	0	0	0	0
+Anoxybacillus ayderensis	2	0	0	0	0	0
+Anoxybacillus ayderensis G10	1	0	0	0	0	0
+Anoxybacillus sp. LM18-11	1	0	0	0	0	0
+Anser anser anser	1	0	0	0	0	0
+Anser indicus	2	0	0	0	0	0
+Antarctic bacterium TAB5	1	0	0	0	0	0
+Antarctomyces psychrotrophicus	1	0	0	0	0	0
+Antheraea mylitta cypovirus 4	1	0	0	0	0	0
+Anthomedusae sp. DC-2005	1	0	0	0	0	0
+Anthopleura japonica	1	0	0	0	0	0
+Aphanizomenon flos-aquae	2	1	0	0	0	0
+Anopheles funestus	1	0	0	0	0	0
+Amycolatopsis jejuensis	1	0	0	0	0	0
+Amycolatopsis mediterranei	6	0	0	0	0	0
+Amycolatopsis methanolica 239	1	0	0	0	0	0
+Amycolatopsis orientalis	8	0	0	0	0	0
+Amycolatopsis orientalis subsp. vinearia	1	0	0	0	0	0
+Amycolatopsis sp	2	0	0	0	0	0
+Amycolatopsis sp.	3	0	0	0	0	0
+Amycolatopsis thermoflava	1	0	0	0	0	0
+Amycolatopsis thermoflava N1165	1	0	0	0	0	0
+Amyelois transitella	1	0	0	0	0	0
+Anabaena cylindrica	1	0	0	0	0	0
+Anabaena sp.	1	1	0	0	0	0
+Anabaena sp. 90	1	0	0	0	0	0
+Ancylostoma ceylanicum	3	0	0	0	0	0
+Anadara inaequivalvis	3	0	0	0	0	0
+Anaerobiospirillum succiniciproducens	1	0	0	0	0	0
+Anaerocellum danielii	1	0	0	0	0	0
+Anaerolinea thermophila	1	0	0	0	0	0
+Anaeromyces mucronatus	1	0	0	0	0	0
+Anaeromyxobacter dehalogenans	1	0	0	0	0	0
+Anaeromyxobacter sp.	1	0	0	0	0	0
+Anaerotignum propionicum	1	0	0	0	0	0
+Ananas comosus	3	0	0	0	0	0
+Anaplasma phagocytophilum	3	0	0	0	0	0
+Anas platyrhynchos	10	2	0	0	0	0
+Anas platyrhynchos platyrhynchos	1	0	0	0	0	0
+Ancylobacter novellus	5	0	0	0	0	0
+Anabas testudineus	1	0	0	0	0	0
+Yersinia enterocolitica subsp. enterocolitica	1	0	0	0	0	0
+Yersinia enterocolitica subsp. palearctica serotype O:3	1	0	0	0	0	0
+Yersinia entomophaga	1	0	0	0	0	0
+Yersinia mollaretii	1	0	0	0	0	0
+Yersinia pseudotuberculosis	4	0	0	0	0	0
+Yersinia pseudotuberculosis serotype I	6	0	0	0	0	0
+Yersinia ruckeri	1	0	0	0	0	0
+Zika virus	10	0	0	0	0	0
+Zika virus (isolate ZIKV/Human/French Polynesia/10087PF/2013)	1	1	0	0	0	0
+Zingiber officinale	1	0	0	0	0	0
+Zoanthus sp.	2	0	0	0	0	0
+Zoarces americanus	1	0	0	0	0	0
+Ailuropoda melanoleuca	1	0	0	0	0	0
+Zobellia galactanivorans	12	0	0	0	0	0
+Zonocerus variegatus	1	0	0	0	0	0
+Zygosaccharomyces rouxii	1	0	0	0	0	0
+[Actinomadura] parvosata subsp. kistnae	1	0	0	0	0	0
+AKV murine leukemia virus	1	0	0	0	0	0
+Actinoalloteichus hymeniacidonis	2	0	0	0	0	0
+Actinoalloteichus sp. WH1-2216-6	2	0	0	0	0	0
+Actinobacillus minor NM305	1	0	0	0	0	0
+Actinobacillus pleuropneumoniae	2	0	0	0	0	0
+Actinobacillus pleuropneumoniae serotype 5b	1	0	0	0	0	0
+Actinobacillus succinogenes	2	0	0	0	0	0
+Actinobacillus suis	1	0	0	0	0	0
+Actinokineospora fastidiosa	1	0	0	0	0	0
+Zoarces elongatus	1	0	0	0	0	0
+Acaryochloris marina	1	0	0	0	0	0
+Acetabularia acetabulum	1	0	0	0	0	0
+Acetivibrio cellulolyticus	3	0	0	0	0	0
+Acetivibrio clariflavus	1	0	0	0	0	0
+Acetivibrio thermocellus	49	2	0	0	0	0
+Acetoanaerobium sticklandii	3	0	0	0	0	0
+Acetobacter aceti	3	0	0	0	0	0
+Acetobacter pasteurianus	1	0	0	0	0	0
+Achaetomiella virescens	1	0	0	0	0	0
+Achromobacter lyticus	1	0	0	0	0	0
+Achromobacter obae	1	0	0	0	0	0
+Acidaminococcus fermentans	2	0	0	0	0	0
+Acanthamoeba castellanii	3	0	0	0	0	0
+Acidianus ambivalens	3	0	0	0	0	0
+Yersinia enterocolitica serotype O:8 / biotype 1B	5	0	0	0	0	0
+Actinidia eriantha	1	0	0	0	0	0
+human adenovirus 52	1	0	0	0	0	0
+[Empedobacter] haloabium	1	0	0	0	0	0
+Acidobacterium capsulatum	1	0	0	0	0	0
+unidentified influenza virus	3	0	0	0	0	0
+Yellow fever virus	3	0	0	0	0	0
+Yellow fever virus (isolate Angola/14FA/1971)	1	0	0	0	0	0
+Yellowtail ascites virus - Y-6	1	0	0	0	0	0
+Yersinia aldovae	1	0	0	0	0	0
+Yersinia aleksiciae	1	0	0	0	0	0
+Yersinia enterocolitica W22703	5	0	0	0	0	0
+Acidaminococcus sp.	1	0	0	0	0	0
+Aerococcus urinae	1	1	0	0	0	0
+Aeromonas enteropelogenes	1	0	0	0	0	0
+Aeromonas jandaei	1	0	0	0	0	0
+Aeromonas mytilicola subsp. aquatica	1	0	0	0	0	0
+Aeromonas phage 44RR2.8t	1	0	0	0	0	0
+Aeromonas salmonicida	1	0	0	0	0	0
+Aeromonas salmonicida subsp. achromogenes	1	0	0	0	0	0
+Aeromonas sobria	1	0	0	0	0	0
+Aetokthonos hydrillicola	2	0	0	0	0	0
+Afifella pfennigii	1	0	0	0	0	0
+Afipia carboxidovorans	3	0	0	0	0	0
+African swine fever virus (isolate Pig/Kenya/KEN-50/1950)	1	0	0	0	0	0
+Actinomadura kijaniata	3	0	0	0	0	0
+Agathobacter rectalis	1	0	0	0	0	0
+Aggregatibacter aphrophilus	2	0	0	0	0	0
+Agkistrodon contortrix contortrix	1	0	0	0	0	0
+Agkistrodon laticinctus	1	0	0	0	0	0
+Agroathelia rolfsii	2	0	0	0	0	0
+Agrobacterium radiobacter	2	0	0	0	0	0
+Agrobacterium sp.	2	0	0	0	0	0
+Agrobacterium tomkonis CFBP 6623	1	0	0	0	0	0
+Agrobacterium tumefaciens A6	2	1	0	0	0	0
+Agrobacterium tumefaciens LBA4213	1	0	0	0	0	0
+Agrobacterium tumefaciens str. B6	1	0	0	0	0	0
+Agrocybe pediades	1	0	0	0	0	0
+Aichi virus	1	0	0	0	0	0
+African swine fever virus (isolate Tick/South Africa/Pretoriuskop Pr4/1996)	1	0	0	0	0	0
+Actinomadura luzonensis	1	0	0	0	0	0
+Actinomadura melliaura	2	0	0	0	0	0
+Actinomadura meyerae	1	0	0	0	0	0
+Actinomadura sp.	1	0	0	0	0	0
+Actinomadura sp. ATCC 39365	1	0	0	0	0	0
+Actinomadura verrucosospora	1	0	0	0	0	0
+Actinomyces naeslundii	1	0	0	0	0	0
+Actinomycete sp.	1	0	0	0	0	0
+Actinomycetospora chiangmaiensis	1	0	0	0	0	0
+Actinoplanes missouriensis	1	0	0	0	0	0
+Actinoplanes sp.	1	0	0	0	0	0
+Actinoplanes teichomyceticus	8	0	0	0	0	0
+Actinosynnema pretiosum subsp. pretiosum	1	0	0	0	0	0
+Aerococcus tenax	1	0	0	0	0	0
+Adeno-associated virus 2 (isolate Srivastava/1982)	1	1	0	0	0	0
+Adeno-associated virus 3B	1	0	0	0	0	0
+Adeno-associated virus 6	1	0	0	0	0	0
+Adeno-associated virus 8	1	0	0	0	0	0
+Adiantum capillus-veneris	1	0	0	0	0	0
+Adineta vaga	2	0	0	0	0	0
+Advenella mimigardefordensis	2	0	0	0	0	0
+Aedes albopictus	1	0	0	0	0	0
+Aegle marmelos	1	0	0	0	0	0
+Aequorea coerulescens	1	0	0	0	0	0
+Aequorea victoria	4	1	0	0	0	0
+Aeribacillus pallidus	1	0	0	0	0	0
+Aerococcus mictus	1	1	0	0	0	0
+Adeno-associated virus - 1	1	0	0	0	0	0
+Bacteriophage H30	1	0	0	0	0	0
+Bacteroides	1	0	0	0	0	0
+Bacteroides acidifaciens	1	0	0	0	0	0
+Bacteroides caccae	2	0	0	0	0	0
+Bacteroides caccae CL03T12C61	2	0	0	0	0	0
+Bacteroides cellulosilyticus DSM 14838	2	0	0	0	0	0
+Bacteroides eggerthii	1	0	0	0	0	0
+Bacteroides eggerthii 1_2_48FAA	1	0	0	0	0	0
+Bacteroides faecium	1	0	0	0	0	0
+Bacteroides fluxus YIT 12057	1	0	0	0	0	0
+Bacteroides intestinalis DSM 17393	3	0	0	0	0	0
+Bacteroides ovatus	9	0	0	0	0	0
+Aphanothece halophytica	1	0	0	0	0	0
+Bacteroides uniformis	10	0	0	0	0	0
+Bacteroides uniformis str. 3978 T3 ii	1	0	0	0	0	0
+Bacteroides xylanisolvens XB1A	2	0	0	0	0	0
+Bacteroidetes bacterium AC2a	1	0	0	0	0	0
+Badhamia polycephala	4	1	0	0	0	0
+Balaena mysticetus	1	0	0	0	0	0
+Baliospermum montanum	1	0	0	0	0	0
+Bambusicola thoracicus	1	0	0	0	0	0
+Banna virus	1	0	0	0	0	0
+Bartonella birtlesii LL-WM9	1	0	0	0	0	0
+Bartonella clarridgeiae	1	0	0	0	0	0
+Bartonella henselae	4	1	0	0	0	0
+Bartonella quintana	2	0	0	0	0	0
+Bacteroides salyersiae CL02T12C01	1	0	0	0	0	0
+Bacillus sp. KSM-K38	1	0	0	0	0	0
+Bacillus sp. KSM-KP43	1	0	0	0	0	0
+Bacillus sp. N16-5	2	0	0	0	0	0
+Bacillus sp. NG-27	1	0	0	0	0	0
+Bacillus sp. RAPc8	2	0	0	0	0	0
+Bacillus sp. snu-7	1	0	0	0	0	0
+Bacillus spizizenii	7	1	0	0	0	0
+Bacillus spizizenii ATCC 6633 = JCM 2499	2	0	0	0	0	0
+Bacillus stratosphericus LAMA 585	1	0	0	0	0	0
+Bacillus subtilis PY79	1	0	0	0	0	0
+Bacillus subtilis subsp. natto	5	0	0	0	0	0
+Bacillus tequilensis	1	0	0	0	0	0
+Bacillus velezensis	4	0	0	0	0	0
+Bacillus thermotolerans	2	0	0	0	0	0
+Bacillus thermozeamaize	1	0	0	0	0	0
+Bacillus thuringiensis	12	1	0	0	0	0
+Bacillus thuringiensis HD-789	1	0	0	0	0	0
+Bacillus thuringiensis serovar andalousiensis	1	0	0	0	0	0
+Bacillus thuringiensis serovar kurstaki	1	0	0	0	0	0
+Bacillus thuringiensis serovar kurstaki str. YBT-1520	1	0	0	0	0	0
+Bacillus thuringiensis serovar thuringiensis	1	0	0	0	0	0
+Bacillus thuringiensis subsp. aizawai	1	0	0	0	0	0
+Bacillus thuringiensis subsp. israelensis	5	0	0	0	0	0
+Bacillus thuringiensis subsp. jegathesan	1	0	0	0	0	0
+Bacillus thuringiensis subsp. kurstaki	2	0	0	0	0	0
+Bacillus thuringiensis subsp. tenebrionis	1	0	0	0	0	0
+Bacillus thermoproteolyticus	2	0	0	0	0	0
+Blastochloris viridis	7	0	0	0	0	0
+Blastocladiella emersonii	1	0	0	0	0	0
+Blastococcus saxobsidens	1	0	0	0	0	0
+Blattella germanica	3	0	0	0	0	0
+Blautia obeum ATCC 29174	1	0	0	0	0	0
+Bluetongue virus 10 (isolate USA)	1	0	0	0	0	0
+Bluetongue virus 15	1	0	0	0	0	0
+Blumeria graminis f. sp. tritici	1	0	0	0	0	0
+Boletus edulis	2	0	0	0	0	0
+Bombyx mandarina	1	0	0	0	0	0
+Bombyx mori	21	0	0	0	0	0
+Bombyx mori cytoplasmic polyhedrosis virus	2	0	0	0	0	0
+Bartonella schoenbuchensis	2	0	0	0	0	0
+Bordetella parapertussis	1	0	0	0	0	0
+Bordetella petrii	1	0	0	0	0	0
+Bordetella phage BPP-1	2	0	0	0	0	0
+Bordetella sp. BK-52	1	0	0	0	0	0
+Borna disease virus	1	0	0	0	0	0
+Borna disease virus 1	2	0	0	0	0	0
+Borrelia garinii subsp. bavariensis	1	0	0	0	0	0
+Borrelia turicatae	1	0	0	0	0	0
+Bos mutus	1	0	0	0	0	0
+Bothrops asper	2	0	0	0	0	0
+Bothrops brazili	1	0	0	0	0	0
+Bothrops jararaca	2	0	0	0	0	0
+Bothrops jararacussu	3	0	0	0	0	0
+Bordetella genomosp. 10	1	0	0	0	0	0
+Bat SARS CoV Rf1/2004	1	0	0	0	0	0
+Bat coronavirus HKU4	3	0	0	0	0	0
+Bat coronavirus HKU5	2	1	0	0	0	0
+Bat coronavirus RaTG13	1	0	0	0	0	0
+Bat norovirus	1	0	0	0	0	0
+Bauhinia bauhinioides	2	0	0	0	0	0
+Bauhinia forficata	1	0	0	0	0	0
+Beak and feather disease virus	1	1	0	0	0	0
+Bean-pod mottle virus	1	0	0	0	0	0
+Beijerinckia indica subsp. indica	1	0	0	0	0	0
+Beroe abyssicola	1	0	0	0	0	0
+Beta vulgaris	2	0	0	0	0	0
+Beta vulgaris subsp. vulgaris	1	0	0	0	0	0
+Blastobotrys adeninivorans	1	0	0	0	0	0
+Bifidobacterium animalis subsp. lactis	3	0	0	0	0	0
+Bifidobacterium anseris	1	0	0	0	0	0
+Bifidobacterium asteroides	1	0	0	0	0	0
+Bifidobacterium breve	1	0	0	0	0	0
+Bifidobacterium catenulatum subsp. puerorum PV20-2	1	0	0	0	0	0
+Bifidobacterium dentium	2	0	0	0	0	0
+Bifidobacterium longum	6	0	0	0	0	0
+Bifidobacterium longum subsp. infantis	8	0	0	0	0	0
+Bifidobacterium pseudolongum PV8-2	1	0	0	0	0	0
+Bilophila wadsworthia	2	0	0	0	0	0
+Bispora sp. MEY-1	1	0	0	0	0	0
+Bitis arietans	2	0	0	0	0	0
+Bjerkandera adusta	1	0	0	0	0	0
+Betula pendula	3	0	0	0	0	0
+Arthrobacter globiformis	12	0	0	0	0	0
+Arthrobacter ramosus	1	0	0	0	0	0
+Arthrobacter sp	2	0	0	0	0	0
+Arthrobacter sp.	1	0	0	0	0	0
+Arthrobacter sp. 32cB	1	0	0	0	0	0
+Arthrobacter sp. AD2	1	0	0	0	0	0
+Arthrobacter sp. KNK168	1	0	0	0	0	0
+Arthromyces ramosus	1	0	0	0	0	0
+Artocarpus altilis	1	0	0	0	0	0
+Artocarpus integer	2	0	0	0	0	0
+Ascaris suum	9	0	0	0	0	0
+Asparagus officinalis	2	0	0	0	0	0
+Bacillus sp. KCTC 0377BP	1	0	0	0	0	0
+Aspergillus awamori	2	0	0	0	0	0
+Aspergillus bombycis	1	0	0	0	0	0
+Aspergillus clavatus	2	0	0	0	0	0
+Aspergillus ficuum	1	0	0	0	0	0
+Aspergillus fischeri	1	0	0	0	0	0
+Aspergillus flavus	6	0	0	0	0	0
+Aspergillus fumigatus tetramycovirus 1	1	0	0	0	0	0
+Aspergillus japonicus	2	0	0	0	0	0
+Aspergillus kawachii	3	0	0	0	0	0
+Aspergillus lentulus	1	0	0	0	0	0
+Aspergillus parasiticus	2	0	0	0	0	0
+Aspergillus phoenicis	1	0	0	0	0	0
+Aspergillus restrictus	1	0	0	0	0	0
+Aspergillus aculeatus	7	0	0	0	0	0
+Apicomplexa	3	0	0	0	0	0
+Apiospora montagnei NRRL 25634	1	0	0	0	0	0
+Aplysia californica	4	1	0	0	0	0
+Aplysia kurodai	1	0	0	0	0	0
+Aplysia limacina	1	0	0	0	0	0
+Apostichopus japonicus	2	0	0	0	0	0
+Aquarana catesbeiana	5	0	0	0	0	0
+Aquaspirillum arcticum	1	0	0	0	0	0
+Aquifex pyrophilus	1	0	0	0	0	0
+Aquilaria sinensis	1	0	0	0	0	0
+Aquimarina spongiae	2	0	0	0	0	0
+Aquincola tertiaricarbonis	1	0	0	0	0	0
+Aquipseudomonas alcaligenes	3	0	0	0	0	0
+Arthrobacter citreus	1	0	0	0	0	0
+Archaeoglobus fulgidus DSM 8774	1	0	0	0	0	0
+Archangium violaceum	1	0	0	0	0	0
+Arenicola marina	1	0	0	0	0	0
+Argas monolakensis	1	0	0	0	0	0
+Argas reflexus	1	0	0	0	0	0
+Argopecten irradians	3	0	0	0	0	0
+Armillaria tabescens	1	0	0	0	0	0
+Armoracia rusticana	2	0	0	0	0	0
+Aromatoleum aromaticum	5	0	0	0	0	0
+Aromatoleum evansii	1	0	0	0	0	0
+Aromatoleum tolulyticum	2	0	0	0	0	0
+Artemisia annua	2	0	0	0	0	0
+Artemisia vulgaris	1	0	0	0	0	0
+Arachis hypogaea	9	0	0	0	0	0
+Bacillus caldolyticus	2	1	0	0	0	0
+Bacillus caldovelox	1	0	0	0	0	0
+Bacillus cereus var. anthracis	1	0	0	0	0	0
+Bacillus clarus	1	0	0	0	0	0
+Bacillus coahuilensis	1	0	0	0	0	0
+Bacillus intermedius	2	0	0	0	0	0
+Bacillus licheniformis	20	2	0	0	0	0
+Bacillus methanolicus	2	0	0	0	0	0
+Bacillus nitratireducens	1	0	0	0	0	0
+Bacillus phage AR9	4	0	0	0	0	0
+Bacillus phage PBS2	1	1	0	0	0	0
+Bacillus phage PM1	1	0	0	0	0	0
+Aspergillus sp.	1	0	0	0	0	0
+Bacillus phage SPbeta	1	1	0	0	0	0
+Bacillus phage phi3T	1	0	0	0	0	0
+Bacillus pumilus	7	0	0	0	0	0
+Bacillus selenitireducens	1	0	0	0	0	0
+Bacillus smithii 7_3_47FAA	1	0	0	0	0	0
+Bacillus sonorensis L12	1	0	0	0	0	0
+Bacillus sp	2	0	0	0	0	0
+Bacillus sp.	16	0	0	0	0	0
+Bacillus sp. 41M-1	1	0	0	0	0	0
+Bacillus sp. AR9	1	0	0	0	0	0
+Bacillus sp. B29	1	0	0	0	0	0
+Bacillus sp. BG-CS10	1	0	0	0	0	0
+Bacillus sp. D6	1	0	0	0	0	0
+Bacillus phage SPP1	4	0	0	0	0	0
+Aspergillus sydowii CBS 593.65	2	0	0	0	0	0
+Aspergillus usamii	1	0	0	0	0	0
+Aspergillus versicolor CBS 583.65	1	0	0	0	0	0
+Astacus astacus	1	1	0	0	0	0
+Aster yellows witches'-broom phytoplasma	1	0	0	0	0	0
+Asterias forbesi	1	0	0	0	0	0
+Asticcacaulis excentricus	1	0	0	0	0	0
+Astrosporangium hypotensionis K-26	1	0	0	0	0	0
+Atropa belladonna	1	0	0	0	0	0
+Atypical porcine pestivirus 1	1	0	0	0	0	0
+Aura virus	1	0	0	0	0	0
+Auricularia auricula-judae	1	0	0	0	0	0
+Avian infectious bronchitis virus	5	0	0	0	0	0
+Bacillus cabrialesii subsp. tritici	1	0	0	0	0	0
+Avian leukosis virus subgroup A (isolate RSA)	1	0	0	0	0	0
+Avian reovirus	1	0	0	0	0	0
+Avirulent turkey hemorrhagic enteritis virus	1	0	0	0	0	0
+Azoarcus sp	1	0	0	0	0	0
+Azospira oryzae	2	0	0	0	0	0
+Azotobacter beijerinckii	1	0	0	0	0	0
+Azotobacter chroococcum NCIMB 8003	1	0	0	0	0	0
+Azotobacter vinelandii	25	1	0	0	0	0
+Azumapecten farreri	1	0	0	0	0	0
+B-lymphotropic polyomavirus	1	0	0	0	0	0
+Babesia microti	2	0	0	0	0	0
+Bacillus aerius	1	0	0	0	0	0
+Bacillus amyloliquefaciens	7	3	0	0	0	0
+Avian infectious bursal disease virus	3	0	0	0	0	0
+Lampyris turkestanicus	1	0	0	0	0	0
+Lancefieldella parvula	2	0	0	0	0	0
+Laribacter hongkongensis	1	0	0	0	0	0
+Lathyrus ochrus	3	0	0	0	0	0
+Laticauda semifasciata	2	0	0	0	0	0
+Latimeria chalumnae	1	0	0	0	0	0
+Latrodectus hesperus	1	0	0	0	0	0
+Lavandula lanata	1	0	0	0	0	0
+Leanyer virus	1	0	0	0	0	0
+Lederbergia lenta	1	0	0	0	0	0
+Leeuwenhoekiella blandensis	2	0	0	0	0	0
+Legionella hackeliae	1	0	0	0	0	0
+Dioscoreophyllum cumminsii	2	2	0	0	0	0
+Legionella pneumophila subsp. pneumophila ATCC 43290	3	0	0	0	0	0
+Leifsonia aquatica ATCC 14665	1	0	0	0	0	0
+Leishmania braziliensis	3	0	0	0	0	0
+Leishmania infantum	6	0	0	0	0	0
+Leishmania orientalis	1	0	0	0	0	0
+Leishmania tarentolae	1	0	0	0	0	0
+Leiurus hebraeus	1	0	0	0	0	0
+Leminorella grimontii	1	0	0	0	0	0
+Lens culinaris	1	0	0	0	0	0
+Lentilactobacillus buchneri	2	0	0	0	0	0
+Lentilactobacillus kefiri	1	0	0	0	0	0
+Lentinula edodes	2	0	0	0	0	0
+Lentithecium fluviatile CBS 122367	1	0	0	0	0	0
+Legionella longbeachae serogroup 1	1	0	0	0	0	0
+Lachnospiraceae bacterium ND2006	1	0	0	0	0	0
+Lacrymaria velutina	1	0	0	0	0	0
+Lacticaseibacillus casei	7	1	0	0	0	0
+Lacticaseibacillus paracasei	2	0	0	0	0	0
+Lacticaseibacillus rhamnosus HN001	2	0	0	0	0	0
+Lacticaseibacillus sharpeae JCM 1186 = DSM 20505	1	0	0	0	0	0
+Lactobacillus acidophilus	7	0	0	0	0	0
+Lactobacillus amylovorus	1	0	0	0	0	0
+Lactobacillus delbrueckii subsp. bulgaricus	7	0	0	0	0	0
+Lactobacillus gasseri	2	0	0	0	0	0
+Lactobacillus gasseri 224-1	1	0	0	0	0	0
+Lactobacillus helveticus	2	0	0	0	0	0
+Lamellibrachia satsuma	4	0	0	0	0	0
+Lactobacillus leichmannii	1	0	0	0	0	0
+Lactobacillus sp.	2	0	0	0	0	0
+Lactococcus cremoris subsp. cremoris IBB477	1	0	0	0	0	0
+Lactococcus lactis	5	0	0	0	0	0
+Lactococcus lactis subsp. lactis A12	1	0	0	0	0	0
+Lactococcus phage 1358	1	0	0	0	0	0
+Lactococcus phage TP901-1	2	2	0	0	0	0
+Lactococcus phage bIL67	1	0	0	0	0	0
+Lactococcus virus jj50	1	0	0	0	0	0
+Laetiporus sulphureus	1	0	0	0	0	0
+Laetiporus sulphureus 93-53	1	0	0	0	0	0
+Lake Victoria marburgvirus	5	1	0	0	0	0
+Lama glama	1	0	0	0	0	0
+Lactobacillus johnsonii	2	0	0	0	0	0
+Limnospira platensis HN01	1	0	0	0	0	0
+Limosilactobacillus reuteri	5	0	0	0	0	0
+Limosilactobacillus reuteri subsp. rodentium	1	0	0	0	0	0
+Limulus polyphemus	3	0	0	0	0	0
+Lineidae sp. TWL-2008	1	0	0	0	0	0
+Linum nodiflorum	1	0	0	0	0	0
+Linum usitatissimum	1	0	0	0	0	0
+Lipomyces starkeyi	1	0	0	0	0	0
+Listeria monocytogenes	4	0	0	0	0	0
+Listeria monocytogenes serotype 1/2a	5	0	0	0	0	0
+Listeria monocytogenes serotype 4b	1	0	0	0	0	0
+Listeria monocytogenes serotype 4b str. H7858	1	0	0	0	0	0
+Lentzea aerocolonigenes	3	1	0	0	0	0
+Litorilinea aerophila	1	0	0	0	0	0
+Ljunganvirus 1	1	0	0	0	0	0
+Ljunganvirus 4	1	0	0	0	0	0
+Lobophyllia hemprichii	1	0	0	0	0	0
+Lokiarchaeum sp.	1	0	0	0	0	0
+Loktanella gaetbuli	1	0	0	0	0	0
+Loligo vulgaris	1	0	0	0	0	0
+Lophonetta specularioides	1	0	0	0	0	0
+Lophura nycthemera	1	0	0	0	0	0
+Lotus japonicus	3	0	0	0	0	0
+Loxosceles intermedia	2	0	0	0	0	0
+Loxosceles laeta	1	0	0	0	0	0
+Lucilia cuprina	1	0	0	0	0	0
+Lithophyllon concinna	1	0	0	0	0	0
+Lepidium virginicum	1	0	0	0	0	0
+Leptobacillium sp	1	0	0	0	0	0
+Leptodactylus vastus	1	0	0	0	0	0
+Leptographium truncatum	1	0	0	0	0	0
+Leptolyngbya laminosa	1	0	0	0	0	0
+Leptolyngbya sp. O-77	2	1	0	0	0	0
+Leptosphaeria maculans	2	0	0	0	0	0
+Leptospira biflexa serovar Patoc	5	0	0	0	0	0
+Leptospira interrogans serogroup Icterohaemorrhagiae serovar Lai	9	0	0	0	0	0
+Leptospira interrogans serogroup Icterohaemorrhagiae serovar copenhageni	1	0	0	0	0	0
+Leptospira interrogans serovar Pomona	1	0	0	0	0	0
+Leptospira perolatii	1	1	0	0	0	0
+Leptotrichia shahii	1	0	0	0	0	0
+Limnospira platensis	3	0	0	0	0	0
+Leptoxyphium fumago	1	0	0	0	0	0
+Lethenteron camtschaticum	1	0	0	0	0	0
+Leuconostoc citreum	2	0	0	0	0	0
+Leuconostoc mesenteroides	3	0	0	0	0	0
+Leucosporidium sp.	1	0	0	0	0	0
+Levilactobacillus brevis	10	0	0	0	0	0
+Levilactobacillus brevis ATCC 14869 = DSM 20054	1	0	0	0	0	0
+Liberibacter asiaticus	2	0	0	0	0	0
+Ligilactobacillus salivarius	2	0	0	0	0	0
+Lihuaxuella thermophila	1	0	0	0	0	0
+Limisphaera ngatamarikiensis	1	0	0	0	0	0
+Limnoria quadripunctata	1	0	0	0	0	0
+Limnospira maxima	1	0	0	0	0	0
+Leptotrichia wadei	2	1	0	0	0	0
+Hyphococcus luteus	1	0	0	0	0	0
+Hyphomicrobium denitrificans	1	0	0	0	0	0
+Hyphomicrobium denitrificans 1NES1	1	0	0	0	0	0
+Hyphomonas neptunium	2	0	0	0	0	0
+Hypocrea virens	3	0	0	0	0	0
+Hypoderma lineatum	1	0	0	0	0	0
+Hypogastrura harveyi	1	0	0	0	0	0
+Hypomesus nipponensis	1	0	0	0	0	0
+Ictalurus punctatus	2	0	0	0	0	0
+Ignavibacterium album	1	0	0	0	0	0
+Ignicoccus hospitalis	1	0	0	0	0	0
+Ignicoccus islandicus DSM 13165	1	0	0	0	0	0
+Lachnospiraceae bacterium	1	0	0	0	0	0
+Ilumatobacter coccineus	1	0	0	0	0	0
+Ilyobacter tartaricus	1	0	0	0	0	0
+Infectious bronchitis virus	1	0	0	0	0	0
+Infectious pancreatic necrosis virus	1	0	0	0	0	0
+Influenza C virus	1	0	0	0	0	0
+Influenza D virus	1	0	0	0	0	0
+Ipomoea batatas	3	0	0	0	0	0
+Iris domestica	1	0	0	0	0	0
+Isatis tinctoria	1	0	0	0	0	0
+Isavirus salaris	1	0	0	0	0	0
+Isosphaera pallida	1	0	0	0	0	0
+Israeli acute paralysis virus	2	0	0	0	0	0
+Ixodes ricinus	2	0	0	0	0	0
+Ignisphaera aggregans	1	0	0	0	0	0
+Human papillomavirus 58	1	0	0	0	0	0
+Human papillomavirus 59	1	0	0	0	0	0
+Human papillomavirus type 18	2	1	0	0	0	0
+Human papillomavirus type 6	1	0	0	0	0	0
+Human papillomavirus type 6a	1	1	0	0	0	0
+Human parechovirus 1	1	0	0	0	0	0
+Human parvovirus B19	2	0	0	0	0	0
+Human picobirnavirus	1	0	0	0	0	0
+Human polyomavirus 12	1	0	0	0	0	0
+Human polyomavirus 9	1	0	0	0	0	0
+Human respiratory syncytial virus	3	0	0	0	0	0
+Human respirovirus 3	3	0	0	0	0	0
+Hypericum perforatum	1	0	0	0	0	0
+Human rhinovirus 16	1	0	0	0	0	0
+Human rhinovirus 1A	1	0	0	0	0	0
+Human rhinovirus 2	1	0	0	0	0	0
+Human rhinovirus C	1	0	0	0	0	0
+Human rotavirus A	7	0	0	0	0	0
+Human spumaretrovirus	2	1	0	0	0	0
+Huperzia serrata	1	0	0	0	0	0
+Hydra vulgaris	4	0	0	0	0	0
+Hydrogenimonas thermophila	1	0	0	0	0	0
+Hydrogenophaga pseudoflava	3	0	0	0	0	0
+Hydrogenophilus thermoluteolus	5	0	0	0	0	0
+Hydrogenovibrio marinus	2	0	0	0	0	0
+Hyoscyamus niger	1	0	0	0	0	0
+Human rhinovirus 14	1	0	0	0	0	0
+Klebsiella terrigena	1	0	0	0	0	0
+Klebsiella variicola	6	1	0	0	0	0
+Klebsormidium nitens	1	0	0	0	0	0
+Kluyvera cryocrescens	1	0	0	0	0	0
+Kluyveromyces marxianus	4	0	0	0	0	0
+Kocuria varians	1	0	0	0	0	0
+Kokobera virus	1	0	0	0	0	0
+Komagataeibacter europaeus	1	0	0	0	0	0
+Komagataeibacter xylinus	1	0	0	0	0	0
+Komagataella pastoris DSMZ 70382	1	0	0	0	0	0
+Komagataella phaffii	2	0	0	0	0	0
+Korarchaeum cryptofilum	3	0	0	0	0	0
+Ixodes scapularis	1	0	0	0	0	0
+Kribbella flavida	5	0	0	0	0	0
+Kroppenstedtia eburnea	1	0	0	0	0	0
+Kuenenia stuttgartiensis	9	0	0	0	0	0
+Kunjin virus	1	0	0	0	0	0
+Kutzneria buriramensis	1	0	0	0	0	0
+Kutzneria sp.	2	0	0	0	0	0
+Kyasanur forest disease virus	1	0	0	0	0	0
+Labeo rohita	1	0	0	0	0	0
+Labilibaculum antarcticum	1	0	0	0	0	0
+Lablab purpureus	2	0	0	0	0	0
+Laccaria bicolor	1	0	0	0	0	0
+Lachnoclostridium phytofermentans	2	0	0	0	0	0
+Lachnospira eligens	3	0	0	0	0	0
+Kordia algicida OT-1	1	0	0	0	0	0
+JC polyomavirus	3	0	0	0	0	0
+Janthinobacterium sp.	2	1	0	0	0	0
+Janthinobacterium sp. HH01	2	0	0	0	0	0
+Japanese encephalitis virus	1	0	0	0	0	0
+Jeotgalibacillus marinus	1	0	0	0	0	0
+Jeotgalicoccus sp. ATCC 8456	1	0	0	0	0	0
+Jingmen tick virus	1	0	0	0	0	0
+Jonesia denitrificans	1	0	0	0	0	0
+Junin mammarenavirus	2	0	0	0	0	0
+Kangiella koreensis	1	0	0	0	0	0
+Kasokero virus	1	0	0	0	0	0
+Kingella denitrificans ATCC 33394	1	0	0	0	0	0
+Kinneretia aquatilis	1	0	0	0	0	0
+Klebsiella pneumoniae subsp. pneumoniae NTUH-K2044	1	0	0	0	0	0
+Kitasatospora cystarginea	1	0	0	0	0	0
+Kitasatospora nipponensis	1	0	0	0	0	0
+Kitasatospora viridis	2	0	0	0	0	0
+Klebsiella grimontii	2	0	0	0	0	0
+Klebsiella michiganensis	2	0	0	0	0	0
+Klebsiella phage KP32	1	0	0	0	0	0
+Klebsiella phage NTUH-K2044-K1-1	1	0	0	0	0	0
+Klebsiella phage VLC6	1	0	0	0	0	0
+Klebsiella planticola	2	0	0	0	0	0
+Klebsiella pneumoniae 30684/NJST258_2	2	0	0	0	0	0
+Klebsiella pneumoniae IS43	1	0	0	0	0	0
+Klebsiella pneumoniae JM45	1	0	0	0	0	0
+Klebsiella pneumoniae subsp. ozaenae	1	0	0	0	0	0
+Kitasatospora aureofaciens	6	0	0	0	0	0
+Methylovorus sp.	1	0	0	0	0	0
+Metuloidea murashkinskyi	1	0	0	0	0	0
+Meyerozyma guilliermondii	1	0	0	0	0	0
+Microbacterium arabinogalactanolyticum	1	0	0	0	0	0
+Microbacterium hydrocarbonoxydans	2	0	0	0	0	0
+Microbacterium oxydans	1	0	0	0	0	0
+Microbacterium saccharophilum	1	0	0	0	0	0
+Microbacterium sp. CJ77	1	0	0	0	0	0
+Microbacterium testaceum	1	0	0	0	0	0
+Microbispora corallina	1	0	0	0	0	0
+Microcaecilia unicolor	1	0	0	0	0	0
+Microchaete diplosiphon	1	0	0	0	0	0
+Lumbricus terrestris	5	0	0	0	0	0
+Microcystis aeruginosa NIES-98	1	0	0	0	0	0
+Microcystis aeruginosa PCC 7806SL	1	0	0	0	0	0
+Microcystis viridis	1	0	0	0	0	0
+Microdochium nivale	1	0	0	0	0	0
+Micromonas commoda	1	0	0	0	0	0
+Micromonospora aurantiaca	1	0	0	0	0	0
+Micromonospora carbonacea	3	0	0	0	0	0
+Micromonospora chalcea	1	0	0	0	0	0
+Micromonospora chersina	2	0	0	0	0	0
+Micromonospora echinaurantiaca	1	0	0	0	0	0
+Micromonospora echinospora	11	0	0	0	0	0
+Micromonospora griseorubida	3	0	0	0	0	0
+Micromonospora maris	1	0	0	0	0	0
+Micrococcus luteus	5	0	0	0	0	0
+Methanothermobacter thermautotrophicus	20	2	0	0	0	0
+Methanothermobacter wolfeii	4	0	0	0	0	0
+Methanothermococcus thermolithotrophicus	6	0	0	0	0	0
+Methanothermococcus thermolithotrophicus DSM 2095	11	0	0	0	0	0
+Methanothermus fervidus	4	1	0	0	0	0
+Methanothrix harundinacea	1	0	0	0	0	0
+Methanothrix soehngenii	2	0	0	0	0	0
+Methanothrix thermoacetophila	1	0	0	0	0	0
+Methanotorris formicicus Mc-S-70	3	0	0	0	0	0
+Methanotorris igneus	1	0	0	0	0	0
+Methermicoccus shengliensis	1	0	0	0	0	0
+Methylacidiphilum fumariolicum	1	0	0	0	0	0
+Methylosinus trichosporium	13	0	0	0	0	0
+Methylobacillus flagellatus	1	0	0	0	0	0
+Methylobacterium brachiatum	1	0	0	0	0	0
+Methylobacterium sp. CPA1	1	0	0	0	0	0
+Methylocapsa palsarum	2	0	0	0	0	0
+Methylococcus capsulatus	17	0	0	0	0	0
+Methylocystis sp. ATCC 49242	1	0	0	0	0	0
+Methylocystis sp. M	1	0	0	0	0	0
+Methylomonas koyamae	1	0	0	0	0	0
+Methylomonas sp.	2	0	0	0	0	0
+Methylophaga thalassica	1	0	0	0	0	0
+Methylophilus methylotrophus	6	1	0	0	0	0
+Methylorubrum extorquens	15	1	0	0	0	0
+Methylosinus sporium	3	0	0	0	0	0
+Methylacidiphilum infernorum (isolate V4)	4	0	0	0	0	0
+Montipora sp. 20	2	0	0	0	0	0
+Moorella thermoacetica	8	0	0	0	0	0
+Moorena bouillonii PNG	1	0	0	0	0	0
+Moorena producens 3L	5	0	0	0	0	0
+Mopeia Lassa virus reassortant 29	1	0	0	0	0	0
+Mopeia virus	1	0	0	0	0	0
+Mopeia virus AN20410	1	0	0	0	0	0
+Moraxella bovoculi	1	0	0	0	0	0
+Moraxella catarrhalis	7	0	0	0	0	0
+Moraxella catarrhalis BC8	1	0	0	0	0	0
+Moraxella sp	1	0	0	0	0	0
+Morganella morganii	1	0	0	0	0	0
+Micromonospora okii	1	0	0	0	0	0
+Moritella marina	2	0	0	0	0	0
+Moritella profunda	1	0	0	0	0	0
+Morus nigra	1	0	0	0	0	0
+Mouse mammary tumor virus	3	0	0	0	0	0
+Mucor circinelloides	1	0	0	0	0	0
+Mumps orthorubulavirus	1	0	0	0	0	0
+Mumps virus genotype B	1	0	0	0	0	0
+Murine adenovirus 2	1	0	0	0	0	0
+Murine coronavirus	3	0	0	0	0	0
+Murine minute virus	1	0	0	0	0	0
+Murine norovirus GV/CR10/2005/USA	1	0	0	0	0	0
+Murine polyomavirus	1	1	0	0	0	0
+Murray valley encephalitis virus	1	0	0	0	0	0
+Moringa oleifera	1	0	0	0	0	0
+Micromonospora olivasterospora	1	0	0	0	0	0
+Micromonospora ureilytica	1	0	0	0	0	0
+Micromonospora zionensis	1	0	0	0	0	0
+Microseira wollei	2	0	0	0	0	0
+Microvirgula aerodenitrificans	1	0	0	0	0	0
+Micrurus tener tener	2	0	0	0	0	0
+Middle East respiratory syndrome-related coronavirus	6	0	0	0	0	0
+Middle East respiratory syndrome-related coronavirus (isolate United Kingdom/H123990006/2012)	4	1	0	0	0	0
+Millerozyma acaciae	1	0	0	0	0	0
+Millerozyma farinosa	1	0	0	0	0	0
+Mitsuokella multacida	1	0	0	0	0	0
+Mnemiopsis leidyi	1	0	0	0	0	0
+Mobiluncus mulieris ATCC 35239	1	0	0	0	0	0
+Montipora efflorescens	1	0	0	0	0	0
+Modoc virus	1	0	0	0	0	0
+Moesziomyces antarcticus	2	0	0	0	0	0
+Moesziomyces aphidis	2	0	0	0	0	0
+Mojiang virus	1	0	0	0	0	0
+Mokola virus	1	0	0	0	0	0
+Molineria latifolia	1	0	0	0	0	0
+Molluscum contagiosum virus subtype 1	1	0	0	0	0	0
+Moloney murine leukemia virus (isolate Shinnick)	1	1	0	0	0	0
+Momordica balsamina	1	0	0	0	0	0
+Momordica charantia	3	0	0	0	0	0
+Moniliophthora perniciosa	2	0	0	0	0	0
+Monodelphis domestica	1	0	0	0	0	0
+Monomastix sp.	1	0	0	0	0	0
+Modestobacter roseus	1	0	0	0	0	0
+Mamestra brassicae	1	0	0	0	0	0
+Mammaliicoccus sciuri	1	0	0	0	0	0
+Mammarenavirus lassaense	1	0	0	0	0	0
+Mammarenavirus loeiense	1	0	0	0	0	0
+Mammuthus primigenius	2	0	0	0	0	0
+Mandrillus sphinx	1	0	0	0	0	0
+Mangifera indica	2	0	0	0	0	0
+Manihot esculenta	1	0	0	0	0	0
+Mannheimia haemolytica	2	0	0	0	0	0
+Mannheimia succiniciproducens	1	0	0	0	0	0
+Maporal virus	1	0	0	0	0	0
+Marasmius oreades	2	0	0	0	0	0
+Methanothermobacter marburgensis	8	0	0	0	0	0
+Marasmius wettsteinii	1	0	0	0	0	0
+Marchantia polymorpha	2	0	0	0	0	0
+Marichromatium gracile	1	0	0	0	0	0
+Marinactinospora thermotolerans	3	0	0	0	0	0
+Marinactinospora thermotolerans DSM 45154	1	0	0	0	0	0
+Mariniflexile fucanivorans	2	0	0	0	0	0
+Marinimicrobium koreense	1	0	0	0	0	0
+Marinithermus hydrothermalis	1	0	0	0	0	0
+Marinitoga piezophila	2	1	0	0	0	0
+Marinobacter adhaerens	1	0	0	0	0	0
+Marinobacter nauticus	5	0	0	0	0	0
+Marinobacter salinexigens	1	0	0	0	0	0
+Marinobacter subterrani	1	0	0	0	0	0
+Marasmius rotula	1	0	0	0	0	0
+Lupinus luteus	4	0	0	0	0	0
+Lutzomyia longipalpis	2	0	0	0	0	0
+Lycoris longituba	1	0	0	0	0	0
+Lymantria dispar cypovirus 14	1	0	0	0	0	0
+Lymnaea stagnalis	1	0	0	0	0	0
+Lyophyllum decastes	1	0	0	0	0	0
+Lysinibacillus fusiformis	1	0	0	0	0	0
+Lysinibacillus sphaericus	7	0	0	0	0	0
+Lysobacter enzymogenes	4	0	0	0	0	0
+Lysobacter sp.	1	0	0	0	0	0
+Macaca fascicularis	5	0	0	0	0	0
+Macaca mulatta	14	4	0	0	0	0
+Machupo virus	1	0	0	0	0	0
+Malus domestica	3	0	0	0	0	0
+Macrobdella decora	1	0	0	0	0	0
+Macrolepiota procera	2	0	0	0	0	0
+Macropsychanthus grandiflorus	1	0	0	0	0	0
+Macropsychanthus sclerocarpus	1	0	0	0	0	0
+Macropsychanthus violaceus	1	0	0	0	0	0
+Maedi visna virus	1	0	0	0	0	0
+Magallana gigas	3	0	0	0	0	0
+Magnetospira sp.	1	0	0	0	0	0
+Magnetospirillum molischianum	2	0	0	0	0	0
+Maize rayado fino virus (isolate Costa Rica/Guapiles)	1	0	0	0	0	0
+Malacoplasma penetrans	2	0	0	0	0	0
+Malassezia globosa	1	0	0	0	0	0
+Malbranchea aurantiaca	1	0	0	0	0	0
+Maclura pomifera	1	0	0	0	0	0
+Mesomycoplasma hyopneumoniae	1	0	0	0	0	0
+Mesomycoplasma hyorhinis	1	0	0	0	0	0
+Mesomycoplasma ovipneumoniae 14811	1	0	0	0	0	0
+Mesorhizobium japonicum	7	0	0	0	0	0
+Mesorhizobium opportunistum	1	0	0	0	0	0
+Mesorhizobium sp. LUK	1	0	0	0	0	0
+Metabacillus fastidiosus	1	0	0	0	0	0
+Metallosphaera prunae	1	0	0	0	0	0
+Metallosphaera sedula	5	0	0	0	0	0
+Metamycoplasma arthritidis	1	1	0	0	0	0
+Metapseudomonas resinovorans	1	1	0	0	0	0
+Metarhizium acridum	1	0	0	0	0	0
+Marinobacter xiaoshiensis	1	0	0	0	0	0
+Methanobrevibacter ruminantium	2	0	0	0	0	0
+Methanobrevibacter smithii	2	1	0	0	0	0
+Methanocaldococcus infernus	4	0	0	0	0	0
+Methanococcoides burtonii	1	0	0	0	0	0
+Methanococcus aeolicus	1	0	0	0	0	0
+Methanococcus vannielii	1	0	0	0	0	0
+Methanoculleus marisnigri	1	0	0	0	0	0
+Methanoculleus thermophilus	1	0	0	0	0	0
+Methanohalophilus portucalensis FDF-1	1	0	0	0	0	0
+Methanolacinia paynteri G-2000	1	0	0	0	0	0
+Methanolobus psychrophilus R15	1	1	0	0	0	0
+Methanomethylophilus alvi	3	0	0	0	0	0
+Acanthamoeba polyphaga mimivirus	11	1	0	0	0	0
+Methanobrevibacter oralis	1	0	0	0	0	0
+Marinobacterium aestuarii	1	0	0	0	0	0
+Marinomonas mediterranea	5	0	0	0	0	0
+Marinomonas primoryensis	1	0	0	0	0	0
+Marivirga tractuosa	1	0	0	0	0	0
+Mason-Pfizer monkey virus	2	0	0	0	0	0
+Massilia sp. RBM26	1	0	0	0	0	0
+Massilia violaceinigra	1	0	0	0	0	0
+Mastigocladopsis repens	1	0	0	0	0	0
+Mastigocladus laminosus	6	1	0	0	0	0
+Measles virus	5	1	0	0	0	0
+Medicago sativa	6	0	0	0	0	0
+Megalodesulfovibrio gigas	7	0	0	0	0	0
+Megasphaera lornae	1	0	0	0	0	0
+Merkel cell polyomavirus	1	0	0	0	0	0
+Megavirus chiliensis	1	0	0	0	0	0
+Meiothermus ruber	3	0	0	0	0	0
+Meiothermus taiwanensis	3	0	0	0	0	0
+Meiothermus taiwanensis WR-220	1	0	0	0	0	0
+Melampsora lini	1	0	0	0	0	0
+Melanocarpus albomyces	3	0	0	0	0	0
+Meleagris ocellata	1	0	0	0	0	0
+Menangle virus	1	0	0	0	0	0
+Mengo encephalomyocarditis virus	1	0	0	0	0	0
+Mentha piperita	4	0	0	0	0	0
+Mentha spicata	1	0	0	0	0	0
+Meretrix lusoria	1	0	0	0	0	0
+Merismopedia glauca CCAP 1448/3	1	0	0	0	0	0
+Megathura crenulata	1	0	0	0	0	0
+Escherichia virus Qbeta	2	1	0	0	0	0
+Eschscholzia californica	1	0	0	0	0	0
+Eshraghiella crossota DSM 2876	1	0	0	0	0	0
+Esox lucius	1	0	0	0	0	0
+Eubacterium cellulosolvens	3	0	0	0	0	0
+Eubacterium limosum	1	0	0	0	0	0
+Eubacterium ramulus	1	0	0	0	0	0
+Eubacterium ramulus ATCC 29099	1	0	0	0	0	0
+Eucalyptus grandis	1	0	0	0	0	0
+Eucommia ulmoides	1	0	0	0	0	0
+Euplotes raikovi	1	0	0	0	0	0
+Euplotoides octocarinatus	1	0	0	0	0	0
+Human papillomavirus 11	2	0	0	0	0	0
+Exiguobacterium acetylicum	1	0	0	0	0	0
+Exiguobacterium antarcticum	1	0	0	0	0	0
+Exiguobacterium artemiae	1	0	0	0	0	0
+Exophiala dermatitidis	1	0	0	0	0	0
+Faecalibacterium prausnitzii L2-6	2	0	0	0	0	0
+Fagopyrum esculentum	2	0	0	0	0	0
+Fagopyrum tataricum	1	0	0	0	0	0
+Fasciola hepatica	3	0	0	0	0	0
+Faustovirus	1	0	0	0	0	0
+Feline coronavirus	1	0	0	0	0	0
+Feline coronavirus UU23	1	0	0	0	0	0
+Feline immunodeficiency virus (isolate Petaluma)	2	0	0	0	0	0
+Feline panleukopenia virus	1	0	0	0	0	0
+Ewingella americana	1	0	0	0	0	0
+Erythrobacter sanguineus	1	0	0	0	0	0
+Escherichia coli F11	2	1	0	0	0	0
+Escherichia coli F18+	1	0	0	0	0	0
+Escherichia coli KTE5	1	0	0	0	0	0
+Escherichia coli M8	1	0	0	0	0	0
+Escherichia coli O1:K1 / APEC	5	0	0	0	0	0
+Escherichia coli O25b:H4	1	0	0	0	0	0
+Escherichia coli O44:H18	5	0	0	0	0	0
+Escherichia coli O55:H7	1	0	0	0	0	0
+Escherichia coli O6:K15:H31	2	0	0	0	0	0
+Escherichia coli O78:H11	3	0	0	0	0	0
+Escherichia coli Xuzhou21	1	0	0	0	0	0
+Escherichia ruysiae	1	0	0	0	0	0
+Escherichia phage 21	1	1	0	0	0	0
+Escherichia phage 933W	2	2	0	0	0	0
+Escherichia phage Cba120	4	0	0	0	0	0
+Escherichia phage If1	1	0	0	0	0	0
+Escherichia phage K1F	1	0	0	0	0	0
+Escherichia phage MS2	1	0	0	0	0	0
+Escherichia phage Mu	2	1	0	0	0	0
+Escherichia phage RB49	1	0	0	0	0	0
+Escherichia phage T4	1	0	0	0	0	0
+Escherichia phage T5	6	1	0	0	0	0
+Escherichia phage TrudiRoth	1	0	0	0	0	0
+Escherichia phage alpha3	2	0	0	0	0	0
+Escherichia phage phi92	2	0	0	0	0	0
+Escherichia fergusonii	1	0	0	0	0	0
+Fowlpox virus	3	0	0	0	0	0
+Fragaria ananassa	3	0	0	0	0	0
+Fragaria vesca	1	0	0	0	0	0
+Francisella philomiragia subsp. philomiragia	2	0	0	0	0	0
+Francisella tularensis subsp. holarctica	2	0	0	0	0	0
+Francisella tularensis subsp. novicida	4	0	0	0	0	0
+Frischella perrara	1	0	0	0	0	0
+Fulvia fulva	2	0	0	0	0	0
+Fusarium fujikuroi	1	0	0	0	0	0
+Fusarium oxysporum	7	0	0	0	0	0
+Fusarium poae	1	0	0	0	0	0
+Fusarium sp.	1	0	0	0	0	0
+Felis catus	11	2	0	0	0	0
+Fusarium vanettenii	6	0	0	0	0	0
+Fusicatenibacter saccharivorans	1	0	0	0	0	0
+Fusobacterium nucleatum	1	0	0	0	0	0
+Fusobacterium nucleatum subsp. nucleatum	10	0	0	0	0	0
+Gadus morhua	2	0	0	0	0	0
+Gadus morhua subsp. callarias	1	0	0	0	0	0
+Galanthus nivalis	1	0	0	0	0	0
+Galaxea fascicularis	1	0	0	0	0	0
+Galdieria partita	2	0	0	0	0	0
+Galdieria sulphuraria	6	0	0	0	0	0
+Galerina marginata	1	1	0	0	0	0
+Galleria mellonella	1	0	0	0	0	0
+Gallionella	1	0	0	0	0	0
+Fusarium sporotrichioides	2	0	0	0	0	0
+Fervidobacterium islandicum	3	2	0	0	0	0
+Fervidobacterium nodosum	1	0	0	0	0	0
+Fibrobacter succinogenes	1	0	0	0	0	0
+Finch polyomavirus	1	0	0	0	0	0
+Finegoldia magna	4	0	0	0	0	0
+Fischerella ambigua	3	0	0	0	0	0
+Fischerella sp. ATCC 43239	1	0	0	0	0	0
+Fischerella sp. SAG 46.79	1	0	0	0	0	0
+Fischerella sp. TAU	1	0	0	0	0	0
+Fischerella thermalis PCC 7521	1	1	0	0	0	0
+Flaveria trinervia	2	0	0	0	0	0
+Flavihumibacter petaseus NBRC 106054	1	0	0	0	0	0
+Flavilitoribacter nigricans	1	0	0	0	0	0
+Fowl aviadenovirus 4	1	0	0	0	0	0
+Flavobacterium sp.	2	0	0	0	0	0
+Flavobacterium sp. 92	1	0	0	0	0	0
+Flavobacterium sp. S20	1	0	0	0	0	0
+Flavobacterium sp. YS-80-122	2	0	0	0	0	0
+Flavonifractor plautii	1	0	0	0	0	0
+Flavonifractor plautii 1_3_50AFAA	1	0	0	0	0	0
+Flavonifractor plautii ATCC 29863	2	0	0	0	0	0
+Flock house virus	1	0	0	0	0	0
+Fluoribacter gormanii	1	0	0	0	0	0
+Foot and mouth disease virus C	3	1	0	0	0	0
+Foot-and-mouth disease virus	1	0	0	0	0	0
+Foot-and-mouth disease virus (isolate -/Spain/S8c1SantaPau/1970 serotype C)	1	1	0	0	0	0
+Fowl adenovirus A serotype 1	1	0	0	0	0	0
+Flavobacterium frigoris	1	0	0	0	0	0
+Ectopseudomonas mendocina S5.2	2	0	0	0	0	0
+Ectromelia virus	2	0	0	0	0	0
+Edwardsiella piscicida	2	1	0	0	0	0
+Edwardsiella tarda	1	0	0	0	0	0
+Ehrlichia chaffeensis	1	0	0	0	0	0
+Eimeria tenella	1	0	0	0	0	0
+Eisenbergiella tayi	1	0	0	0	0	0
+Eisenia fetida	3	0	0	0	0	0
+Eleftheria terrae	1	0	0	0	0	0
+Eleginops maclovinus	2	0	0	0	0	0
+Eleusine coracana	1	0	0	0	0	0
+Elizabethkingia anophelis	1	0	0	0	0	0
+Erythrobacter longus	1	0	0	0	0	0
+Elizabethkingia meningoseptica	5	0	0	0	0	0
+Elizabethkingia miricola	2	0	0	0	0	0
+Emaravirus fici	1	1	0	0	0	0
+Embleya scabrispora	2	1	0	0	0	0
+Emericella variicolor	1	0	0	0	0	0
+Encephalitozoon cuniculi	6	2	0	0	0	0
+Ensifer adhaerens	1	0	0	0	0	0
+Ensifer aridi	4	0	0	0	0	0
+Entacmaea quadricolor	3	0	0	0	0	0
+Entamoeba histolytica	20	2	0	0	0	0
+Entamoeba histolytica HM-1:IMSS-A	1	0	0	0	0	0
+Enterobacter agglomerans	3	0	0	0	0	0
+Enterobacter cloacae	14	0	0	0	0	0
+Elizabethkingia anophelis NUHP1	2	0	0	0	0	0
+Diploptera punctata	2	0	0	0	0	0
+Dipsastraea favus	1	0	0	0	0	0
+Discosoma sp.	3	0	0	0	0	0
+Discosoma sp. LW-2004	1	0	0	0	0	0
+Diutina rugosa	2	0	0	0	0	0
+Dokdonia eikasta	1	0	0	0	0	0
+Dorea longicatena	1	0	0	0	0	0
+Doryteuthis pealeii	4	0	0	0	0	0
+Drosera adelae	1	0	0	0	0	0
+Drosophila lebanonensis	1	0	0	0	0	0
+Drosophila mauritiana	1	1	0	0	0	0
+Drosophila x virus (isolate Chung/1996)	1	0	0	0	0	0
+Ectopseudomonas mendocina	8	2	0	0	0	0
+Duganella sp. ZLP-XI	1	0	0	0	0	0
+Durio zibethinus	3	1	0	0	0	0
+Dysgonomonas mossii DSM 22836	1	0	0	0	0	0
+EDTA-degrading bacterium BNC1	1	0	0	0	0	0
+Eastern chimpanzee simian foamy virus	1	0	0	0	0	0
+Eastern equine encephalitis virus	1	0	0	0	0	0
+Ebinur lake virus	1	0	0	0	0	0
+Ebola virus	1	0	0	0	0	0
+Echinochloa colona	1	0	0	0	0	0
+Echinococcus granulosus	1	0	0	0	0	0
+Echinophyllia sp. SC22	1	0	0	0	0	0
+Echis carinatus	1	0	0	0	0	0
+Echis multisquamatus	2	0	0	0	0	0
+Dryopteris crassirhizoma	1	0	0	0	0	0
+Enterococcus quebecensis	1	0	0	0	0	0
+Enterolobium contortisiliquum	1	0	0	0	0	0
+Enterovirus B	1	0	0	0	0	0
+Epilithonimonas lactis	1	0	0	0	0	0
+Epinephelus coioides	1	0	0	0	0	0
+Epinephelus coioides nervous necrosis virus	1	0	0	0	0	0
+Epiphyas postvittana	1	0	0	0	0	0
+Eptatretus burgeri	3	1	0	0	0	0
+Eptesicus fuscus	1	0	0	0	0	0
+Equine herpesvirus 4	1	0	0	0	0	0
+Equine infectious anemia virus	1	0	0	0	0	0
+Equine infectious anemia virus (isolate 1369)	1	0	0	0	0	0
+Enterobacter hormaechei	1	0	0	0	0	0
+Equine rhinitis A virus	1	0	0	0	0	0
+Eremococcus coleocola ACS-139-V-Col8	1	0	0	0	0	0
+Erve virus	1	0	0	0	0	0
+Erwinia amylovora	2	0	0	0	0	0
+Erwinia amylovora NBRC 12687 = CFBP 1232	1	0	0	0	0	0
+Erwinia phage FBB1	1	0	0	0	0	0
+Erwinia rhapontici	1	0	0	0	0	0
+Erwinia tasmaniensis	1	0	0	0	0	0
+Erysipelotrichaceae bacterium	1	0	0	0	0	0
+Erythrina corallodendron	1	0	0	0	0	0
+Erythrina crista-galli	2	0	0	0	0	0
+Erythrobacter dokdonensis DSW-74	1	0	0	0	0	0
+Erythrobacter litoralis	3	0	0	0	0	0
+Equine infectious anemia virus (isolate CL22)	1	0	0	0	0	0
+Enterobacter hormaechei subsp. hoffmannii	2	0	0	0	0	0
+Enterobacter lignolyticus	1	1	0	0	0	0
+Enterobacter sp.	1	0	0	0	0	0
+Enterobacter sp. CJF-002	1	0	0	0	0	0
+Enterobacter sp. Px6-4	1	0	0	0	0	0
+Enterobacter sp. RFL1396	1	1	0	0	0	0
+Enterobacteria phage 434	2	0	0	0	0	0
+Enterobacteria phage GA	1	0	0	0	0	0
+Enterobacteria phage H19B	1	0	0	0	0	0
+Enterobacteria phage HK97	1	0	0	0	0	0
+Enterobacteria phage L1	1	0	0	0	0	0
+Enterobacteria phage N4	3	0	0	0	0	0
+Enterobacteria phage P21	2	0	0	0	0	0
+Enterococcus phage IMEEF1	1	0	0	0	0	0
+Enterobacteria phage PRD1	3	0	0	0	0	0
+Enterobacteria phage RB59	1	0	0	0	0	0
+Enterobacteria phage T6	1	0	0	0	0	0
+Enterobacteria phage f1	1	0	0	0	0	0
+Enterobacteria phage fd	1	0	0	0	0	0
+Enterobacteria phage fr	1	0	0	0	0	0
+Enterobacteria phage phiX174	2	0	0	0	0	0
+Enterococcus casseliflavus EC20	1	0	0	0	0	0
+Enterococcus faecalis TX4248	1	0	0	0	0	0
+Enterococcus gallinarum	2	0	0	0	0	0
+Enterococcus hirae	6	0	0	0	0	0
+Enterococcus lactis	1	0	0	0	0	0
+Enterococcus mundtii	1	0	0	0	0	0
+Enterobacteria phage P4	1	0	0	0	0	0
+Hepatitis E virus genotype 1 (isolate Human/Burma)	1	0	0	0	0	0
+Hepatitis E virus genotype 1 (isolate Human/Pakistan/Sar-55)	1	0	0	0	0	0
+Hepatitis delta virus genotype I (isolate American)	1	0	0	0	0	0
+Herbaspirillum huttiense subsp. nephrolepidis	1	0	0	0	0	0
+Herbaspirillum sp.	1	0	0	0	0	0
+Herbiconiux	1	0	0	0	0	0
+Hericium erinaceus	1	0	0	0	0	0
+Heterobasidion annosum	1	0	0	0	0	0
+Heterodera glycines	1	0	0	0	0	0
+Hevea brasiliensis	4	0	0	0	0	0
+Heyndrickxia coagulans	2	0	0	0	0	0
+Hirschia baltica	1	0	0	0	0	0
+Gallionella capsiferriformans	1	0	0	0	0	0
+Histophilus somni	1	0	0	0	0	0
+Hoeflea phototrophica	2	0	0	0	0	0
+Holtiella tumoricola	1	0	0	0	0	0
+Homarus americanus	1	0	0	0	0	0
+Homarus gammarus	3	0	0	0	0	0
+Hominimerdicola alba	2	0	0	0	0	0
+Homo sapiens neanderthalensis	1	0	0	0	0	0
+Hordeum vulgare	20	2	0	0	0	0
+Hordeum vulgare subsp. vulgare	6	0	0	0	0	0
+Hottentotta judaicus	1	0	0	0	0	0
+Hottentotta tamulus	1	0	0	0	0	0
+Hoylesella timonensis	1	0	0	0	0	0
+Human T-cell leukemia virus 1	2	0	0	0	0	0
+Hirudo medicinalis	8	0	0	0	0	0
+Helicobacter canadensis MIT 98-5491	1	0	0	0	0	0
+Helicobacter hepaticus	1	0	0	0	0	0
+Helicobacter mustelae	2	0	0	0	0	0
+Helicobacter pullorum	2	0	0	0	0	0
+Helicobacter pylori R038b	1	0	0	0	0	0
+Helicobacter pylori X47-2AL	1	1	0	0	0	0
+Helicoverpa armigera	1	0	0	0	0	0
+Helicoverpa armigera nucleopolyhedrovirus	1	0	0	0	0	0
+Helicoverpa zea	1	0	0	0	0	0
+Heligmosomoides polygyrus	1	0	0	0	0	0
+Heligmosomoides polygyrus bakeri	1	0	0	0	0	0
+Heliothis virescens	3	0	0	0	0	0
+Hepatitis E virus	3	0	0	0	0	0
+Helogale parvula	2	0	0	0	0	0
+Hemiselmis andersenii	3	1	0	0	0	0
+Hemiselmis pacifica	2	0	0	0	0	0
+Hemitrygon akajei	2	0	0	0	0	0
+Hendra virus (isolate Horse/Autralia/Hendra/1994)	2	1	0	0	0	0
+Hepatitis C virus genotype 1a (isolate 1)	1	0	0	0	0	0
+Hepatitis C virus genotype 1a (isolate H77)	1	1	0	0	0	0
+Hepatitis C virus genotype 1b	2	0	0	0	0	0
+Hepatitis C virus genotype 1b (isolate BK)	1	0	0	0	0	0
+Hepatitis C virus genotype 1b (isolate Japanese)	1	0	0	0	0	0
+Hepatitis C virus genotype 2a (isolate HC-J6)	1	0	0	0	0	0
+Hepatitis C virus genotype 2b (isolate HC-J8)	1	0	0	0	0	0
+Hepatitis C virus genotype 4a (isolate ED43)	1	0	0	0	0	0
+Helix pomatia	2	0	0	0	0	0
+Human calicivirus NLV/VA98387/1998	1	0	0	0	0	0
+Human coronavirus 229E	3	0	0	0	0	0
+Human coronavirus HKU1 (isolate N1)	2	1	0	0	0	0
+Human coronavirus NL63	4	0	0	0	0	0
+Human coronavirus OC43	3	0	0	0	0	0
+Human enterovirus 71	14	0	0	0	0	0
+Human enterovirus D68	5	0	0	0	0	0
+Human hepatitis A virus genotype IB (isolate HM175)	1	0	0	0	0	0
+Human hepatitis A virus genotype IB (isolate MBB)	1	0	0	0	0	0
+Human herpesvirus 2	1	0	0	0	0	0
+Human herpesvirus 8	4	0	0	0	0	0
+Human herpesvirus 8 type M	2	0	0	0	0	0
+Human T-cell leukemia virus 1 (isolate Melanesia mel5 subtype C)	1	0	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype A (isolate MAL)	1	0	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype A (isolate U455)	1	0	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype B (isolate ARV2/SF2)	2	1	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype B (isolate BH5)	1	1	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype B (isolate BRU/LAI)	3	1	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype B (isolate HXB3)	1	1	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype B (isolate LW123)	2	0	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype B (isolate NY5)	3	0	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype B (isolate YU-2)	3	0	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype C (isolate 92BR025)	1	0	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype C (isolate ETH2220)	1	0	0	0	0	0
+Human immunodeficiency virus type 1 group M subtype D (isolate Z2/CDC-Z34)	1	0	0	0	0	0
+Human immunodeficiency virus type 2 subtype A (isolate ROD)	2	0	0	0	0	0
+Human herpesvirus 8 type P (isolate GK18)	9	1	0	0	0	0
+Human T-cell leukemia virus 2	1	0	0	0	0	0
+Human T-cell leukemia virus type I	2	0	0	0	0	0
+Human adenovirus 21	1	1	0	0	0	0
+Human adenovirus 25	1	0	0	0	0	0
+Human adenovirus 26	1	0	0	0	0	0
+Human adenovirus 29	1	0	0	0	0	0
+Human adenovirus 30	1	0	0	0	0	0
+Human adenovirus 36	1	0	0	0	0	0
+Human adenovirus 49	1	0	0	0	0	0
+Human adenovirus 53	1	0	0	0	0	0
+Human adenovirus A serotype 12	1	1	0	0	0	0
+Human adenovirus B serotype 11	1	0	0	0	0	0
+Human adenovirus B serotype 3	2	0	0	0	0	0
+Human calicivirus NLV/VA97207/1997	1	0	0	0	0	0
+Human adenovirus B serotype 7	1	0	0	0	0	0
+Human adenovirus C serotype 2	3	0	0	0	0	0
+Human adenovirus D serotype 8	1	0	0	0	0	0
+Human adenovirus D10	1	0	0	0	0	0
+Human adenovirus D37	1	0	0	0	0	0
+Human adenovirus F serotype 41	1	0	0	0	0	0
+Human astrovirus VA1	1	0	0	0	0	0
+Human astrovirus-1	1	1	0	0	0	0
+Human astrovirus-2	1	1	0	0	0	0
+Human astrovirus-8	1	0	0	0	0	0
+Human betacoronavirus 2c (isolate EMC/2012)	3	0	0	0	0	0
+Human betacoronavirus 2c Jordan-N3/2012	1	0	0	0	0	0
+Human calicivirus NLV/Boxer/2001/US	1	0	0	0	0	0
+Human adenovirus B serotype 35	1	0	0	0	0	0
+Globisporangium ultimum	1	0	0	0	0	0
+Globodera pallida	1	0	0	0	0	0
+Gloeobacter violaceus	5	1	0	0	0	0
+Gloeothece citriformis	1	0	0	0	0	0
+Gloydius halys	5	0	0	0	0	0
+Gluconacetobacter diazotrophicus	2	0	0	0	0	0
+Gluconobacter frateurii	1	0	0	0	0	0
+Gluconobacter japonicus	1	0	0	0	0	0
+Gluconobacter oxydans	4	0	0	0	0	0
+Glutamicibacter protophormiae	1	0	0	0	0	0
+Glycera dibranchiata	2	0	0	0	0	0
+Glycine max	27	1	0	0	0	0
+Helianthus tuberosus	1	0	0	0	0	0
+Goose hemorrhagic polyomavirus	1	0	0	0	0	0
+Gordonia sp. P8219	1	0	0	0	0	0
+Gossypium arboreum	1	0	0	0	0	0
+Gossypium hirsutum	1	0	0	0	0	0
+Gottschalkia acidurici	1	0	0	0	0	0
+Gracilariopsis lemaneiformis	1	0	0	0	0	0
+Granada virus	1	0	0	0	0	0
+Granulibacter bethesdensis	1	0	0	0	0	0
+Granulicella mallensis	2	0	0	0	0	0
+Granulicella tundricola	1	0	0	0	0	0
+Grapevine fanleaf virus	1	0	0	0	0	0
+Griffithsia monilis	1	0	0	0	0	0
+Griffithsia sp.	1	0	0	0	0	0
+Glycyrrhiza glabra	1	0	0	0	0	0
+Gamma-proteobacterium Hot 75m4	1	0	0	0	0	0
+Ganoderma lucidum	1	0	0	0	0	0
+Ganoderma microsporum	1	0	0	0	0	0
+Gardnerella vaginalis	1	0	0	0	0	0
+Gelidibacter salicanalis	1	0	0	0	0	0
+Gemmabryum coronatum	1	0	0	0	0	0
+Gentiana triflora	1	0	0	0	0	0
+Geobacillus kaustophilus	26	4	0	0	0	0
+Geobacillus sp. MO-1	1	0	0	0	0	0
+Geobacillus stearothermophilus ATCC 12980	1	0	0	0	0	0
+Geobacillus thermocatenulatus	1	0	0	0	0	0
+Geobacillus thermodenitrificans	14	0	0	0	0	0
+Geobacillus thermoleovorans	1	0	0	0	0	0
+Globisporangium sylvaticum	1	0	0	0	0	0
+Geobacillus virus E2	1	0	0	0	0	0
+Geobacillus zalihae	2	0	0	0	0	0
+Geoglobus acetivorans	2	0	0	0	0	0
+Geotrichum candidum	1	0	0	0	0	0
+Geotrichum sp.	1	0	0	0	0	0
+Gerbera hybrida	1	0	0	0	0	0
+Getah virus	1	0	0	0	0	0
+Giardia intestinalis	9	0	0	0	0	0
+Gibberella fujikuroi	2	0	0	0	0	0
+Gillisella ampelina	2	0	0	0	0	0
+Ginglymostoma cirratum	5	1	0	0	0	0
+Ginkgo biloba	1	0	0	0	0	0
+Glaucium flavum	1	0	0	0	0	0
+Geobacillus thermoleovorans CCB_US3_UF5	2	0	0	0	0	0
+Haloferax volcanii	4	0	0	0	0	0
+Halomicrobium mukohataei	1	0	0	0	0	0
+Halomonas elongata	2	0	0	0	0	0
+Halomonas sp. #593	1	0	0	0	0	0
+Halomonas sp. H11	1	0	0	0	0	0
+Halopseudomonas aestusnigri	1	0	0	0	0	0
+Halopseudomonas pachastrellae	1	0	0	0	0	0
+Haloquadratum walsbyi	2	0	0	0	0	0
+Halorhodospira halophila	2	0	0	0	0	0
+Halorubrum sodomense	1	0	0	0	0	0
+Halostachys caspica	1	0	0	0	0	0
+Halothermothrix orenii	3	0	0	0	0	0
+Griffonia simplicifolia	2	0	0	0	0	0
+Hamamotoa singularis	1	0	0	0	0	0
+Handroanthus impetiginosus	1	0	0	0	0	0
+Hansschlegelia quercus	1	0	0	0	0	0
+Hansschlegelia zhihuaiae	1	0	0	0	0	0
+Hantaan virus	1	0	0	0	0	0
+Hapalosiphon welwitschii UH IC-52-3	1	0	0	0	0	0
+Hapalosiphon welwitschii UTEX B 1830	1	0	0	0	0	0
+Hapsidospora chrysogena	1	0	0	0	0	0
+Hare calicivirus Australia-2	1	0	0	0	0	0
+Hathewaya histolytica	2	0	0	0	0	0
+Hazara virus (isolate JC280)	1	0	0	0	0	0
+Hebeloma cylindrosporum	1	0	0	0	0	0
+Hediste diversicolor	1	0	0	0	0	0
+Halothiobacillus neapolitanus	5	0	0	0	0	0
+Grifola frondosa	1	0	0	0	0	0
+Grimontia hollisae	3	0	0	0	0	0
+Grouper iridovirus	1	0	0	0	0	0
+Guillardia theta	2	0	0	0	0	0
+Gulosibacter chungangensis	1	0	0	0	0	0
+Gulosibacter molinativorax	1	0	0	0	0	0
+Gynuella sunshinyii YC6258	1	0	0	0	0	0
+Gypsophila vaccaria	1	0	0	0	0	0
+H3N2 subtype	1	0	0	0	0	0
+H6N1 subtype	2	0	0	0	0	0
+Haemonchus contortus	1	0	0	0	0	0
+Haemophilus aegyptius	1	0	0	0	0	0
+Haemophilus ducreyi	5	0	0	0	0	0
+Haloferax mediterranei	4	0	0	0	0	0
+Haemophilus pittmaniae	1	0	0	0	0	0
+Hafnia alvei	2	0	0	0	0	0
+Hafnia paralvei	1	0	0	0	0	0
+Hafnia phage Enc34	1	0	0	0	0	0
+Halalkalibacterium halodurans	26	3	0	0	0	0
+Halalkalicoccus jeotgali	1	0	0	0	0	0
+Haliangium ochraceum	4	0	0	0	0	0
+Haliotis discus hannai	2	0	0	0	0	0
+Haliscomenobacter hydrossis	2	0	0	0	0	0
+Haloarcula marismortui	31	0	0	0	0	0
+Haloarcula vallismortis	1	0	0	0	0	0
+Halobacillus halophilus	1	0	0	0	0	0
+Halobacterium sp.	1	0	0	0	0	0
+Haemophilus parahaemolyticus HK385	1	0	0	0	0	0

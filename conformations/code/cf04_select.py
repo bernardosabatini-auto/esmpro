@@ -282,9 +282,26 @@ def tier(S):
     return S
 
 
+def organisms(path=f"{WORK}/accession_organism.tsv"):
+    """accession -> (taxid, organism name), from the UniProt FASTA headers cf07 fetched.
+
+    The species label is DESCRIPTIVE ONLY. It says which organism's protein a row is about; it never
+    joins two rows together. Every comparison in this pipeline is still between two structures of the
+    SAME UniProt accession, so it is within one species by construction and no alignment exists anywhere.
+    Asking the question "in each species" means partitioning the answers, not pooling the evidence.
+    """
+    if not os.path.exists(path):
+        print(f"  no organism table at {path}; species columns will be blank", flush=True)
+        return {}
+    T = pd.read_csv(path, sep="\t", dtype=str).fillna("")
+    return {a: (t, o) for a, t, o in zip(T["accession"], T["taxid"], T["organism"])}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="pass1")
+    ap.add_argument("--label", default="human",
+                    help="names the file written to results/; 'human' keeps the original catalogue name")
     ap.add_argument("--nperm", type=int, default=NPERM)
     ap.add_argument("--xray-only", action="store_true",
                     help="drop every non-X-ray chain: the control for the cryo-EM/bound confound")
@@ -299,13 +316,16 @@ def main():
         pr = pr[xr[pr["i"].values] & xr[pr["j"].values]]
         print(f"  X-RAY ONLY control: {int(xr.sum())}/{len(ch)} chains, {len(pr)} pairs kept", flush=True)
     S = tier(analyse(ch, pr, a.nperm))
+    org = organisms()
+    S["taxid"] = [org.get(x, ("", ""))[0] for x in S["accession"]]
+    S["organism"] = [org.get(x, ("", ""))[1] for x in S["accession"]]
     S = S.sort_values(["tierB_context", "F"], ascending=False)
     sfx = a.suffix or ("_xray" if a.xray_only else "")
     S.to_csv(f"{CONF}/accessions_{a.tag}{sfx}.tsv", sep="\t", index=False)
     # the full catalogue is the real product, not just the tiers, so a compressed copy goes to
     # results/ where it is tracked; the uncompressed one stays in work/ with the intermediates.
     os.makedirs(RESULTS, exist_ok=True)
-    S.to_csv(f"{RESULTS}/accessions_human{sfx}.tsv.gz", sep="\t", index=False, compression="gzip")
+    S.to_csv(f"{RESULTS}/accessions_{a.label}{sfx}.tsv.gz", sep="\t", index=False, compression="gzip")
     if not sfx:
         pr.to_csv(f"{CONF}/pairs_{a.tag}_filtered.tsv.gz", sep="\t", index=False, compression="gzip")
     tested = int(np.isfinite(S["p"].values).sum())
@@ -318,9 +338,36 @@ def main():
     print(f"  of the {len(B)} context hits, {int(B['context_beats_method'].sum())} have F(context) > "
           f"F(method); median EM fraction bound {B['frac_em_bound'].median():.2f} vs "
           f"alone {B['frac_em_alone'].median():.2f}")
-    cols = ["accession", "n_chains", "n_alone", "n_bound", "n_entries", "n_studies", "max_rmsd",
-            "between_mean", "min_tm", "min_core_frac", "F", "q", "F_method", "p_method",
+    # ---- the same question, asked separately in each species.
+    # Partitioned, not pooled: a row is only ever compared with other structures of its own accession, so
+    # a species' answer rests entirely on that species' own structures. The BH correction stays GLOBAL --
+    # the catalogue is one experiment, and re-running BH inside each species would quietly buy back
+    # significance by shrinking the family size.
+    if S["organism"].astype(bool).any():
+        S["species"] = S["organism"].str.replace(r"\s*\(strain.*", "", regex=True).replace("", "(unknown)")
+        g = S.groupby("species")
+        P = pd.DataFrame({
+            "n_analysed": g.size(),
+            "n_tested": g["p"].apply(lambda x: int(np.isfinite(x).sum())),
+            "tierA_isolation": g["tierA_isolation"].sum(),
+            "tierB_context": g["tierB_context"].sum(),
+            "tierC_foldswitch": g["tierC_foldswitch"].sum(),
+        })
+        P["any_tier"] = g.apply(
+            lambda d: int((d["tierA_isolation"] | d["tierB_context"] | d["tierC_foldswitch"]).sum()),
+            include_groups=False)
+        P = P.sort_values("any_tier", ascending=False)
+        P.to_csv(f"{RESULTS}/species_{a.label}{sfx}.tsv", sep="\t")
+        print(f"\nper species ({len(P)} organisms with >=1 analysed protein; "
+              f"{int((P['any_tier'] > 0).sum())} have at least one hit):", flush=True)
+        print(P.head(20).to_string())
+        print(f"  ...tail: {int((P['any_tier'] == 0).sum())} organisms contribute no hit; "
+              f"{int((P['n_analysed'] == 1).sum())} have only one analysable protein", flush=True)
+
+    cols = ["accession", "organism", "n_chains", "n_alone", "n_bound", "n_entries", "n_studies",
+            "max_rmsd", "between_mean", "min_tm", "min_core_frac", "F", "q", "F_method", "p_method",
             "frac_em_bound", "frac_em_alone", "n_conformers", "n_repl_conformers"]
+    print()
     print(S[S["tierB_context"]].head(25)[cols].to_string(index=False))
 
 

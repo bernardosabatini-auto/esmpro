@@ -17,9 +17,13 @@ export CONF_ROOT=$ESM_PROAE_ROOT/conformations
 export PYTHONPATH=$CONF_ROOT/code
 PY=/n/home08/bsabatini/.conda/envs/proteinae/bin/python
 TAG="${TAG:-pass1}"
-$PY -u $CONF_ROOT/code/cf04_select.py --tag "$TAG" \
+LABEL="${LABEL:-human}"
+$PY -u $CONF_ROOT/code/cf04_select.py --tag "$TAG" --label "$LABEL" \
   && echo "=== X-RAY ONLY CONTROL (the cryo-EM/bound confound) ===" \
-  && $PY -u $CONF_ROOT/code/cf04_select.py --tag "$TAG" --xray-only \
+  && $PY -u $CONF_ROOT/code/cf04_select.py --tag "$TAG" --label "$LABEL" --xray-only \
   && $PY -u $CONF_ROOT/code/cf05_benchmark.py --tag "$TAG" \
-  && /n/home08/bsabatini/.conda/envs/dendritic_env/bin/python -u $CONF_ROOT/code/cf06_figures.py "$TAG"
+       --fasta "${SEQS:-$CONF_ROOT/work/human_canonical.fasta.gz}" \
+       --out "${BENCH:-$CONF_ROOT/results/conf_benchmark}" \
+  && /n/home08/bsabatini/.conda/envs/dendritic_env/bin/python -u $CONF_ROOT/code/cf06_figures.py \
+       "$TAG" "${FIGLAB:-}"
 echo "CF04_EXIT=$?"

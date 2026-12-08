@@ -133,6 +133,11 @@ def main():
     ap.add_argument("--tag", default="pass1")
     ap.add_argument("--fasta", default=f"{CONF}/human_canonical.fasta.gz")
     ap.add_argument("--out", default=f"{RESULTS}/conf_benchmark")
+    ap.add_argument("--taxid", default="",
+                    help="restrict to one organism (e.g. 9606) BEFORE clustering. Needed because the 30% "
+                         "clustering spans species, so the human rows of the all-species benchmark are not "
+                         "the same set as a human-only benchmark: a human target can lose its cluster to a "
+                         "homologue from another organism.")
     a = ap.parse_args()
 
     ch = pd.read_csv(f"{CONF}/chains_{a.tag}.tsv", sep="\t")
@@ -145,6 +150,13 @@ def main():
     print(f"{len(df)} candidate targets before sequence filters: "
           f"{df['tier'].value_counts().to_dict()}", flush=True)
 
+    if a.taxid:
+        T = pd.read_csv(f"{CONF}/accession_organism.tsv", sep="\t", dtype=str).fillna("")
+        keep = set(T.loc[T["taxid"] == a.taxid, "accession"])
+        n0 = len(df)
+        df = df[df["accession"].isin(keep)]
+        print(f"  taxid {a.taxid}: {n0} -> {len(df)} candidate targets", flush=True)
+
     seqs = read_fasta(a.fasta)
     df["seqres"] = [seqs.get(x, "") for x in df["accession"]]
     n0 = len(df)
@@ -153,11 +165,41 @@ def main():
     print(f"  {n0} -> {len(df)} after seqres present, length {MIN_LEN}-{MAX_LEN}, standard residues",
           flush=True)
 
+    # The sequence must actually span the residues its own reference structures use. SIFTS sometimes maps a
+    # chain past the canonical length -- fusion constructs (T4 lysozyme at positions 165-173 inside a GPCR)
+    # and precursor numbering -- and a target whose seqres stops short of its own coordinates is a benchmark
+    # entry whose sequence and conformations disagree. Five of 1537 targets failed this; they are dropped,
+    # not clipped, because which numbering is wrong is not something this stage can decide.
+    mx = ch.groupby("accession")["up_end"].max()
+    short = df["accession"].map(mx) > df["seqres"].str.len()
+    if int(short.sum()):
+        print(f"  dropping {int(short.sum())} target(s) whose seqres is shorter than their highest observed "
+              f"UniProt position: {sorted(df.loc[short, 'accession'].unique())[:8]}", flush=True)
+    df = df[~short]
+
+    # 30 % identity clustering runs ACROSS species, and that is deliberate and is NOT a cross-species
+    # comparison. It is sequence de-duplication for benchmark hygiene: a human protein and a bacterial
+    # homologue above 30 % identity are near-duplicate test items and only one should be scored. No
+    # structure is superposed across species anywhere -- every conformational pair behind every row is two
+    # structures of one accession. The consequence to remember when reading the table: per-species counts
+    # after this step do not sum to the per-species counts in the catalogue, because clusters span species.
     df = dedup(df, f"{CONF}/mmseqs_{a.tag}")
     print(f"  -> {len(df)} after 30% identity clustering: {df['tier'].value_counts().to_dict()}",
           flush=True)
 
-    cols = (["name", "other", "seqres", "accession", "tier", "ctx_A", "ctx_B", "partners_A", "partners_B",
+    org = {}
+    opath = f"{CONF}/accession_organism.tsv"
+    if os.path.exists(opath):
+        T = pd.read_csv(opath, sep="\t", dtype=str).fillna("")
+        org = {a_: (t_, o_) for a_, t_, o_ in zip(T["accession"], T["taxid"], T["organism"])}
+    df["taxid"] = [org.get(x, ("", ""))[0] for x in df["accession"]]
+    df["organism"] = [org.get(x, ("", ""))[1] for x in df["accession"]]
+    if org:
+        top = df["organism"].value_counts().head(5).to_dict()
+        print(f"  species of the kept targets (top 5): {top}", flush=True)
+
+    cols = (["name", "other", "seqres", "accession", "organism", "taxid",
+             "tier", "ctx_A", "ctx_B", "partners_A", "partners_B",
              "lig_A", "lig_B", "res_A", "res_B", "expt_A", "expt_B", "rmsd", "tm", "core_frac",
              "core_rmsd", "n_shared", "F", "p", "n_chains", "n_studies", "cluster"])
     for t, g in df.groupby("tier"):

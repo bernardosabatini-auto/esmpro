@@ -26,6 +26,10 @@ plt.rcParams.update({"font.size": 8, "axes.edgecolor": INK2, "axes.labelcolor": 
                      "figure.facecolor": "white", "axes.facecolor": "white"})
 
 TAG = sys.argv[1] if len(sys.argv) > 1 else "pass1"
+# A label keeps one run's figures from overwriting another's. Without it the all-species run silently
+# clobbered the committed human figures, which were still what the report pointed at.
+LAB = sys.argv[2] if len(sys.argv) > 2 else ""
+SFX = f"_{LAB}" if LAB else ""
 S = pd.read_csv(f"{CONF}/accessions_{TAG}.tsv", sep="\t")
 P = pd.read_csv(f"{CONF}/pairs_{TAG}_filtered.tsv.gz", sep="\t")
 P = P[P["ok"] & ~P["nmr"]]
@@ -52,7 +56,7 @@ ax.set_xlabel("largest difference between two UNBOUND structures (Å)")
 ax.set_ylabel("mean unbound-to-bound difference (Å)")
 ax.set_title("A protein that is merely flexible lies on the diagonal", fontsize=8.5, color=INK)
 ax.legend(frameon=False, fontsize=7, loc="upper left")
-fig.tight_layout(); fig.savefig(f"{FIG}/f1_context_vs_floppy.png", dpi=200); plt.close(fig)
+fig.tight_layout(); fig.savefig(f"{FIG}/f1_context_vs_floppy{SFX}.png", dpi=200); plt.close(fig)
 
 # ---------------------------------------------------------------- f2: the cryo-EM confound
 d = S.dropna(subset=["F", "F_method"])
@@ -67,7 +71,7 @@ ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(lo, hi); ax.set_ylim(lo,
 ax.set_xlabel("pseudo-F with X-ray / cryo-EM as the label")
 ax.set_ylabel("pseudo-F with unbound / bound as the label")
 ax.set_title("Above the line, the partner explains more than the microscope", fontsize=8.5, color=INK)
-fig.tight_layout(); fig.savefig(f"{FIG}/f2_method_confound.png", dpi=200); plt.close(fig)
+fig.tight_layout(); fig.savefig(f"{FIG}/f2_method_confound{SFX}.png", dpi=200); plt.close(fig)
 
 # ---------------------------------------------------------------- f3: hinge or refold
 sub = P.sample(min(len(P), 60000), random_state=0)
@@ -80,7 +84,7 @@ ax.set_xlabel("Cα RMSD between the two conformers (Å)")
 ax.set_ylabel("fraction of residues in the common rigid core")
 ax.set_title("High RMSD with a large rigid core is a hinge, not a new fold", fontsize=8.5, color=INK)
 cb = fig.colorbar(sc, ax=ax, pad=.02); cb.set_label("TM-score", fontsize=7.5); cb.ax.tick_params(labelsize=7)
-fig.tight_layout(); fig.savefig(f"{FIG}/f3_hinge_vs_refold.png", dpi=200); plt.close(fig)
+fig.tight_layout(); fig.savefig(f"{FIG}/f3_hinge_vs_refold{SFX}.png", dpi=200); plt.close(fig)
 
 # ---------------------------------------------------------------- f4: where the threshold cuts
 fig, ax = plt.subplots(figsize=(5.6, 3.4))
@@ -92,6 +96,6 @@ ax.set_ylabel("pairs")
 q = np.percentile(P["rmsd"], [50, 90, 99])
 ax.set_title(f"{len(P):,} pairs; median {q[0]:.2f}, p90 {q[1]:.2f}, p99 {q[2]:.2f} Å; "
              f"{(P['rmsd']>=HIT).mean():.1%} above the 2 Å line", fontsize=8.5, color=INK)
-fig.tight_layout(); fig.savefig(f"{FIG}/f4_rmsd_distribution.png", dpi=200); plt.close(fig)
+fig.tight_layout(); fig.savefig(f"{FIG}/f4_rmsd_distribution{SFX}.png", dpi=200); plt.close(fig)
 
-print(f"wrote 4 figures to {FIG}")
+print(f"wrote 4 figures to {FIG} (suffix {SFX!r})")
