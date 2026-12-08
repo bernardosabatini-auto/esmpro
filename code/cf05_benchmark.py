@@ -1,0 +1,167 @@
+"""cf05: turn the selected accessions into a benchmark set gate22 can read without modification.
+
+Output columns are `name`, `other` and `seqres` -- the schema gate22_build_ensembles.py already consumes
+for the CoDNaS set (partner_col="other") -- plus annotation columns it ignores. The annotation is the point
+of this set: unlike the Saldano apo/holo and CoDNaS sets it replaces, every pair records WHAT EACH STATE WAS
+BOUND TO, so "does the model reach the bound conformation" becomes a question that can be asked.
+
+Two reductions, both of which remove targets and neither of which is optional:
+  - gate22's own limits: 32 <= len(seqres) <= 512, standard residues only.
+  - redundancy: the PDB is massively redundant, and a benchmark with forty kinase domains in it measures
+    kinase domains. Sequences are clustered at 30 % identity with mmseqs2 and one target is kept per
+    cluster -- the one with the largest conformational difference, since the set exists to be hard.
+
+The 30 % threshold is the one this project already uses to separate training from evaluation. It is applied
+WITHIN the set here; separating it from a training set has to wait until there is a training set again
+(the ESM-ProteinAE data was deleted on 2026-11-20).
+"""
+import os, sys, gzip, json, argparse, subprocess, collections
+import numpy as np
+import pandas as pd
+
+ROOT = os.environ.get("ESM_PROAE_ROOT", "/n/netscratch/bsabatini_lab/Users/bsabatini/esm_proae")
+CONF = f"{ROOT}/data/conf"
+MMSEQS = os.environ.get("MMSEQS_BIN", "/n/home08/bsabatini/.conda/envs/proteinae/bin/mmseqs")
+MIN_LEN, MAX_LEN = 32, 512
+IDENT = 0.30
+
+
+def read_fasta(path):
+    seqs, name, buf = {}, None, []
+    op = gzip.open if path.endswith(".gz") else open
+    with op(path, "rt") as fh:
+        for line in fh:
+            if line.startswith(">"):
+                if name:
+                    seqs[name] = "".join(buf)
+                parts = line[1:].split("|")
+                name = parts[1] if len(parts) > 2 else line[1:].split()[0]
+                buf = []
+            else:
+                buf.append(line.strip())
+    if name:
+        seqs[name] = "".join(buf)
+    return seqs
+
+
+def pick_pairs(ch, pr, S):
+    """One representative pair per accession per tier.
+
+    Tier B wants the pair that most cleanly contrasts alone against bound, so it takes the largest
+    alone-vs-bound difference. Tier A takes the largest difference between two UNBOUND chains. Tier C takes
+    the lowest TM. A protein can appear in more than one tier and is emitted once per tier it qualifies for.
+    """
+    use = pr[pr["ok"].values & ~pr["nmr"].values].copy()
+    acc_i = ch["accession"].values[use["i"].values]
+    use["accession"] = acc_i
+    ctx = ch["ctx"].values
+    use["ai"] = np.where(ctx[use["i"].values] == "hetero", "bound", "alone")
+    use["aj"] = np.where(ctx[use["j"].values] == "hetero", "bound", "alone")
+    out = []
+    byacc = {a: g for a, g in use.groupby("accession", sort=False)}
+    for r in S.itertuples(index=False):
+        g = byacc.get(r.accession)
+        if g is None or not len(g):
+            continue
+        for tname, sel, key, asc in (
+            ("context", (g["ai"].values != g["aj"].values), "rmsd", False),
+            ("isolation", (g["ai"].values == "alone") & (g["aj"].values == "alone"), "rmsd", False),
+            ("foldswitch", np.ones(len(g), bool), "tm", True),
+        ):
+            flag = {"context": r.tierB_context, "isolation": r.tierA_isolation,
+                    "foldswitch": r.tierC_foldswitch}[tname]
+            if not flag:
+                continue
+            sub = g[sel]
+            if not len(sub):
+                continue
+            k = sub[key].idxmin() if asc else sub[key].idxmax()
+            row = sub.loc[k]
+            i, j = int(row["i"]), int(row["j"])
+            # state A is the unbound one where that is meaningful, so "other" is the bound state
+            if tname == "context" and ctx[i] == "hetero":
+                i, j = j, i
+            out.append(dict(
+                accession=r.accession, tier=tname,
+                name=f"{ch['pdb'].values[i]}.{ch['chain'].values[i]}",
+                other=f"{ch['pdb'].values[j]}.{ch['chain'].values[j]}",
+                ctx_A=ctx[i], ctx_B=ctx[j],
+                partners_A=ch["partners"].values[i], partners_B=ch["partners"].values[j],
+                lig_A=ch["ligands"].values[i], lig_B=ch["ligands"].values[j],
+                res_A=ch["resolution"].values[i], res_B=ch["resolution"].values[j],
+                expt_A=ch["expt"].values[i], expt_B=ch["expt"].values[j],
+                rmsd=float(row["rmsd"]), tm=float(row["tm"]), core_frac=float(row["core_frac"]),
+                core_rmsd=float(row["core_rmsd"]), n_shared=int(row["n_shared"]),
+                F=r.F, p=r.p, n_chains=r.n_chains, n_studies=r.n_studies))
+    return pd.DataFrame(out)
+
+
+def dedup(df, workdir, ident=IDENT):
+    """mmseqs2 easy-cluster at `ident`; keep the hardest target per cluster."""
+    os.makedirs(workdir, exist_ok=True)
+    fa = f"{workdir}/sel.fasta"
+    with open(fa, "w") as fh:
+        for k, r in df.iterrows():
+            fh.write(f">{k}\n{r['seqres']}\n")
+    pref = f"{workdir}/clu"
+    cmd = [MMSEQS, "easy-cluster", fa, pref, f"{workdir}/tmp",
+           "--min-seq-id", str(ident), "-c", "0.8", "--cov-mode", "0", "-v", "1"]
+    try:
+        subprocess.run(cmd, check=True, capture_output=True)
+    except Exception as e:
+        print(f"  mmseqs failed ({e}); keeping all targets undeduplicated", flush=True)
+        df = df.copy(); df["cluster"] = np.arange(len(df)); return df
+    rep = {}
+    with open(f"{pref}_cluster.tsv") as fh:
+        for line in fh:
+            a, b = line.split()
+            rep[int(b)] = int(a)
+    df = df.copy()
+    df["cluster"] = [rep.get(k, k) for k in df.index]
+    # hardest = largest rmsd (or lowest tm for the fold-switch tier)
+    df["_hard"] = np.where(df["tier"] == "foldswitch", 1.0 - df["tm"], df["rmsd"])
+    keep = df.sort_values("_hard", ascending=False).groupby(["tier", "cluster"], sort=False).head(1)
+    return keep.drop(columns=["_hard"]).sort_values(["tier", "_hard"] if False else ["tier", "rmsd"],
+                                                    ascending=[True, False])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default="pass1")
+    ap.add_argument("--fasta", default=f"{CONF}/human_canonical.fasta.gz")
+    ap.add_argument("--out", default=f"{CONF}/conf_benchmark")
+    a = ap.parse_args()
+
+    ch = pd.read_csv(f"{CONF}/chains_{a.tag}.tsv", sep="\t")
+    pr = pd.read_csv(f"{CONF}/pairs_{a.tag}_filtered.tsv.gz", sep="\t")
+    S = pd.read_csv(f"{CONF}/accessions_{a.tag}.tsv", sep="\t")
+    S = S[S["tierA_isolation"] | S["tierB_context"] | S["tierC_foldswitch"]]
+    print(f"{len(S)} accessions in at least one tier", flush=True)
+
+    df = pick_pairs(ch, pr, S)
+    print(f"{len(df)} candidate targets before sequence filters: "
+          f"{df['tier'].value_counts().to_dict()}", flush=True)
+
+    seqs = read_fasta(a.fasta)
+    df["seqres"] = [seqs.get(x, "") for x in df["accession"]]
+    n0 = len(df)
+    df = df[df["seqres"].str.len().between(MIN_LEN, MAX_LEN)]
+    df = df[~df["seqres"].str.contains(r"[^ACDEFGHIKLMNPQRSTVWY]", regex=True)]
+    print(f"  {n0} -> {len(df)} after seqres present, length {MIN_LEN}-{MAX_LEN}, standard residues",
+          flush=True)
+
+    df = dedup(df, f"{CONF}/mmseqs_{a.tag}")
+    print(f"  -> {len(df)} after 30% identity clustering: {df['tier'].value_counts().to_dict()}",
+          flush=True)
+
+    cols = (["name", "other", "seqres", "accession", "tier", "ctx_A", "ctx_B", "partners_A", "partners_B",
+             "lig_A", "lig_B", "res_A", "res_B", "expt_A", "expt_B", "rmsd", "tm", "core_frac",
+             "core_rmsd", "n_shared", "F", "p", "n_chains", "n_studies", "cluster"])
+    for t, g in df.groupby("tier"):
+        g[cols].to_csv(f"{a.out}_{t}.csv", index=False)
+        print(f"  wrote {a.out}_{t}.csv  ({len(g)} targets)", flush=True)
+    df[cols].to_csv(f"{a.out}_all.csv", index=False)
+
+
+if __name__ == "__main__":
+    main()

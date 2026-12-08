@@ -15,8 +15,12 @@ SUP = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5",
 PLAIN = [("°C", r"$^\circ$C"), ("µM", r"$\mu$M"), ("µ", r"$\mu$"), ("ρ", r"$\rho$"), ("σ", r"$\sigma$"), ("Δ", r"$\Delta$"),
          ("×", r"$\times$"), ("≥", r"$\ge$"), ("≤", r"$\le$"), ("≈", r"$\approx$"), ("−", "-"),
          ("–", "--"), ("—", "---"), ("“", '"'), ("”", '"'), ("‘", "'"), ("’", "'"),
-         ("…", "..."), ("·", r"$\cdot$"), ("→", r"$\rightarrow$"), ("§", r"\S{}"), ("±", r"$\pm$"), ("≠", r"$\ne$"),
-         ("Å", r"\AA{}"), ("ü", r"\"{u}"), ("ö", r"\"{o}"), ("ä", r"\"{a}"), ("é", r"\'{e}")]
+         ("…", "..."), ("·", r"$\cdot$"), ("→", r"$\rightarrow$"), ("§", r"$\S$"), ("±", r"$\pm$"), ("≠", r"$\ne$"),
+         # Must be MATH, not \AA{} and not a bare \AA. pandoc passes \AA through raw but escapes the braces
+         # after it, so \AA{} renders as a literal "Å{}"; a bare "\AA " has its trailing space eaten by
+         # LaTeX, so "2 \AA and" renders as "Åand". Inside math both problems disappear.
+         ("Å", r"$\mathrm{\AA}$"), ("ü", r"\"{u}"), ("ö", r"\"{o}"), ("ä", r"\"{a}"), ("é", r"\'{e}"),
+         ("ñ", r"\~{n}"), ("α", r"$\alpha$"), ("β", r"$\beta$"), ("γ", r"$\gamma$"), ("√", r"$\surd$")]
 
 
 def for_latex(t):
@@ -28,9 +32,13 @@ def for_latex(t):
     for a, b in PLAIN: t = t.replace(a, b)
     for c, v in SUP.items(): t = t.replace(c, v)
     # pandoc refuses to close inline math when the closing $ is followed directly by a digit, so "$\approx$0"
-    # is not math at all and the bare $ reaches LaTeX unbalanced ("Missing $ inserted"). An empty group is
-    # invisible in both text and math mode and makes the boundary explicit.
-    t = re.sub(r"\$(?=\d)", "${}", t)
+    # is not math at all and the bare $ reaches LaTeX unbalanced ("Missing $ inserted").
+    #
+    # The previous fix inserted an empty group, "${}", on the theory that it is invisible in both modes. It
+    # is not: pandoc ESCAPES literal braces in text, emitting \{\}, so every such site printed a visible
+    # "{}" -- "3x{}3", "Å{}". Pull the digit inside the math span instead, which has no literal braces and
+    # no stray space: "$\times$3" -> "$\times 3$".
+    t = re.sub(r"\$([^$\n]+)\$(\d+)", r"$\1 \2$", t)
     return t
 
 

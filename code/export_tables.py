@@ -174,6 +174,8 @@ def main():
             "reports/additional/additional_text_13.pdf",
             "reports/additional/additional_text_14.md",
             "reports/additional/additional_text_14.pdf",
+            "reports/additional/additional_text_15.md",
+            "reports/additional/additional_text_15.pdf",
             "reports/additional/PREREG_gibbs.md",
             "reports/additional/PREREG_gibbs.pdf"]
     got = []
