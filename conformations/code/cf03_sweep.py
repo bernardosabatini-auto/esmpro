@@ -237,6 +237,10 @@ def main():
     ap.add_argument("--tag", default="pass1")
     ap.add_argument("--nproc", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", 8)))
     ap.add_argument("--nmax", type=int, default=NMAX)
+    ap.add_argument("--seed", type=int, default=0,
+                    help="combined with crc32(accession) for the chain draw. Change it with --tag too: "
+                         "work/ artefacts are keyed by tag alone, so a second seed at one tag overwrites "
+                         "the inputs the committed results were derived from.")
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
 
@@ -260,13 +264,30 @@ def main():
     n = np.array([r["n_obs"] for r in rows], np.int64)
     off = np.r_[0, np.cumsum(n)]
     df = pd.DataFrame([{k: v for k, v in r.items() if not k.startswith("_")} for r in rows])
-    df = df.reset_index(drop=True)
+    # CANONICAL ROW ORDER, and it is load-bearing. parse_all uses imap_unordered, so `rows` arrives in
+    # worker-completion order, which varies with scheduling and --nproc. stratified_cap draws POSITIONAL
+    # indices into each accession's block, so without this sort the 40-chain draw is a function of how the
+    # pool happened to finish -- 3,084 accessions exceed the cap and hold 58% of all chain rows. Seeding the
+    # generator per accession (acc_rng) fixes which generator is used; it does not fix what it indexes into.
+    # Sorting here is what makes a rerun reproducible. The coordinate arrays are addressed through `off`,
+    # which is built from the ORIGINAL row order, so take the permutation and reindex both together.
+    order = np.lexsort((df["up_beg"].values, df["chain"].values.astype(str),
+                        df["pdb"].values.astype(str), df["accession"].values.astype(str)))
+    df = df.iloc[order].reset_index(drop=True)
+    # Reindex the coordinates by the SAME permutation. sweep() slices upos/xyz/aa with off[g]:off[g+1]
+    # where g is a df row position, so leaving the coordinates in parse order would silently pair every
+    # chain's metadata with a different chain's atoms -- the worst possible version of this bug.
+    take = np.concatenate([np.arange(off[k], off[k + 1]) for k in order]) if len(order) else np.empty(0, int)
+    upos, xyz, aa = upos[take], xyz[take], aa[take]
+    off = np.r_[0, np.cumsum(n[order])]
+    assert off[-1] == len(upos) == len(xyz) == len(aa), "coordinate reindex lost residues"
     print(f"  chains {len(df)} | accessions {df['accession'].nunique()} | "
           f"ctx {df['ctx'].value_counts().to_dict()}", flush=True)
     nper = df.groupby("accession").size()
     print(f"  accessions with >=2 chains: {(nper>=2).sum()}", flush=True)
+    print(f"  row order canonical (accession, pdb, chain, up_beg); seed {a.seed}, nmax {a.nmax}", flush=True)
 
-    out = sweep(df, (upos, xyz, aa, off), dev, a.nmax)
+    out = sweep(df, (upos, xyz, aa, off), dev, nmax=a.nmax, seed=a.seed)
 
     meta = [m for blk in out for m in blk["meta"]]
     if not meta:

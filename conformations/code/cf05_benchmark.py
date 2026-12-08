@@ -109,11 +109,18 @@ def dedup(df, workdir, ident=IDENT):
     pref = f"{workdir}/clu"
     cmd = [MMSEQS, "easy-cluster", fa, pref, f"{workdir}/tmp",
            "--min-seq-id", str(ident), "-c", "0.8", "--cov-mode", "0", "-v", "1"]
+    # Do NOT fall back to "undeduplicated". The whole purpose of this benchmark is that it is not forty
+    # near-identical kinase domains, so a silent fallback ships exactly the artefact the stage exists to
+    # prevent -- and the caller then prints "after 30% identity clustering", which would be false.
+    # capture_output hides mmseqs' own diagnosis, so surface stderr before failing.
     try:
-        subprocess.run(cmd, check=True, capture_output=True)
-    except Exception as e:
-        print(f"  mmseqs failed ({e}); keeping all targets undeduplicated", flush=True)
-        df = df.copy(); df["cluster"] = np.arange(len(df)); return df
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+    except FileNotFoundError:
+        raise RuntimeError(f"mmseqs not found at {MMSEQS}; set MMSEQS_BIN. Refusing to write an "
+                           f"undeduplicated benchmark.")
+    except subprocess.CalledProcessError as e:
+        raise RuntimeError(f"mmseqs easy-cluster failed (exit {e.returncode}). Refusing to write an "
+                           f"undeduplicated benchmark.\nstderr:\n{(e.stderr or '')[-2000:]}")
     rep = {}
     with open(f"{pref}_cluster.tsv") as fh:
         for line in fh:

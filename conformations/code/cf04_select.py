@@ -19,7 +19,7 @@ confound no amount of geometry can exclude, and a conformation that two independ
 only cheap evidence against it. Space group would be the textbook check, but RCSB assembly files do not
 carry _symmetry (cf01), so provenance stands in for crystal form.
 """
-import os, sys, json, argparse, collections
+import os, sys, json, zlib, math, argparse, collections
 import numpy as np
 import pandas as pd
 
@@ -60,7 +60,11 @@ def apply_filters(ch, pr):
     # OR of two arrays against 1 and marks almost nothing bad.
     chain_bad = bad_res | (ch["n_obs"].values < 1)
     i, j = pr["i"].values, pr["j"].values
-    cov = pr["n_shared"].values / np.maximum(1, np.minimum(pr["n_obs_i"].values, pr["n_obs_j"].values))
+    # max, not min. "Covered for BOTH chains" is n_shared / the LONGER chain; dividing by the shorter one
+    # asks only that the fragment be covered, so a 41-residue peptide superposed on a 4,453-residue chain
+    # scored 1.00. Those pairs cleared the 2 A bar 38.6% of the time against 16.0% for fully covered pairs,
+    # which is an artefact signature rather than a biological one.
+    cov = pr["n_shared"].values / np.maximum(1, np.maximum(pr["n_obs_i"].values, pr["n_obs_j"].values))
     mism = pr["n_mismatch"].values / np.maximum(1, pr["n_shared"].values)
     reasons = {
         "resolution": chain_bad[i] | chain_bad[j],
@@ -98,8 +102,16 @@ def method_label(expt):
                     np.where(e.str.contains("X-RAY"), "xray", "other"))
 
 
-def permanova(D, lab, nperm=NPERM, rng=None):
+def permanova(D, lab, nperm=NPERM, rng=None, block=None):
     """Pseudo-F on a distance matrix with a permutation null. Returns (F, p, n_alone, n_bound).
+
+    `block` makes the permutation respect depositions, and it is the difference between a test about
+    biology and a test about how often something was deposited. Chains from one PDB entry are not
+    independent observations -- a GroEL assembly contributes fourteen near-identical copies -- and the
+    context label is constant within an entry, so permuting CHAINS breaks the clustering and treats
+    fourteen copies as fourteen pieces of evidence. With `block` holding a per-chain entry id, labels are
+    permuted at the entry level, which is the unit that was actually sampled. Pass block=None only for
+    the method/ligand control tests, where the label genuinely varies within an entry.
 
     Anderson's statistic: SS_total from all pairs, SS_within from same-group pairs, F = (SSb/(g-1)) /
     (SSw/(n-g)). Permuting the labels and recomputing gives the null; no distributional assumption is made,
@@ -122,13 +134,37 @@ def permanova(D, lab, nperm=NPERM, rng=None):
     # number of distinct label assignments is smaller than nperm the test is simply conservative.
     M = np.zeros((nperm + 1, n))
     M[0] = (lab == "alone").astype(float)
-    idx = np.argsort(rng.random((nperm, n)), axis=1)[:, :na]
-    np.put_along_axis(M[1:], idx, 1.0, axis=1)
+    if block is None:
+        idx = np.argsort(rng.random((nperm, n)), axis=1)[:, :na]
+        np.put_along_axis(M[1:], idx, 1.0, axis=1)
+    else:
+        # Permute whole depositions. Each entry carries its own label (constant within the entry by
+        # construction), so a permutation is a reassignment of the entry-level label vector.
+        b = np.asarray(block)
+        uniq, inv = np.unique(b, return_inverse=True)
+        blab = np.zeros(len(uniq))
+        for k in range(len(uniq)):
+            blab[k] = 1.0 if (lab[inv == k] == "alone").all() else 0.0
+        nb_alone = int(blab.sum())
+        if nb_alone < 1 or nb_alone >= len(uniq):
+            # one side is a single deposition, or every entry is the same label: nothing to permute, and
+            # the test cannot say anything. Report it rather than returning a p-value of 1/(nperm+1).
+            return float("nan"), float("nan"), na, nbd
+        bidx = np.argsort(rng.random((nperm, len(uniq))), axis=1)[:, :nb_alone]
+        B = np.zeros((nperm, len(uniq)))
+        np.put_along_axis(B, bidx, 1.0, axis=1)
+        M[1:] = B[:, inv]
     Mb = 1.0 - M
-    ssw = (np.einsum("bi,ij,bj->b", M, D2, M) / 2.0 / na
-           + np.einsum("bi,ij,bj->b", Mb, D2, Mb) / 2.0 / nbd)
+    # Group sizes PER permutation. Under chain permutation they are constant at (na, nbd), but under block
+    # permutation entries carry different numbers of chains, so a permuted split is not an (na, nbd) split.
+    # Dividing by the observed sizes there would compare each null F against a differently-normalised
+    # statistic and inflate significance.
+    ka = M.sum(1); kb = n - ka
     with np.errstate(divide="ignore", invalid="ignore"):
+        ssw = (np.einsum("bi,ij,bj->b", M, D2, M) / 2.0 / np.maximum(ka, 1)
+               + np.einsum("bi,ij,bj->b", Mb, D2, Mb) / 2.0 / np.maximum(kb, 1))
         F = (sst - ssw) / (ssw / (n - 2))
+        F[(ka < 2) | (kb < 2)] = np.nan
     if not np.isfinite(F[0]):
         return np.nan, np.nan, na, nbd
     p = (1 + np.sum(F[1:] >= F[0])) / (1 + np.isfinite(F[1:]).sum())
@@ -187,8 +223,19 @@ def bh(p):
     return q
 
 
+def acc_rng(acc, seed, salt=0):
+    """A generator depending only on this accession, the seed and which test it is for.
+
+    There used to be one generator for all of analyse(), consumed in dict-insertion order, so an
+    accession's permutation null depended on how many accessions ran before it and on whether each of
+    those also ran the method test. Adding a species, or re-running with --xray-only, moved every
+    subsequent p-value. `salt` keeps the context, method and ligand tests on separate streams so adding
+    a control cannot shift the tests that already exist.
+    """
+    return np.random.default_rng([seed, salt, zlib.crc32(acc.encode())])
+
+
 def analyse(ch, pr, nperm=NPERM, seed=0):
-    rng = np.random.default_rng(seed)
     use = pr[pr["ok"].values & ~pr["nmr"].values]
     rows = []
     by = collections.defaultdict(list)
@@ -228,12 +275,25 @@ def analyse(ch, pr, nperm=NPERM, seed=0):
         D, T, CF = D[np.ix_(keep, keep)], T[np.ix_(keep, keep)], CF[np.ix_(keep, keep)]
         sub = ch.iloc[idx]
         lab = group_label(sub["ctx"].values)
-        F, p, na, nb = permanova(D, lab, nperm, rng)
+        ent = sub["pdb"].values
+        # The context p-value permutes DEPOSITIONS, not chains (see permanova). Entry counts per group are
+        # carried out so a reader can see when one side rests on a single deposit.
+        F, p, na, nb = permanova(D, lab, nperm, acc_rng(acc, seed, 0), block=ent)
+        e_alone = len(set(ent[lab == "alone"]))
+        e_bound = len(set(ent[lab == "bound"]))
+        # How many distinct entry-level label assignments exist at all. This is the resolution limit of
+        # the test: p cannot fall below ~1/n_block_assign (and ~2/n for a balanced split, where an
+        # assignment and its complement give identical F). A protein with 3 depositions per side has 20
+        # assignments and a floor near 0.05-0.10 NO MATTER how large the conformational difference is, so
+        # a non-significant p here often means "too few depositions", not "no effect". Carried as a column
+        # so that distinction is visible in the table instead of inferred.
+        n_block_assign = math.comb(e_alone + e_bound, e_alone) if (e_alone and e_bound) else 0
         # the same test with method as the label: if this is as strong as the context test, the context
-        # result is not about partners.
+        # result is not about partners. Method varies within a deposition, so this one permutes chains.
         ml = method_label(sub["expt"].values)
         ml2 = np.where(ml == "em", "bound", "alone")        # reuse the two-group machinery
-        Fm, pm, nem, nxr = permanova(D, ml2, nperm, rng) if len(set(ml)) > 1 else (np.nan, np.nan, 0, 0)
+        Fm, pm, nem, nxr = (permanova(D, ml2, nperm, acc_rng(acc, seed, 1))
+                            if len(set(ml)) > 1 else (np.nan, np.nan, 0, 0))
         frac_em_bound = float(np.mean(ml[lab == "bound"] == "em")) if nb else np.nan
         frac_em_alone = float(np.mean(ml[lab == "alone"] == "em")) if na else np.nan
         cl = conformer_clusters(D)
@@ -245,6 +305,7 @@ def analyse(ch, pr, nperm=NPERM, seed=0):
         multi = [c for c in np.unique(cl) if n_entries_of(sub.iloc[np.where(cl == c)[0]]) >= 2]
         rows.append(dict(
             accession=acc, n_chains=len(idx), n_alone=na, n_bound=nb,
+            n_entries_alone=e_alone, n_entries_bound=e_bound, n_block_assign=n_block_assign,
             n_entries=sub["pdb"].nunique(), n_studies=sub["pubmed"].nunique(),
             max_rmsd=float(D[iu].max()), med_rmsd=float(np.median(D[iu])), min_tm=float(T[iu].min()),
             min_core_frac=float(CF[iu].min()),
@@ -270,8 +331,11 @@ def tier(S):
     S = S.copy()
     S["q"] = bh(S["p"].values)
     A = ((S["alone_max"] >= HIT_RMSD) & (S["n_multi_conformers"] >= 2)).fillna(False)
+    # Both groups must span at least two depositions. Without it a "context effect" can rest on one
+    # deposit per side, where the comparison is between two experiments rather than between two states.
     B = ((S["q"] <= 0.05) & (S["between_mean"] >= HIT_RMSD) & (S["n_alone"] >= 2) &
-         (S["n_bound"] >= 2) & (S["n_repl_conformers"] >= 2)).fillna(False)
+         (S["n_bound"] >= 2) & (S["n_repl_conformers"] >= 2) &
+         (S["n_entries_alone"] >= 2) & (S["n_entries_bound"] >= 2)).fillna(False)
     C = ((S["min_tm"] <= FOLD_TM) & (S["n_multi_conformers"] >= 2)).fillna(False)
     S["tierA_isolation"] = A
     S["tierB_context"] = B
