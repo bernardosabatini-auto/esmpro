@@ -1,10 +1,10 @@
 species	n_analysed	n_tested	tierA_isolation	tierB_context	tierBstar_untested	tierC_foldswitch	any_tier
-Homo sapiens	4303	625	484	10	240	59	509
-Escherichia coli	1318	174	129	2	80	30	140
+Homo sapiens	4303	625	484	12	240	59	509
+Escherichia coli	1318	174	129	3	79	30	141
 Mycobacterium tuberculosis	469	37	49	1	12	5	53
 Mus musculus	923	93	38	0	41	7	40
 Thermus thermophilus	434	29	21	1	21	20	37
-Saccharomyces cerevisiae	887	68	28	1	50	10	35
+Saccharomyces cerevisiae	887	68	28	1	49	10	35
 Pseudomonas aeruginosa	445	27	34	0	13	3	34
 Rattus norvegicus	312	26	24	1	12	3	25
 Bos taurus	223	19	21	1	3	6	24
@@ -241,7 +241,7 @@ Leishmania major	9	0	1	0	0	0	1
 Leishmania mexicana	11	0	1	0	0	0	1
 Leisingera caerulea	1	0	1	0	0	0	1
 Brevundimonas diminuta	6	0	1	0	0	0	1
-Cricetulus griseus	4	2	1	0	1	1	1
+Cricetulus griseus	4	2	1	0	0	1	1
 Bacillus stercoris	1	0	1	0	0	0	1
 Thermobifida fusca	22	0	1	0	0	0	1
 Pseudomonas phage phi12	2	0	1	0	0	0	1

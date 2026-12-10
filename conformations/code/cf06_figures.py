@@ -138,10 +138,13 @@ if len(d5):
     # Axes coordinates, not data coordinates: p_floor spans ~12 decades (C reaches 1.4e11 at the 40-chain
     # cap), so a data-space x put the label off the right spine entirely. Lower LEFT, because the legend
     # occupies the lower right -- placing it there traded a clipped label for an illegible one.
-    ax.text(0.02, 0.02, f"← can reach q≤0.05   |   cannot, at any effect size\n"
-            f"(this family's BH cutoff is p≤{cut:.2g}, not 0.05)",
+    # Two short lines, not one long one: the single line reached under the legend, and a legend drawn
+    # over an explanation is worse than either alone.
+    ax.text(0.02, 0.02, f"← can reach q≤0.05\n→ cannot, at any effect size\n"
+            f"(BH cutoff here is p≤{cut:.2g}, not 0.05)",
             transform=ax.transAxes, fontsize=6.5, color=INK2, ha="left", va="bottom")
-    ax.legend(frameon=False, fontsize=7, loc="lower right")
+    lg = ax.legend(frameon=True, fontsize=7, loc="lower right")
+    lg.get_frame().set_facecolor("white"); lg.get_frame().set_edgecolor("none"); lg.set_zorder(10)
     fig.tight_layout(); fig.savefig(f"{FIG}/f5_power_vs_effect{SFX}.png", dpi=200); plt.close(fig)
 
 print(f"wrote 5 figures to {FIG} (suffix {SFX!r})")

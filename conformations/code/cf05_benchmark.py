@@ -121,6 +121,9 @@ def pick_pairs(ch, pr, S):
                 # word cannot be mistaken.
                 evidence={"context": "tested", "context_untested": "untested"}.get(tname, "threshold"),
                 why_untested=r.why_untested, p_floor=r.p_floor, p_over_floor=r.p_over_floor,
+                # which null the p came from: an enumerated space (exact, seed-independent) or
+                # 5,000 random draws. A consumer comparing two p-values needs to know.
+                p_mode=getattr(r, "p_mode", ""),
                 n_entries_alone=r.n_entries_alone, n_entries_bound=r.n_entries_bound,
                 n_block_assign=r.n_block_assign,
                 # the between/within control, without which an untested row cannot be told from a
@@ -254,7 +257,7 @@ def main():
     cols = (["name", "other", "seqres", "accession", "organism", "taxid",
              "tier", "ctx_A", "ctx_B", "partners_A", "partners_B",
              "lig_A", "lig_B", "res_A", "res_B", "expt_A", "expt_B", "rmsd", "tm", "core_frac",
-             "core_rmsd", "n_shared", "evidence", "F", "p", "p_floor", "p_over_floor", "why_untested",
+             "core_rmsd", "n_shared", "evidence", "F", "p", "p_mode", "p_floor", "p_over_floor", "why_untested",
              "n_entries_alone", "n_entries_bound", "n_block_assign",
              "within_alone_mean", "within_bound_mean", "ctx_ratio", "suggestive",
              "same_study", "len_gap", "p_method", "frac_em_alone", "frac_em_bound",

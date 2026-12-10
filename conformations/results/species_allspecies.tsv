@@ -1,6 +1,6 @@
 species	n_analysed	n_tested	tierA_isolation	tierB_context	tierBstar_untested	tierC_foldswitch	any_tier
-Homo sapiens	6174	923	652	28	377	261	836
-Escherichia coli	1600	240	165	7	107	74	212
+Homo sapiens	6174	923	652	29	376	261	836
+Escherichia coli	1600	240	165	8	107	74	213
 Saccharomyces cerevisiae	1599	114	43	5	91	99	136
 Mus musculus	1369	117	57	1	54	19	66
 Mycobacterium tuberculosis	622	46	53	2	19	8	59

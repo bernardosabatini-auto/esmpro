@@ -36,7 +36,7 @@ quarter of the time; ctx_ratio >= 1.5 cuts that to about 2 %. Rows are therefore
 the ratio (`context_suggestive`), never on the raw difference, and every row carries `evidence=untested`
 as a machine-readable column so a consumer that loses the tier name still cannot mistake it for a result.
 """
-import os, sys, json, zlib, math, argparse, collections
+import os, sys, json, zlib, math, argparse, collections, itertools
 import numpy as np
 import pandas as pd
 
@@ -57,6 +57,10 @@ HIT_RMSD = 2.0        # A RMSD; the minimum difference worth calling a distinct 
 FOLD_TM = 0.70        # TM below this, at high coverage, is a fold change rather than a motion
 HINGE_CORE = 0.50     # core fraction above this means a rigid piece moved; below, the core itself differs
 NPERM = 5000
+EXACT_MAX = 5000      # when the entry-level assignment space is no larger than this, ENUMERATE it instead
+                      # of sampling it. Same cost (the einsum runs over the same number of rows), and the
+                      # p-value stops being a random variable: it becomes the exact permutation p, which
+                      # is what the floor arithmetic in this file has always assumed it was.
 # ---- tier B*, where no p-value is attainable and the between/within comparison has to be explicit
 RATIO_SUGGESTIVE = 1.5  # between_mean / the larger within-label mean. Calibrated on proteins the test
                         # actively calls null (p > 0.5): ~2 % of them exceed it, against ~66 % of tier B.
@@ -129,8 +133,16 @@ def method_label(expt):
                     np.where(e.str.contains("X-RAY"), "xray", "other"))
 
 
-def permanova(D, lab, nperm=NPERM, rng=None, block=None):
-    """Pseudo-F on a distance matrix with a permutation null. Returns (F, p, n_alone, n_bound).
+def permanova(D, lab, nperm=NPERM, rng=None, block=None, exact_max=EXACT_MAX):
+    """Pseudo-F on a distance matrix with a permutation null. Returns (F, p, n_alone, n_bound, info).
+
+    EXACT WHERE IT CAN BE. The entry-level assignment space is C(E, e), and for most proteins here that is
+    a small number -- three depositions against four is 35 assignments, not 5,000. Sampling 5,000 draws
+    from a space of 35 does not make the test finer; it makes the p-value a random variable with a
+    resolution it does not have, and the error runs BOTH ways: the clamp below removes the half that falls
+    under the exact floor, and nothing removes the half above it, so a protein whose exact p is 0.0046 can
+    report 0.0054 and miss the bar. When the space is no larger than `exact_max` it is enumerated instead
+    and the p-value is exact: no seed, no clamp, no noise. `info["mode"]` records which was used.
 
     `block` makes the permutation respect depositions, and it is the difference between a test about
     biology and a test about how often something was deposited. Chains from one PDB entry are not
@@ -151,36 +163,135 @@ def permanova(D, lab, nperm=NPERM, rng=None, block=None):
     rng = rng or np.random.default_rng(0)
     n = len(lab)
     na = int((lab == "alone").sum()); nbd = int((lab == "bound").sum())
+    info = dict(mode="", n_assign=0, p_floor=np.nan)
     if na < 2 or nbd < 2:
-        return np.nan, np.nan, na, nbd
+        return np.nan, np.nan, na, nbd, info
     D2 = (D ** 2).astype(np.float64)
     tot = D2.sum() / 2.0
     sst = tot / n
 
-    # exact enumeration is impossible here, but the achievable p-value floor is 1/(nperm+1); when the
-    # number of distinct label assignments is smaller than nperm the test is simply conservative.
-    M = np.zeros((nperm + 1, n))
-    M[0] = (lab == "alone").astype(float)
+    obs = (lab == "alone").astype(float)
+    nb_alone = nblk = 0
     if block is None:
+        M = np.zeros((nperm + 1, n))
+        M[0] = obs
         idx = np.argsort(rng.random((nperm, n)), axis=1)[:, :na]
         np.put_along_axis(M[1:], idx, 1.0, axis=1)
+        info["mode"] = "mc"
     else:
-        # Permute whole depositions. Each entry carries its own label (constant within the entry by
-        # construction), so a permutation is a reassignment of the entry-level label vector.
+        # RESTRICTED PERMUTATION, and the restriction has to follow the label.
+        #
+        # With the assembly label (cf01) every chain of one PDB entry carries the same label, so an entry
+        # is the exchangeable unit and a permutation is a reassignment of entry-level labels. With the
+        # per-chain CONTACT label (cf08) that is no longer true: GroEL's seven GroES-capped subunits and
+        # its seven uncapped ones sit in one deposition with different labels. Collapsing such an entry to
+        # a single label does not merely approximate -- it puts the OBSERVED labelling outside the space
+        # being enumerated, and the exact p-value then counts zero assignments at least as extreme as the
+        # one observed and returns p = 0 for a space of three. A permutation p-value of zero is not a
+        # small p-value, it is a broken one, and it would have been an automatic tier B hit.
+        #
+        # So the space is a PRODUCT of independent components, chosen so the observed labelling is always
+        # in it by construction:
+        #   - entries whose chains all share one label are exchanged among themselves, as before. This is
+        #     the between-deposition evidence, and it is confounded with lab, construct and method.
+        #   - each MIXED entry has its own chain labels permuted within that entry, preserving its own
+        #     label counts. This is within-deposition evidence: one specimen, one refinement, one lab, so
+        #     it is the cleanest contrast in the dataset -- and it does not exist at all under the
+        #     assembly label, which is the whole reason the contact label is worth computing.
+        # When no entry is mixed the mixed component is empty and this is EXACTLY the old space, so the
+        # assembly-label catalogue is unchanged.
         b = np.asarray(block)
         uniq, inv = np.unique(b, return_inverse=True)
-        blab = np.zeros(len(uniq))
-        for k in range(len(uniq)):
-            blab[k] = 1.0 if (lab[inv == k] == "alone").all() else 0.0
-        nb_alone = int(blab.sum())
-        if nb_alone < 1 or nb_alone >= len(uniq):
-            # one side is a single deposition, or every entry is the same label: nothing to permute, and
-            # the test cannot say anything. Report it rather than returning a p-value of 1/(nperm+1).
-            return float("nan"), float("nan"), na, nbd
-        bidx = np.argsort(rng.random((nperm, len(uniq))), axis=1)[:, :nb_alone]
-        B = np.zeros((nperm, len(uniq)))
-        np.put_along_axis(B, bidx, 1.0, axis=1)
-        M[1:] = B[:, inv]
+        nblk = len(uniq)
+        isal = (lab == "alone")
+        pure_k, mixed_k = [], []
+        for k in range(nblk):
+            m = inv == k
+            (pure_k if (isal[m].all() or not isal[m].any()) else mixed_k).append(k)
+        pure_alone = [k for k in pure_k if isal[inv == k].all()]
+        n_pure, a_pure = len(pure_k), len(pure_alone)
+        # components: (chain positions, number of options, k of n for that component)
+        comps = []
+        # Chains whose label cannot move: every pure entry carries the same label, so there is nothing to
+        # exchange between them. They still have to be WRITTEN -- leaving them out of the null means every
+        # permuted row calls them `bound`, and when they are all `alone` the observed labelling is then
+        # not in its own space. That is the same class of error as the mixed-entry one above, and the
+        # assert below catches both.
+        base = np.zeros(n)
+        if n_pure and 0 < a_pure < n_pure:
+            comps.append(("entries", np.array(pure_k), n_pure, a_pure))
+        elif n_pure:
+            base[np.isin(inv, pure_k)] = float(a_pure == n_pure)
+        for k in mixed_k:
+            pos = np.where(inv == k)[0]
+            comps.append(("chains", pos, len(pos), int(isal[pos].sum())))
+        n_assign = 1
+        for _, _, nn, kk in comps:
+            n_assign *= math.comb(nn, kk)
+        info["n_assign"] = n_assign
+        info["n_mixed_blocks"] = len(mixed_k)
+        if n_assign < 2:
+            # one side is a single deposition, or every entry carries the same label and none is mixed:
+            # nothing to permute, and the test cannot say anything. Report it rather than returning
+            # 1/(nperm+1).
+            return float("nan"), float("nan"), na, nbd, info
+
+        def options(nn, kk):
+            """All C(nn, kk) indicator rows, enumerating the smaller side and complementing it.
+
+            C(E, E-1) is only E assignments, but written out as (E-1)-subsets it costs E x (E-1) indices,
+            which for E in the thousands is a 200 MB array for a test with E rows in it."""
+            s = min(kk, nn - kk)
+            cnt = math.comb(nn, s)
+            idx = np.fromiter(itertools.chain.from_iterable(itertools.combinations(range(nn), s)),
+                              dtype=np.int64, count=cnt * s).reshape(cnt, s) if s else np.zeros((1, 0), int)
+            O = np.zeros((cnt, nn))
+            np.put_along_axis(O, idx, 1.0, axis=1)
+            return (1.0 - O) if s != kk else O
+
+        def place(B, kind, where, O):
+            """Add one component's option matrix (rows x its own units) into the chain-level indicator.
+
+            An entry-level component is expanded through `inv` via a FULL-WIDTH entry vector. Indexing
+            the component's own columns with `inv` directly would address column `inv[c]` of a matrix
+            whose columns are positions within the component -- the right shape and the wrong chains.
+            """
+            if kind == "chains":
+                B[:, where] += O
+            else:
+                BL = np.zeros((len(O), nblk))
+                BL[:, where] = O
+                B += BL[:, inv]
+
+        if n_assign <= exact_max:
+            info["mode"] = "exact"
+            opts = [options(nn, kk) for _, _, nn, kk in comps]
+            grids = np.meshgrid(*[np.arange(len(o)) for o in opts], indexing="ij")
+            B = np.zeros((n_assign, n)) + base
+            for (kind, where, _, _), o, g in zip(comps, opts, grids):
+                place(B, kind, where, o[np.ravel(g)])
+        else:
+            info["mode"] = "mc"
+            B = np.zeros((nperm, n)) + base
+            for kind, where, nn, kk in comps:
+                pick = np.argsort(rng.random((nperm, nn)), axis=1)[:, :kk]
+                O = np.zeros((nperm, nn))
+                np.put_along_axis(O, pick, 1.0, axis=1)
+                place(B, kind, where, O)
+        # The observed labelling is row 0 either way. Under enumeration it ALSO appears inside B -- the
+        # identity draw of every component -- which is what makes the p-value below exact rather than
+        # exact-plus-one: the observed assignment counts itself once, as the permutation definition
+        # requires, and is not added a second time. The assert is the guard that finding cost a day.
+        assert info["mode"] != "exact" or np.any(np.all(B == obs, axis=1)), \
+            "the observed labelling is not in the enumerated space; the permutation units are wrong"
+        M = np.vstack([obs[None, :], B])
+        # A space contains the complement of every member -- and so gives each pseudo-F twice, which
+        # doubles the floor -- only when EVERY component is balanced. One unbalanced component is enough
+        # to break it, so this is an `all`, not the old single balanced-split test.
+        # ...and only when there are no FIXED chains either: `base` holds pure entries that cannot move,
+        # and flipping the whole labelling would have to flip those too, which the space does not allow.
+        free_pure = (not n_pure) or (0 < a_pure < n_pure)
+        info["sym"] = 2.0 if (free_pure and all(2 * kk == nn for _, _, nn, kk in comps)) else 1.0
     Mb = 1.0 - M
     # Group sizes PER permutation. Under chain permutation they are constant at (na, nbd), but under block
     # permutation entries carry different numbers of chains, so a permuted split is not an (na, nbd) split.
@@ -193,20 +304,40 @@ def permanova(D, lab, nperm=NPERM, rng=None, block=None):
         F = (sst - ssw) / (ssw / (n - 2))
         F[(ka < 2) | (kb < 2)] = np.nan
     if not np.isfinite(F[0]):
-        return np.nan, np.nan, na, nbd
-    p = (1 + np.sum(F[1:] >= F[0])) / (1 + np.isfinite(F[1:]).sum())
-    if block is not None:
-        # The null is 5,000 RANDOM draws from the assignment space, not an enumeration of it, so the
-        # Monte-Carlo p fluctuates AROUND the exact floor instead of being bounded below by it: on the
-        # v2 run 344 of 2,759 tested proteins returned a p below their own floor, one as low as 0.52x.
-        # The exact permutation p is (#assignments at least as extreme)/(#assignments) and the observed
-        # assignment always counts itself, so it can never be smaller than 1/C -- 2/C for a balanced
-        # split, where an assignment and its complement give the same F. Clamping restores that and is
-        # conservative in the one direction that matters: it can only remove a hit, never create one.
-        nblk = len(uniq)
-        exact = math.comb(nblk, nb_alone)
-        p = max(p, (2.0 if 2 * nb_alone == nblk else 1.0) / exact)
-    return float(F[0]), float(p), na, nbd
+        return np.nan, np.nan, na, nbd, info
+    # NaN marks an assignment that leaves a group with fewer than two chains: it has no pseudo-F and is
+    # not part of the space. +inf is a different thing entirely -- a null assignment whose within-group
+    # sum of squares is exactly zero, which happens when a group is two copies of identical coordinates.
+    # That assignment is MAXIMALLY extreme and must count as such. The two branches disagreed about it:
+    # the exact numerator dropped it (p too small) and the MC numerator kept it.
+    fin = ~np.isnan(F[1:])
+    nfin = int(fin.sum())
+    nge = int(np.sum(F[1:][fin] >= F[0]))
+    sym = float(info.get("sym", 1.0))
+    if info["mode"] == "exact":
+        # Exact permutation p: the fraction of the WHOLE assignment space at least as extreme as the one
+        # observed. Assignments that leave a group with fewer than two chains have no pseudo-F and are
+        # dropped from the space, numerator and denominator alike -- which is why the floor is measured
+        # off `nfin` rather than off C(E, e). No clamp is applied and none is needed: the observed
+        # assignment is in the space and counts itself, so p >= sym/nfin by construction.
+        p = float(nge / max(nfin, 1))
+        info["p_floor"] = sym / max(nfin, 1)
+    else:
+        p = (1 + nge) / (1 + nfin)
+        if block is not None:
+            # The null is 5,000 RANDOM draws from the assignment space, not an enumeration of it, so the
+            # Monte-Carlo p fluctuates AROUND the exact floor instead of being bounded below by it: on the
+            # v2 run 344 of 2,759 tested proteins returned a p below their own floor, one as low as 0.52x.
+            # Clamping restores the bound and is conservative in the one direction that matters: it can
+            # only remove a hit, never create one. It cannot fix the error ABOVE the floor, which is why
+            # the exact branch exists and why this branch now runs only on spaces too big to enumerate.
+            # The ATTAINABLE floor, not the combinatorial one. A space of 10^9 assignments has a
+            # theoretical floor of 1e-9, but 5,000 draws cannot report anything below 1/(nperm+1), and
+            # leaving the theoretical value in the table made `p_over_floor` read ~10^7 for MC rows and a
+            # real between/within ratio for exact ones -- one column, two meanings.
+            info["p_floor"] = max(sym / info["n_assign"], 1.0 / (nperm + 1))
+            p = max(p, info["p_floor"])
+    return float(F[0]), float(p), na, nbd, info
 
 
 def within_mean(D, m, ent):
@@ -319,7 +450,44 @@ def acc_rng(acc, seed, salt=0):
     return np.random.default_rng([seed, salt, zlib.crc32(acc.encode())])
 
 
-def analyse(ch, pr, nperm=NPERM, seed=0):
+def attach_contacts(ch, path, required=True):
+    """Add `ctx_contact` to the chain table from cf08's per-chain contact lists.
+
+    The join is a dict lookup and not a merge ON PURPOSE. cf03's pair table addresses chains by POSITION
+    (`pr.i`, `pr.j` are row offsets into this frame), so any operation that reorders or re-indexes `ch`
+    silently pairs every chain's label with another chain's coordinates. A merge preserves left order in
+    pandas today; a lookup cannot do anything else.
+    """
+    import cf08_contacts as C8
+    C = pd.read_csv(path, sep="\t", dtype={"pdb": str, "chain": str}).fillna({"contact_partners": ""})
+    # astype(str) on BOTH sides. 146 chains in the all-species table are called "NA", which pandas reads
+    # as a missing value on both sides; the lookup then matches only because the two NaNs happen to be
+    # the same singleton object. Mapping both through str() makes the match deterministic instead.
+    m = dict(zip(zip(C["pdb"].astype(str), C["chain"].astype(str)), C["contact_partners"]))
+    key = list(zip(ch["pdb"].astype(str), ch["chain"].astype(str)))
+    have = np.array([k in m for k in key])
+    ch = ch.copy()
+    ch["contact_partners"] = [m.get(k, "") for k in key]
+    # A chain cf08 has no row for keeps its assembly label: that is the status quo, and it is marked so a
+    # run that lost half its contact table cannot pass itself off as a contact-labelled run.
+    ch["ctx_contact"] = np.where(have,
+                                 [C8.contact_label(p, a) for p, a in zip(ch["contact_partners"],
+                                                                         ch["accession"])],
+                                 ch["ctx"].values)
+    ch["ctx_source"] = np.where(have, "contact", "assembly_fallback")
+    cov = float(have.mean())
+    x = pd.crosstab(ch["ctx"][have], ch["ctx_contact"][have])
+    print(f"  contact labels: {int(have.sum())}/{len(ch)} chains covered ({100*cov:.2f} %)", flush=True)
+    print(x.to_string(), flush=True)
+    print(f"  assembly says bound, contacts say otherwise: "
+          f"{int(((ch['ctx'] == 'hetero') & (ch['ctx_contact'] != 'hetero') & have).sum())} chains",
+          flush=True)
+    if cov < 0.99 and required:
+        sys.exit(f"contact coverage {100*cov:.1f} % -- refusing to label a run from a partial table")
+    return ch
+
+
+def analyse(ch, pr, nperm=NPERM, seed=0, ctx_col="ctx"):
     use = pr[pr["ok"].values & ~pr["nmr"].values]
     rows = []
     by = collections.defaultdict(list)
@@ -358,11 +526,11 @@ def analyse(ch, pr, nperm=NPERM, seed=0):
         idx = [idx[k] for k in keep]
         D, T, CF = D[np.ix_(keep, keep)], T[np.ix_(keep, keep)], CF[np.ix_(keep, keep)]
         sub = ch.iloc[idx]
-        lab = group_label(sub["ctx"].values)
+        lab = group_label(sub[ctx_col].values)
         ent = sub["pdb"].values
         # The context p-value permutes DEPOSITIONS, not chains (see permanova). Entry counts per group are
         # carried out so a reader can see when one side rests on a single deposit.
-        F, p, na, nb = permanova(D, lab, nperm, acc_rng(acc, seed, 0), block=ent)
+        F, p, na, nb, pinfo = permanova(D, lab, nperm, acc_rng(acc, seed, 0), block=ent)
         e_alone = len(set(ent[lab == "alone"]))
         e_bound = len(set(ent[lab == "bound"]))
         # How many distinct entry-level label assignments exist at all. This is the resolution limit of
@@ -375,6 +543,11 @@ def analyse(ch, pr, nperm=NPERM, seed=0):
         # The smallest p this protein could ever return. An assignment and its complement give the same F
         # (the statistic is symmetric in the two groups), so a BALANCED split's floor is 2/C, not 1/C.
         p_floor = ((2.0 if e_alone == e_bound else 1.0) / n_block_assign) if n_block_assign else np.nan
+        # Under enumeration the floor is MEASURED, not computed from C(E, e): assignments that leave a
+        # group with fewer than two chains carry no pseudo-F and are not part of the space, so the true
+        # floor is a little higher than the combinatorial one. Prefer the measured value where it exists.
+        if np.isfinite(pinfo["p_floor"]):
+            p_floor = pinfo["p_floor"]
         # Depositions are not the only constraint. PERMANOVA needs >= 2 CHAINS per group, so a protein with
         # a single unbound chain has NO attainable p however many depositions back the other side. Leaving
         # p_floor set from the deposition count there would mark such a row "testable" and plot it on the
@@ -386,8 +559,8 @@ def analyse(ch, pr, nperm=NPERM, seed=0):
         # result is not about partners. Method varies within a deposition, so this one permutes chains.
         ml = method_label(sub["expt"].values)
         ml2 = np.where(ml == "em", "bound", "alone")        # reuse the two-group machinery
-        Fm, pm, nem, nxr = (permanova(D, ml2, nperm, acc_rng(acc, seed, 1))
-                            if len(set(ml)) > 1 else (np.nan, np.nan, 0, 0))
+        Fm, pm, nem, nxr, _ = (permanova(D, ml2, nperm, acc_rng(acc, seed, 1))
+                               if len(set(ml)) > 1 else (np.nan, np.nan, 0, 0, {}))
         frac_em_bound = float(np.mean(ml[lab == "bound"] == "em")) if nb else np.nan
         frac_em_alone = float(np.mean(ml[lab == "alone"] == "em")) if na else np.nan
         cl = conformer_clusters(D)
@@ -400,7 +573,11 @@ def analyse(ch, pr, nperm=NPERM, seed=0):
         rows.append(dict(
             accession=acc, n_chains=len(idx), n_alone=na, n_bound=nb,
             n_entries_alone=e_alone, n_entries_bound=e_bound, n_block_assign=n_block_assign,
-            p_floor=p_floor,
+            p_floor=p_floor, p_mode=pinfo["mode"],
+            # Depositions carrying BOTH labels at once. Zero for the assembly label by construction;
+            # under the contact label this is GroEL's cis and trans rings in one file, and it is the one
+            # contrast in this dataset with no lab, construct, temperature or method difference in it.
+            n_mixed_entries=int(pinfo.get("n_mixed_blocks", 0)),
             n_entries=sub["pdb"].nunique(), n_studies=sub["pubmed"].nunique(),
             max_rmsd=float(D[iu].max()), med_rmsd=float(np.median(D[iu])), min_tm=float(T[iu].min()),
             min_core_frac=float(CF[iu].min()),
@@ -428,11 +605,19 @@ def tier(S):
     S = S.copy()
     S["q"] = bh(S["p"].values)
     A = ((S["alone_max"] >= HIT_RMSD) & (S["n_multi_conformers"] >= 2)).fillna(False)
+    # REPLICATION, in the sense the context claim needs: the two labels must not be perfectly confounded
+    # with two experiments. Two depositions on each side is one way to get there. A deposition carrying
+    # BOTH labels is another, and a stronger one -- one specimen, one refinement, one lab, so the
+    # difference between its groups cannot be a difference between experiments. It is only available
+    # under the contact label (`n_mixed_entries` is identically zero for the assembly label), and two
+    # such depositions are required for the same reason two are required on each side: one of anything
+    # is a single structure's word.
+    mixed_ok = (S.get("n_mixed_entries", pd.Series(0, index=S.index)).fillna(0) >= 2)
+    rep_ok = (((S["n_entries_alone"] >= 2) & (S["n_entries_bound"] >= 2)) | mixed_ok).fillna(False)
     # Both groups must span at least two depositions. Without it a "context effect" can rest on one
     # deposit per side, where the comparison is between two experiments rather than between two states.
     B = ((S["q"] <= 0.05) & (S["between_mean"] >= HIT_RMSD) & (S["n_alone"] >= 2) &
-         (S["n_bound"] >= 2) & (S["n_repl_conformers"] >= 2) &
-         (S["n_entries_alone"] >= 2) & (S["n_entries_bound"] >= 2)).fillna(False)
+         (S["n_bound"] >= 2) & (S["n_repl_conformers"] >= 2) & rep_ok).fillna(False)
     C = ((S["min_tm"] <= FOLD_TM) & (S["n_multi_conformers"] >= 2)).fillna(False)
     # Tier B* -- a large alone-vs-bound difference in a protein the test could never have resolved.
     # These are NOT proteins that were tested and failed. With e depositions alone and b bound there are
@@ -455,8 +640,7 @@ def tier(S):
     # testability ignored that rule -- would be barred from B* by ~testable too, and vanish unmarked.
     # That is precisely the outcome this tier exists to prevent; P74903 (1 vs 27 depositions, 18.1 A) is
     # the largest single-apo difference in the catalogue and was being dropped silently.
-    testable = ((S["p_floor"] <= cut) & S["p"].notna()
-                & (S["n_entries_alone"] >= 2) & (S["n_entries_bound"] >= 2)).fillna(False)
+    testable = ((S["p_floor"] <= cut) & S["p"].notna() & rep_ok).fillna(False)
     S["bh_cutoff"] = cut
     S["context_testable"] = testable
     both = (S["n_alone"] >= 1) & (S["n_bound"] >= 1)
@@ -465,6 +649,9 @@ def tier(S):
         np.where(~both, "one_group_only",
                  np.where((S["n_alone"] < 2) | (S["n_bound"] < 2), "too_few_chains",
                           "too_few_depositions")))
+    # a protein that reaches the bar ONLY through the within-deposition contrast, marked as such
+    S["within_deposition"] = (mixed_ok & ~((S["n_entries_alone"] >= 2)
+                                           & (S["n_entries_bound"] >= 2))).fillna(False)
     # How far above its own floor the observed labelling sat. 1.0 means the true labelling gave the highest
     # pseudo-F of EVERY achievable labelling -- the strongest statement the design can make about a protein
     # it cannot formally resolve. Values above ~2 mean the observed labelling sits in the worse half, which
@@ -485,6 +672,14 @@ def tier(S):
     # with identical name/other and no error anywhere. It costs nothing; the assert says so out loud.
     Bs = (both & (S["between_mean"] >= HIT_RMSD) & ~testable & ~B).fillna(False)
     assert not (B & Bs).any(), "a protein is in both tier B and tier B*; the two must be disjoint"
+    # The assert above cannot fail -- `& ~B` makes the two disjoint by construction -- so it documents the
+    # invariant without testing it. THIS one tests it: a tier B hit whose own floor is above the cutoff
+    # means p < p_floor, i.e. the permutation space and the p-value disagree. That is exactly what a
+    # mis-specified permutation unit produces (a p of 0 from a space of three), and it would otherwise
+    # surface as a silent, automatic hit.
+    assert not (B & ~testable).any(), (
+        "a tier B hit could not have reached the cutoff at its own floor: "
+        + ", ".join(S.loc[B & ~testable, "accession"].head(5)))
     # Of the untested rows, the ones a reader should look at first: the context spread clearly exceeds the
     # spread within either label, the superposition found a real rigid core, and the underpowered test (if
     # it ran at all) put the true labelling at its own floor. RATIO_SUGGESTIVE is calibrated, not guessed:
@@ -530,11 +725,28 @@ def main():
     ap.add_argument("--label", default="human",
                     help="names the file written to results/; 'human' keeps the original catalogue name")
     ap.add_argument("--nperm", type=int, default=NPERM)
+    ap.add_argument("--seed", type=int, default=0,
+                    help="seeds the permutation null only (the chain draw is cf03's --seed). Proteins whose "
+                         "assignment space is enumerated are unaffected by it, which is the point.")
     ap.add_argument("--xray-only", action="store_true",
                     help="drop every non-X-ray chain: the control for the cryo-EM/bound confound")
     ap.add_argument("--suffix", default="")
+    ap.add_argument("--contacts", default="", help="cf08 contact table; enables --ctx-col ctx_contact")
+    ap.add_argument("--ctx-col", default="ctx", choices=["ctx", "ctx_contact"],
+                    help="which context label defines alone/bound: the ASSEMBLY's (default) or the "
+                         "chain's own contacts")
     a = ap.parse_args()
+    if a.ctx_col == "ctx_contact" and not a.contacts:
+        sys.exit("--ctx-col ctx_contact needs --contacts <cf08 table>")
+    # The natural CONTROL for the contact experiment -- same inputs, contacts attached, assembly labels
+    # used -- gets no automatic suffix, and would therefore overwrite the committed catalogue and the
+    # filtered pair table with whatever --seed/--nperm the variant ran at. Ask for the suffix instead.
+    if a.contacts and a.ctx_col == "ctx" and not a.suffix:
+        sys.exit("--contacts with --ctx-col ctx needs an explicit --suffix; without one this run would "
+                 "overwrite the main catalogue")
     ch, pr = load(a.tag)
+    if a.contacts:
+        ch = attach_contacts(ch, a.contacts, required=(a.ctx_col == "ctx_contact"))
     pr, tally = apply_filters(ch, pr)
     print(f"pairs {len(pr)}; dropped {int((~pr['ok']).sum())} "
           f"({tally}); NMR-involving {int(pr['nmr'].sum())}", flush=True)
@@ -542,12 +754,16 @@ def main():
         xr = method_label(ch["expt"].values) == "xray"
         pr = pr[xr[pr["i"].values] & xr[pr["j"].values]]
         print(f"  X-RAY ONLY control: {int(xr.sum())}/{len(ch)} chains, {len(pr)} pairs kept", flush=True)
-    S = tier(analyse(ch, pr, a.nperm))
+    S = tier(analyse(ch, pr, a.nperm, seed=a.seed, ctx_col=a.ctx_col))
+    S["ctx_label"] = a.ctx_col
     org = organisms()
     S["taxid"] = [org.get(x, ("", ""))[0] for x in S["accession"]]
     S["organism"] = [org.get(x, ("", ""))[1] for x in S["accession"]]
     S = S.sort_values(["tierB_context", "F"], ascending=False)
-    sfx = a.suffix or ("_xray" if a.xray_only else "")
+    # The suffix is what keeps a variant run from overwriting the committed catalogue, so a variant that
+    # forgets to pass one gets a default rather than silently replacing the main result.
+    sfx = a.suffix or (("_xray" if a.xray_only else "")
+                       + ("_contact" if a.ctx_col == "ctx_contact" else ""))
     S.to_csv(f"{CONF}/accessions_{a.tag}{sfx}.tsv", sep="\t", index=False)
     # the full catalogue is the real product, not just the tiers, so a compressed copy goes to
     # results/ where it is tracked; the uncompressed one stays in work/ with the intermediates.
@@ -559,6 +775,10 @@ def main():
     print(f"accessions analysed {len(S)}; context test run on {tested} "
           f"(needs >=2 chains in BOTH groups); p<=0.05 {int((S['p']<=0.05).sum())} "
           f"vs {0.05*tested:.0f} expected by chance; q<=0.05 {int((S['q']<=0.05).sum())}")
+    md = S["p_mode"].value_counts().to_dict()
+    nex = int((S["p_mode"] == "exact").sum())
+    print(f"  permutation null: {md} -- {nex} proteins got an EXACT p (space <= {EXACT_MAX} assignments, "
+          f"enumerated, seed-independent); the rest are {a.nperm} random draws, clamped at their floor")
     cut = float(S["bh_cutoff"].iloc[0]) if len(S) else float("nan")
     print(f"  BH cutoff for q<=0.05 over this family: p<={cut:.2g} (NOT 0.05); "
           f"context-TESTABLE against it: {int(S['context_testable'].sum())}")

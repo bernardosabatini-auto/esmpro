@@ -1,0 +1,387 @@
+tier	accession	seed0	seed1	seed2	p_mode	n_chains	n_entries	between_mean	p	q
+tierA_isolation	A0A097BW12	True	True	False	exact	14	14	1.3478324790795644	0.0364635364635364	0.1912602606518956
+tierA_isolation	A0A1W6IPB2	False	True	False	exact	22	11	1.490205207573516	0.9956709956709956	1.0
+tierA_isolation	A0A433T160	True	False	True		8	4			
+tierA_isolation	A0A6M3ZC28	False	False	True		17	2			
+tierA_isolation	A0A7H0DN89	True	True	False	exact	23	16	2.0204438403540967	0.0021978021978021	0.0342857982075901
+tierA_isolation	A3M692	True	False	True		40	10			
+tierA_isolation	B1MDI3	False	False	True		40	32			
+tierA_isolation	B6DRA0	True	False	False	exact	24	16	1.4133430492310295	0.2	0.5043875685557587
+tierA_isolation	C3W5S1	True	False	False		18	14			
+tierA_isolation	C7C422	False	True	True		39	30			
+tierA_isolation	K9N5Q8	True	False	False	exact	14	9	7.531287894894679	0.2539682539682539	0.584890160850094
+tierA_isolation	O32080	True	True	False	exact	28	13	0.8985988587905199	0.0007770007770007	0.0188611850279516
+tierA_isolation	O35904	False	True	True		20	20			
+tierA_isolation	O60502	True	False	False		14	12			
+tierA_isolation	O60674	False	True	True		27	24			
+tierA_isolation	O60885	True	True	False	mc	33	27	1.2058731304109096	0.8660267946410718	1.0
+tierA_isolation	O66529	True	False	False		20	14	0.9240697810524388		
+tierA_isolation	O95271	False	True	False		24	24			
+tierA_isolation	O96693	False	True	False		40	25			
+tierA_isolation	P00004	True	True	False	exact	22	15	7.916083918119382	0.0688644688644688	0.2905153969374153
+tierA_isolation	P00183	False	True	True	mc	36	36	1.8710958253952763	0.0003999200159968	0.0121250475179689
+tierA_isolation	P00338	False	True	True		40	31			
+tierA_isolation	P00441	True	False	False	exact	16	14	2.9095067183176675	0.2472527472527472	0.5762322472848789
+tierA_isolation	P00459	False	True	True	mc	34	29	1.205477471830267	0.0011997600479904	0.0248612312572087
+tierA_isolation	P00517	False	True	True	mc	37	37	0.650998790386845	0.0031993601279744	0.0450358907810274
+tierA_isolation	P00747	False	True	True	exact	17	16	1.2482505413618954	0.5384615384615384	0.8225998807394156
+tierA_isolation	P00766	True	False	True	mc	18	18	1.29375365686107	0.0015996800639872	0.0290362980035571
+tierA_isolation	P00805	True	True	False		40	33			
+tierA_isolation	P01011	True	False	False		9	9	2.5339956767857075		
+tierA_isolation	P01024	True	False	False	exact	13	13	2.1133134994241924	0.0895104895104895	0.3308153477218226
+tierA_isolation	P01031	True	False	True	exact	10	10	5.796469842394193	0.0047619047619047	0.0545149180003951
+tierA_isolation	P01375	False	True	False	exact	31	18	1.0660705660321133	0.0281862745098039	0.162198706643151
+tierA_isolation	P01584	True	False	False	mc	34	34	1.117096306816224	0.0037992401519696	0.0485282573115006
+tierA_isolation	P01871	True	False	False	exact	34	14	2.1613194622795477	0.4478021978021978	0.738044363044363
+tierA_isolation	P02640	False	False	True		5	5			
+tierA_isolation	P02754	True	False	False	exact	21	19	1.0863305204793026	1.0	1.0
+tierA_isolation	P02766	True	False	False	mc	33	26	2.8080477434987863	0.2721455708858228	0.5868964050202085
+tierA_isolation	P02791	True	False	False		30	19			
+tierA_isolation	P02879	True	False	False		33	33	0.5673841768875718		
+tierA_isolation	P03070	False	True	False	exact	30	15	1.529476303945888	0.189010989010989	0.5043875685557587
+tierA_isolation	P03612	False	False	True		14	5	1.5221210351357093		
+tierA_isolation	P03733	True	False	True	exact	21	6	9.217457503080368	0.4666666666666667	0.7636615262949782
+tierA_isolation	P04150	False	True	True	exact	15	13	3.6101110875606537	0.3846153846153846	0.6595114022087297
+tierA_isolation	P04332	False	True	False	exact	40	8	2.5187379921137474	0.0714285714285714	0.2945761264146914
+tierA_isolation	P04925	False	False	True		14	7			
+tierA_isolation	P06608	True	False	True		37	14			
+tierA_isolation	P08034	True	False	True		39	14			
+tierA_isolation	P08631	False	False	True		16	16			
+tierA_isolation	P09874	False	True	True		18	14	1.5210953460020178		
+tierA_isolation	P09960	False	True	True		40	38			
+tierA_isolation	P0A790	True	True	False	exact	19	14	1.3303421214222908	0.0027472527472527	0.0411938604873387
+tierA_isolation	P0A9M0	False	False	True		26	6			
+tierA_isolation	P0ABN1	True	True	False		20	10			
+tierA_isolation	P0ABP8	True	False	True		40	21			
+tierA_isolation	P0AG30	True	False	False	exact	27	15	1.7238239324755138	0.0809190809190809	0.3263972869236027
+tierA_isolation	P0C7B7	True	False	False		15	9			
+tierA_isolation	P0CB53	True	True	False		40	9			
+tierA_isolation	P0CE47	True	True	False	mc	33	32	7.200322274650846	0.0001999600079984	0.0075573926310628
+tierA_isolation	P0CG48	False	True	True	mc	24	23	1.1799070783011565	0.3409318136372725	0.5979852980452861
+tierA_isolation	P0DP23	False	True	True	mc	18	18	10.402917068865564	0.383123375324935	0.6573615625133681
+tierA_isolation	P0DTC9	False	True	False		19	18			
+tierA_isolation	P10636	True	False	True		11	11			
+tierA_isolation	P11362	False	True	True		28	24	3.890282295368336		
+tierA_isolation	P12497	False	True	False		10	10			
+tierA_isolation	P12528	False	True	False		22	16			
+tierA_isolation	P13501	True	False	True		18	10	0.5165455604300779		
+tierA_isolation	P13849	False	True	True		40	3	14.239554680310762		
+tierA_isolation	P14336	False	False	True		12	8			
+tierA_isolation	P14489	True	True	False		40	31			
+tierA_isolation	P14735	True	False	True	mc	34	30	1.3205081875650928	0.1687662467506498	0.4722373983621125
+tierA_isolation	P14902	False	False	True		40	35			
+tierA_isolation	P15692	False	True	False	mc	34	26	0.8762840628623962	0.1011797640471905	0.3343173281511362
+tierA_isolation	P18031	False	False	True	exact	40	37	1.574854566078437	0.3333333333333333	0.5868964050202085
+tierA_isolation	P18206	False	True	True	exact	11	7	6.795225037468804	0.25	0.5762322472848789
+tierA_isolation	P19491	True	False	False		11	11			
+tierA_isolation	P19492	False	True	False		12	11			
+tierA_isolation	P19493	True	False	False	exact	17	9	6.626027174790701	1.0	1.0
+tierA_isolation	P23979	True	False	True		14	7			
+tierA_isolation	P24627	False	False	True		39	33			
+tierA_isolation	P24941	True	False	True	mc	40	40	4.124518265426159	0.0001999600079984	0.0075573926310628
+tierA_isolation	P26039	True	True	False		6	6			
+tierA_isolation	P26744	True	False	False	exact	24	7	12.606269191812586	0.1666666666666666	0.467310298102981
+tierA_isolation	P28223	True	False	False	mc	26	26	1.1764623028645436	0.367126574685063	0.6366450154343738
+tierA_isolation	P31153	True	True	False	mc	40	30	1.0416534171145186	0.1729654069186162	0.4805755867960345
+tierA_isolation	P37840	True	False	True	exact	26	17	7.678680505897059	0.1102941176470588	0.3566334134249825
+tierA_isolation	P41182	True	False	False	mc	25	18	0.8833126100626859	0.0871825634873025	0.3308153477218226
+tierA_isolation	P41212	False	False	True	exact	15	13	0.927463066119414	0.2179487179487179	0.5446743775548123
+tierA_isolation	P41783	False	True	True	exact	13	7	1.8902851939201355	0.3809523809523809	0.6540433223693958
+tierA_isolation	P42212	False	True	False		7	7	0.3578790475924809		
+tierA_isolation	P42262	False	True	False		21	13			
+tierA_isolation	P42574	True	True	False	exact	21	18	3.544593949450387	0.0012254901960784	0.0248612312572087
+tierA_isolation	P48730	False	True	False		40	35			
+tierA_isolation	P48775	False	True	True		40	20			
+tierA_isolation	P49327	True	True	False		11	7			
+tierA_isolation	P49419	False	True	False		40	19			
+tierA_isolation	P49773	False	True	True		40	35			
+tierA_isolation	P50120	False	False	True		6	4			
+tierA_isolation	P53350	True	False	False	mc	26	22	0.8115082221726576	0.0483903219356128	0.2309842529763943
+tierA_isolation	P54274	True	True	False		24	21	1.5853301338527517		
+tierA_isolation	P55072	False	True	False	exact	14	12	4.414376319671164	0.6540404040404041	0.9413169566700784
+tierA_isolation	P55210	False	True	False		16	12			
+tierA_isolation	P59594	True	False	False		17	14			
+tierA_isolation	P61964	True	False	False	mc	35	31	0.7919357516444646	0.00499900019996	0.0565255801298756
+tierA_isolation	P63104	True	False	False	mc	31	27	1.0939486250281334	0.1217756448710258	0.3857393848440415
+tierA_isolation	P63284	True	False	False		18	8			
+tierA_isolation	P68440	True	False	False		38	19			
+tierA_isolation	P77398	True	True	False		13	9			
+tierA_isolation	P78356	True	True	False		40	26			
+tierA_isolation	P78527	True	True	False	mc	17	17	7.360085239013036	0.0013997200559888	0.0264508742087199
+tierA_isolation	P9WIE5	False	False	True		40	25			
+tierA_isolation	P9WK11	True	False	True		40	13			
+tierA_isolation	Q05193	True	False	True		18	7			
+tierA_isolation	Q05320	False	True	False	exact	11	9	1.294964037835598	1.0	1.0
+tierA_isolation	Q06124	False	False	True		23	23			
+tierA_isolation	Q06210	True	False	False		24	16			
+tierA_isolation	Q07817	True	True	False	exact	14	14	2.2650532417827183	0.0629370629370629	0.2821063394683026
+tierA_isolation	Q07820	False	True	True	mc	25	21	1.1825229237890906	0.0265946810637872	0.162198706643151
+tierA_isolation	Q07869	True	True	False		40	37			
+tierA_isolation	Q07889	True	False	True	mc	36	36	3.1743967115051217	0.0001999600079984	0.0075573926310628
+tierA_isolation	Q08499	False	True	False		40	35			
+tierA_isolation	Q0E9H9	False	True	True		6	4			
+tierA_isolation	Q12830	False	True	False		29	24			
+tierA_isolation	Q12866	True	False	True		35	30			
+tierA_isolation	Q13526	False	True	False		30	29			
+tierA_isolation	Q13546	False	False	True	exact	20	3	0.377593179652979	0.5	0.7715324384787472
+tierA_isolation	Q13563	False	True	True	mc	29	18	3.8825890195484334	0.1721655668866226	0.4793186670435842
+tierA_isolation	Q14573	False	True	True		31	14			
+tierA_isolation	Q15691	True	False	True	exact	13	10	2.146874102950096	0.0333333333333333	0.1832005312084993
+tierA_isolation	Q2N0S6	False	True	False	exact	12	12	2.676205273717642	0.0141414141414141	0.1117941593586292
+tierA_isolation	Q460N5	False	True	True		19	19			
+tierA_isolation	Q46221	True	True	False	exact	31	13	18.82249552650111	0.1666666666666666	0.467310298102981
+tierA_isolation	Q55707	False	False	True		9	2			
+tierA_isolation	Q5JUK3	False	False	True		20	6			
+tierA_isolation	Q5S007	True	False	False	exact	16	12	1.7648030002911883	0.5818181818181818	0.8800637958532695
+tierA_isolation	Q5XXP3	True	False	True	exact	15	6	2.5011678500608965	0.25	0.5762322472848789
+tierA_isolation	Q6B0I6	False	True	True		40	40			
+tierA_isolation	Q7NDN8	False	True	True		40	35			
+tierA_isolation	Q80WG5	False	False	True	exact	10	6	3.258967903753122	0.8	1.0
+tierA_isolation	Q81HW2	True	False	False		10	9			
+tierA_isolation	Q8IL11	False	False	True		40	18			
+tierA_isolation	Q8LTE1	True	True	False		34	4			
+tierA_isolation	Q8NEB9	False	False	True		17	17			
+tierA_isolation	Q8TDW0	False	True	False	exact	18	4	0.9320070760117636	1.0	1.0
+tierA_isolation	Q92830	True	False	False		35	10			
+tierA_isolation	Q96P20	False	True	False	exact	21	9	11.64627068963918	0.6785714285714286	0.9547060537626576
+tierA_isolation	Q97YJ9	False	True	False		40	16			
+tierA_isolation	Q98GN8	False	False	True		8	4			
+tierA_isolation	Q99ZW2	True	False	True	mc	33	33	26.928269896013983	0.0001999600079984	0.0075573926310628
+tierA_isolation	Q9H2K2	False	False	True		25	25			
+tierA_isolation	Q9HUM0	False	False	True	exact	38	12	0.6486334763467312	0.0037878787878787	0.0485282573115006
+tierA_isolation	Q9I685	True	False	False		40	29			
+tierA_isolation	Q9JZ38	False	True	True	exact	40	13	0.7281386268138885	0.0128205128205128	0.1040346907993966
+tierA_isolation	Q9JZ55	False	True	False		34	15			
+tierA_isolation	Q9UGP5	True	False	False	exact	21	21	5.652823264952059	0.0007518796992481	0.0188611850279516
+tierA_isolation	Q9UM73	True	True	False		26	26			
+tierA_isolation	Q9WYT0	False	True	True	exact	40	27	0.9592583076446316	0.6894586894586895	0.966082541501536
+tierA_isolation	Q9X6J6	False	True	False	exact	40	15	0.3534844097562302	0.0527472527472527	0.2485427829109945
+tierB_context	A0A7H0DN89	True	False	False	exact	23	16	2.0204438403540967	0.0021978021978021	0.0342857982075901
+tierB_context	P00452	False	True	True	mc	38	26	1.948000990977654	0.0001999600079984	0.0075573926310628
+tierB_context	P02699	False	True	True	mc	27	26	2.090434667739001	0.0063987202559488	0.0656285099857351
+tierB_context	P02787	True	False	False	mc	29	28	5.519066072645641	0.0001999600079984	0.0075573926310628
+tierB_context	P04191	True	True	False	mc	31	24	9.132866463294397	0.0021995600879824	0.0342857982075901
+tierB_context	P07550	False	True	False	mc	21	19	1.7401389565605383	0.0303939212157568	0.1704407086062462
+tierB_context	P09651	True	False	False	mc	24	24	2.0028919694306966	0.0001999600079984	0.0075573926310628
+tierB_context	P0A988	False	True	False	mc	38	38	1.925621585920453	0.0001999600079984	0.0075573926310628
+tierB_context	P0CE47	True	False	False	mc	33	32	7.200322274650846	0.0001999600079984	0.0075573926310628
+tierB_context	P0DP29	True	True	False	mc	32	23	13.312990293719553	0.0001999600079984	0.0075573926310628
+tierB_context	P10824	False	True	False	mc	25	24	5.235395134914489	0.0047990401919616	0.0547130243372813
+tierB_context	P15056	False	False	True	exact	17	17	2.3662075897057853	0.1397058823529411	0.4200735957924456
+tierB_context	P23909	True	True	False	exact	21	13	5.8349450666170855	0.0013986013986013	0.0264508742087199
+tierB_context	P42574	True	True	False	exact	21	18	3.544593949450387	0.0012254901960784	0.0248612312572087
+tierB_context	P48061	True	True	False	mc	25	15	2.7276741297214064	0.0011997600479904	0.0248612312572087
+tierB_context	P48643	True	True	False	exact	32	25	4.905421908944845	0.0033333333333333	0.0466835871404399
+tierB_context	P50613	False	True	True	mc	31	31	2.226450261214505	0.0001999600079984	0.0075573926310628
+tierB_context	P61769	True	False	False	mc	28	27	8.560042878042678	0.0035992801439712	0.0476017943409247
+tierB_context	Q02750	False	True	False	mc	27	26	2.499390631575476	0.0295940811837632	0.1669735582535844
+tierB_context	Q14790	True	True	False	mc	22	15	7.786616207304455	0.0017996400719856	0.0308397947739644
+tierB_context	Q16531	True	False	False	mc	25	25	7.19406583160162	0.0003999200159968	0.0121250475179689
+tierB_context	Q16539	True	False	False	mc	38	37	2.170916137888151	0.0001999600079984	0.0075573926310628
+tierB_context	Q16552	True	False	False	exact	29	20	2.332152265641424	0.0016511867905056	0.029775322581733
+tierB_context	Q97W02	False	True	True	exact	40	39	10.362410504538731	0.0067476383265856	0.0679442851936129
+tierB_context	Q9BYF1	True	False	True	mc	35	34	2.05668084172235	0.0017996400719856	0.0308397947739644
+tierB_context	Q9UGP5	True	False	False	exact	21	21	5.652823264952059	0.0007518796992481	0.0188611850279516
+tierBstar_untested	A0A024B7W1	False	True	True	exact	13	9	1.9616777896881104	0.5555555555555556	0.8449712115643758
+tierBstar_untested	A0A7H0DN89	False	False	True	exact	23	16	2.0204438403540967	0.0021978021978021	0.0342857982075901
+tierBstar_untested	A0AB36PZV1	False	False	True	exact	20	9	1.802707588300109	0.2222222222222222	0.5513589128697042
+tierBstar_untested	B9VV85	False	False	True		2	2			
+tierBstar_untested	C4N415	False	False	True	exact	35	6	1.7210481655597687	0.0666666666666666	0.2821063394683026
+tierBstar_untested	D5ATZ3	False	True	True	exact	24	2	1.9265324143986955	1.0	1.0
+tierBstar_untested	O35433	False	True	False	exact	19	14	1.8165924310684205	0.3366633366633366	0.5920039170517182
+tierBstar_untested	O60502	False	True	True		14	12			
+tierBstar_untested	P00533	False	True	False	exact	24	23	2.775828478011218	0.3596837944664031	0.6260994251941995
+tierBstar_untested	P01011	True	False	False		9	9	2.5339956767857075		
+tierBstar_untested	P01024	False	False	True	exact	13	13	2.1133134994241924	0.0895104895104895	0.3308153477218226
+tierBstar_untested	P01871	False	True	False	exact	34	14	2.1613194622795477	0.4478021978021978	0.738044363044363
+tierBstar_untested	P02748	True	True	False	exact	17	6	3.2462711731592813	0.2666666666666666	0.5868964050202085
+tierBstar_untested	P02751	False	False	True		4	4			
+tierBstar_untested	P03315	False	True	True	exact	13	8	0.7878304761317041	0.2857142857142857	0.5868964050202085
+tierBstar_untested	P03372	True	False	True		34	33	2.125174193671256		
+tierBstar_untested	P03420	False	False	True	exact	22	20	26.87020492693957	0.1122807017543859	0.3614731110155786
+tierBstar_untested	P03437	True	False	False	exact	16	11	5.735251708636208	0.3515151515151515	0.6140492418973432
+tierBstar_untested	P03612	False	True	True		14	5	1.5221210351357093		
+tierBstar_untested	P03733	True	False	True	exact	21	6	9.217457503080368	0.4666666666666667	0.7636615262949782
+tierBstar_untested	P03748	True	True	False	exact	29	4	2.064642616113027	0.25	0.5762322472848789
+tierBstar_untested	P04049	False	True	False	exact	11	9	1.83434839381112	1.0	1.0
+tierBstar_untested	P04150	True	False	False	exact	15	13	3.6101110875606537	0.3846153846153846	0.6595114022087297
+tierBstar_untested	P05067	True	True	False		4	2	12.108059883117676		
+tierBstar_untested	P06213	False	False	True		11	11			
+tierBstar_untested	P0A6H1	False	True	False	exact	20	11	3.410886835306883	0.2757575757575757	0.5868964050202085
+tierBstar_untested	P0A6H5	True	False	True	exact	30	10	2.02535970721926	0.0333333333333333	0.1832005312084993
+tierBstar_untested	P0A940	False	True	False		14	11			
+tierBstar_untested	P0AEY0	True	False	False		22	17	3.1055556422188166		
+tierBstar_untested	P0DP26	True	False	True	exact	13	10	13.661770462989807	0.0047619047619047	0.0545149180003951
+tierBstar_untested	P0DPI1	True	False	True		16	16	2.2152140776316327		
+tierBstar_untested	P0DTC2	True	True	False		6	6	4.989413595199585		
+tierBstar_untested	P10927	True	True	False	exact	5	3	7.18187282482783	1.0	1.0
+tierBstar_untested	P12528	False	True	False		22	16			
+tierBstar_untested	P12883	False	False	True	exact	13	13	4.384456276893616	0.9984459984459984	1.0
+tierBstar_untested	P14350	False	False	True		17	17			
+tierBstar_untested	P15056	True	False	False	exact	17	17	2.3662075897057853	0.1397058823529411	0.4200735957924456
+tierBstar_untested	P18708	False	False	True	exact	20	14	3.820048078695933	0.8983516483516484	1.0
+tierBstar_untested	P26039	False	False	True		6	6			
+tierBstar_untested	P35672	False	True	True		11	3			
+tierBstar_untested	P41783	False	True	True	exact	13	7	1.8902851939201355	0.3809523809523809	0.6540433223693958
+tierBstar_untested	P42260	False	True	True	exact	14	11	14.43913232550329	0.6454545454545455	0.9413169566700784
+tierBstar_untested	P48643	False	False	True	exact	32	25	4.905421908944845	0.0033333333333333	0.0466835871404399
+tierBstar_untested	P53355	False	True	False		39	38	1.9700508086304915		
+tierBstar_untested	P55210	False	True	False		16	12			
+tierBstar_untested	P78527	False	False	True	mc	17	17	7.360085239013036	0.0013997200559888	0.0264508742087199
+tierBstar_untested	P84077	False	True	True		4	3			
+tierBstar_untested	Q00403	True	False	False		11	11	12.3843843460083		
+tierBstar_untested	Q00959	False	True	False	exact	7	6	0.8676722764968872	1.0	1.0
+tierBstar_untested	Q15691	True	False	True	exact	13	10	2.146874102950096	0.0333333333333333	0.1832005312084993
+tierBstar_untested	Q2N0S6	False	True	False	exact	12	12	2.676205273717642	0.0141414141414141	0.1117941593586292
+tierBstar_untested	Q46221	True	True	False	exact	31	13	18.82249552650111	0.1666666666666666	0.467310298102981
+tierBstar_untested	Q5S6Z9	False	True	False		15	9			
+tierBstar_untested	Q5SLP8	True	True	False	exact	15	15	3.355764334018414	0.0095238095238095	0.0853123067408781
+tierBstar_untested	Q5ZWW6	True	False	False	exact	37	21	11.766503482472665	0.0380952380952381	0.1979374047170657
+tierBstar_untested	Q80WG5	True	False	True	exact	10	6	3.258967903753122	0.8	1.0
+tierBstar_untested	Q8V635	True	True	False		8	5	2.3306965146745955		
+tierBstar_untested	Q923J1	True	True	False	exact	28	10	2.152471529940764	1.0	1.0
+tierBstar_untested	Q9E006	True	True	False	exact	13	7	2.7713531570302115	0.25	0.5762322472848789
+tierBstar_untested	Q9UGP5	False	True	True	exact	21	21	5.652823264952059	0.0007518796992481	0.0188611850279516
+tierBstar_untested	Q9UXG1	True	False	True	exact	17	11	5.64094232235636	0.2666666666666666	0.5868964050202085
+tierC_foldswitch	A0A5G2QD80	True	False	True		6	2			
+tierC_foldswitch	A0AAE9G628	True	False	False		19	8			
+tierC_foldswitch	A8LQ14	True	False	False		40	7			
+tierC_foldswitch	A9WGS8	False	False	True		18	8			
+tierC_foldswitch	D2Z0P2	True	False	False		40	8			
+tierC_foldswitch	G1SE28	True	True	False		25	25			
+tierC_foldswitch	G1SGR6	False	False	True		31	31			
+tierC_foldswitch	G1T8A2	False	True	True		35	35			
+tierC_foldswitch	G1TIB4	False	False	True		29	29			
+tierC_foldswitch	G1TPG3	False	False	True		29	29			
+tierC_foldswitch	G1U7M4	True	True	False		32	32			
+tierC_foldswitch	O00232	True	False	True		23	23			
+tierC_foldswitch	O00268	False	True	False		5	4			
+tierC_foldswitch	O13516	False	True	False		32	31			
+tierC_foldswitch	O27564	False	False	True		17	13			
+tierC_foldswitch	O75533	False	True	True		24	24			
+tierC_foldswitch	P00126	True	True	False		28	25			
+tierC_foldswitch	P00130	False	True	False		22	18			
+tierC_foldswitch	P00441	True	False	False	exact	16	14	2.9095067183176675	0.2472527472527472	0.5762322472848789
+tierC_foldswitch	P01031	True	False	False	exact	10	10	5.796469842394193	0.0047619047619047	0.0545149180003951
+tierC_foldswitch	P01137	True	True	False	exact	15	8	3.778261280872605	0.1785714285714285	0.4936659032350415
+tierC_foldswitch	P02406	False	False	True		32	32			
+tierC_foldswitch	P02413	False	False	True		35	35			
+tierC_foldswitch	P02721	True	False	False		10	10			
+tierC_foldswitch	P02766	True	False	False	mc	33	26	2.8080477434987863	0.2721455708858228	0.5868964050202085
+tierC_foldswitch	P03354	True	False	False		8	5	6.978831955364773		
+tierC_foldswitch	P03856	True	False	False		40	40			
+tierC_foldswitch	P04449	False	False	True		18	18			
+tierC_foldswitch	P04650	True	False	False		35	34			
+tierC_foldswitch	P04925	False	False	True		14	7			
+tierC_foldswitch	P05747	True	False	False		40	40			
+tierC_foldswitch	P05750	False	True	True		34	34			
+tierC_foldswitch	P06899	True	True	False		31	31	15.63967981338501		
+tierC_foldswitch	P07280	False	True	True		30	30			
+tierC_foldswitch	P07766	False	True	True		31	22			
+tierC_foldswitch	P08669	False	True	False		18	13			
+tierC_foldswitch	P09471	True	False	False		16	16			
+tierC_foldswitch	P0A6A8	True	False	True	mc	30	24	1.0467666764226224	0.1689662067586482	0.4723178971095345
+tierC_foldswitch	P0A6H1	True	False	False	exact	20	11	3.410886835306883	0.2757575757575757	0.5868964050202085
+tierC_foldswitch	P0A7K6	True	False	False		27	27			
+tierC_foldswitch	P0A7L8	True	False	True		31	31			
+tierC_foldswitch	P0A7S9	False	True	False		30	30			
+tierC_foldswitch	P0A7T7	True	False	False		34	34			
+tierC_foldswitch	P0A7U3	True	False	False		33	33			
+tierC_foldswitch	P0A7X3	True	False	False		32	32			
+tierC_foldswitch	P0A7Z4	False	True	True	exact	27	24	2.407431643942128	1.0	1.0
+tierC_foldswitch	P0ABC3	False	True	True		26	4			
+tierC_foldswitch	P0ACB0	False	True	True		23	6			
+tierC_foldswitch	P0AFF6	True	True	False		13	13			
+tierC_foldswitch	P0AG48	False	True	False		32	32			
+tierC_foldswitch	P0AG59	False	False	True		23	23			
+tierC_foldswitch	P0C018	False	True	True		35	35			
+tierC_foldswitch	P0C6U8	True	False	False		20	19			
+tierC_foldswitch	P0C6X7	True	True	False		18	16			
+tierC_foldswitch	P0CG47	True	False	True	mc	23	22	2.0541205740336217	0.4699060187962408	0.7685066424770767
+tierC_foldswitch	P0CX33	True	False	True		29	29			
+tierC_foldswitch	P0CX51	False	False	True		34	33			
+tierC_foldswitch	P0DOY6	False	True	False		35	35			
+tierC_foldswitch	P0DP23	False	True	True	mc	18	18	10.402917068865564	0.383123375324935	0.6573615625133681
+tierC_foldswitch	P10636	True	False	True		11	11			
+tierC_foldswitch	P11110	True	False	True		40	6			
+tierC_foldswitch	P13849	False	True	True		40	3	14.239554680310762		
+tierC_foldswitch	P14336	False	False	True		12	8			
+tierC_foldswitch	P14735	True	False	False	mc	34	30	1.3205081875650928	0.1687662467506498	0.4722373983621125
+tierC_foldswitch	P16326	True	True	False		37	5			
+tierC_foldswitch	P17076	False	True	False		37	37			
+tierC_foldswitch	P19493	True	False	False	exact	17	9	6.626027174790701	1.0	1.0
+tierC_foldswitch	P20290	True	False	True		17	17			
+tierC_foldswitch	P20433	False	True	False		35	35			
+tierC_foldswitch	P21306	False	True	True	exact	13	13	1.7240246805277737	0.5641025641025641	0.8574980574980575
+tierC_foldswitch	P23909	False	False	True	exact	21	13	5.8349450666170855	0.0013986013986013	0.0264508742087199
+tierC_foldswitch	P23979	False	False	True		14	7			
+tierC_foldswitch	P24279	True	False	True		27	24			
+tierC_foldswitch	P24627	False	False	True		39	33			
+tierC_foldswitch	P25398	True	True	False		31	31			
+tierC_foldswitch	P26744	True	False	False	exact	24	7	12.606269191812586	0.1666666666666666	0.467310298102981
+tierC_foldswitch	P26783	False	True	False		31	30			
+tierC_foldswitch	P35997	False	False	True		32	31			
+tierC_foldswitch	P36776	False	False	True		17	9			
+tierC_foldswitch	P37840	True	False	True	exact	26	17	7.678680505897059	0.1102941176470588	0.3566334134249825
+tierC_foldswitch	P38333	True	False	True		26	26			
+tierC_foldswitch	P39019	False	False	True		36	36			
+tierC_foldswitch	P41594	True	False	False	exact	21	16	2.8544438358615425	0.1833333333333333	0.5013049223653782
+tierC_foldswitch	P46776	True	False	True		40	40			
+tierC_foldswitch	P46783	True	False	True		39	39			
+tierC_foldswitch	P48305	True	True	False		32	32			
+tierC_foldswitch	P48556	True	True	False		25	25			
+tierC_foldswitch	P49166	False	False	True		37	37			
+tierC_foldswitch	P50120	False	False	True		6	4			
+tierC_foldswitch	P51787	False	True	True		27	15			
+tierC_foldswitch	P52815	False	True	False		8	8			
+tierC_foldswitch	P55072	False	True	False	exact	14	12	4.414376319671164	0.6540404040404041	0.9413169566700784
+tierC_foldswitch	P59768	False	True	True		36	36			
+tierC_foldswitch	P60489	False	True	False		36	36			
+tierC_foldswitch	P60494	False	True	True		39	39			
+tierC_foldswitch	P60624	True	True	False		29	29			
+tierC_foldswitch	P61604	False	False	True	exact	24	10	3.8502884532223223	0.1666666666666666	0.467310298102981
+tierC_foldswitch	P62249	True	False	True		37	37			
+tierC_foldswitch	P62266	False	True	True		39	39			
+tierC_foldswitch	P62269	False	True	True		40	40			
+tierC_foldswitch	P62304	False	False	True		26	21			
+tierC_foldswitch	P62841	False	True	True		36	35			
+tierC_foldswitch	P62861	False	True	True		37	37			
+tierC_foldswitch	P62979	False	True	True	mc	18	16	1.5340097531860255	0.018996200759848	0.1323737555475591
+tierC_foldswitch	P63208	False	True	False		17	17			
+tierC_foldswitch	P63212	True	True	False		37	37			
+tierC_foldswitch	P63284	True	False	False		18	8			
+tierC_foldswitch	P63316	True	True	False		7	7			
+tierC_foldswitch	P75543	False	False	True		4	4			
+tierC_foldswitch	P80339	False	False	True		39	39			
+tierC_foldswitch	P80377	False	True	False		37	37			
+tierC_foldswitch	P82921	True	False	False		37	37			
+tierC_foldswitch	P84098	False	False	True		40	40			
+tierC_foldswitch	P84243	True	True	False		23	21			
+tierC_foldswitch	P98155	True	False	False		16	9			
+tierC_foldswitch	Q00403	True	False	False		11	11	12.3843843460083		
+tierC_foldswitch	Q00987	False	True	False	mc	24	22	0.8852369081642892	0.9428114377124576	1.0
+tierC_foldswitch	Q01855	False	True	True		34	33			
+tierC_foldswitch	Q02326	True	False	False		34	34	1.812313072609179		
+tierC_foldswitch	Q02368	True	True	False		32	32			
+tierC_foldswitch	Q02753	True	True	False		35	35			
+tierC_foldswitch	Q05193	True	False	True		18	7			
+tierC_foldswitch	Q06124	False	False	True		23	23			
+tierC_foldswitch	Q06405	True	False	True		7	5			
+tierC_foldswitch	Q08745	False	True	True		37	34			
+tierC_foldswitch	Q12136	True	False	False		7	7			
+tierC_foldswitch	Q14197	True	False	False		35	35			
+tierC_foldswitch	Q14573	False	True	True		31	14			
+tierC_foldswitch	Q15459	True	False	True		7	7			
+tierC_foldswitch	Q16552	True	False	True	exact	29	20	2.332152265641424	0.0016511867905056	0.029775322581733
+tierC_foldswitch	Q3E7X9	True	True	False		31	31			
+tierC_foldswitch	Q55707	False	False	True		9	2			
+tierC_foldswitch	Q5SHQ7	True	True	False		38	38			
+tierC_foldswitch	Q5SIT5	False	True	False		24	17			
+tierC_foldswitch	Q5SKW1	False	False	True		39	39			
+tierC_foldswitch	Q5SLQ1	True	True	False		38	38			
+tierC_foldswitch	Q6P2Q9	True	False	False		13	13			
+tierC_foldswitch	Q92665	True	True	False		33	33			
+tierC_foldswitch	Q96P20	False	True	False	exact	21	9	11.64627068963918	0.6785714285714286	0.9547060537626576
+tierC_foldswitch	Q96SW2	True	False	False		19	19			
+tierC_foldswitch	Q98GN8	False	False	True		8	4			
+tierC_foldswitch	Q9Y3B7	False	False	True		38	38			

@@ -30,8 +30,12 @@ trap 'kill $SMI 2>/dev/null' EXIT
 # ACC is the set of TARGET accessions. Partners are NOT restricted by it -- cf01 reads chain->accession for
 # every SIFTS row regardless, so a human protein solved with a mouse partner is still labelled hetero and is
 # still analysed. Species enters only through which chains are targets, never through which are excluded.
+# SEED picks WHICH 40 chains a deep accession contributes; it is the one knob that can move a protein in
+# or out of a tier without any code change. Give a second seed its own TAG -- work/ artefacts are keyed by
+# tag alone, so re-using one would overwrite the inputs the committed results were derived from.
 $PY -u $CONF_ROOT/code/cf03_sweep.py --entries "${ENTRIES:-$CONF_ROOT/work/entries_cached.txt}" \
-    --accessions "${ACC:-$CONF_ROOT/work/human_accessions.txt}" --tag "${TAG:-pass1}"
+    --accessions "${ACC:-$CONF_ROOT/work/human_accessions.txt}" --tag "${TAG:-pass1}" \
+    --seed "${SEED:-0}"
 RC=$?
 kill $SMI 2>/dev/null
 $PY - <<'EOF'

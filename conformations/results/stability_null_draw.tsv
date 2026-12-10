@@ -1,0 +1,4 @@
+tier	accession	null0	null1	null2	p_mode	n_chains	n_entries	between_mean	p	q
+tierB_context	P10824	False	False	True	mc	25	24	5.235395134914489	0.0047990401919616	0.0547130243372813
+tierB_context	P42866	True	False	True	mc	25	25	2.41733828663826	0.0031993601279744	0.0450358907810274
+tierBstar_untested	P00533	False	True	True	exact	24	23	2.775828478011218	0.3596837944664031	0.6260994251941995
