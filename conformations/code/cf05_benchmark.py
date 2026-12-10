@@ -14,6 +14,17 @@ Two reductions, both of which remove targets and neither of which is optional:
 The 30 % threshold is the one this project already uses to separate training from evaluation. It is applied
 WITHIN the set here; separating it from a training set has to wait until there is a training set again
 (the ESM-ProteinAE data was deleted on 2026-11-20).
+
+EVIDENCE, NOT JUST TIER. Every row carries an `evidence` column: `tested` (a permutation test backs the
+context claim), `threshold` (tiers A and C, which are thresholds on a measurement and never claimed a
+test), or `untested` (tier B* -- a large unbound-vs-bound difference in a protein that could never have
+reached the significance bar at any effect size). Note that most tier-B* rows DO carry a p-value; it
+simply cannot fall low enough, so a blank `p` is not the mark and must not be used as one. Half of them
+sit at p = 1.0 by construction, which is what one apo deposition against one holo deposition returns no
+matter how far apart the two structures are. Untested rows are real measurements and are shipped, in their own file and
+in `_all_with_untested.csv`; they are kept OUT of `_all.csv`, because that is the file a consumer loads
+when it does not want to think about tiers, and there are an order of magnitude more untested rows than
+tested context hits. A caveat that outnumbers the result by 18 to 1 stops being a caveat.
 """
 import os, sys, gzip, json, argparse, subprocess, collections
 import numpy as np
@@ -47,6 +58,12 @@ def read_fasta(path):
     return seqs
 
 
+def prov(ch, k):
+    """(first author, pubmed) for a chain, with missing values normalised so two unknowns compare equal."""
+    g = lambda c: ("" if pd.isna(ch[c].values[k]) else str(ch[c].values[k]).strip())
+    return g("author"), g("pubmed")
+
+
 def pick_pairs(ch, pr, S):
     """One representative pair per accession per tier.
 
@@ -68,11 +85,13 @@ def pick_pairs(ch, pr, S):
             continue
         for tname, sel, key, asc in (
             ("context", (g["ai"].values != g["aj"].values), "rmsd", False),
+            # same selection as `context`; the tier name is the mark that no p-value backs this row
+            ("context_untested", (g["ai"].values != g["aj"].values), "rmsd", False),
             ("isolation", (g["ai"].values == "alone") & (g["aj"].values == "alone"), "rmsd", False),
             ("foldswitch", np.ones(len(g), bool), "tm", True),
         ):
-            flag = {"context": r.tierB_context, "isolation": r.tierA_isolation,
-                    "foldswitch": r.tierC_foldswitch}[tname]
+            flag = {"context": r.tierB_context, "context_untested": r.tierBstar_untested,
+                    "isolation": r.tierA_isolation, "foldswitch": r.tierC_foldswitch}[tname]
             if not flag:
                 continue
             sub = g[sel]
@@ -82,7 +101,7 @@ def pick_pairs(ch, pr, S):
             row = sub.loc[k]
             i, j = int(row["i"]), int(row["j"])
             # state A is the unbound one where that is meaningful, so "other" is the bound state
-            if tname == "context" and ctx[i] == "hetero":
+            if tname.startswith("context") and ctx[i] == "hetero":
                 i, j = j, i
             out.append(dict(
                 accession=r.accession, tier=tname,
@@ -95,7 +114,24 @@ def pick_pairs(ch, pr, S):
                 expt_A=ch["expt"].values[i], expt_B=ch["expt"].values[j],
                 rmsd=float(row["rmsd"]), tm=float(row["tm"]), core_frac=float(row["core_frac"]),
                 core_rmsd=float(row["core_rmsd"]), n_shared=int(row["n_shared"]),
-                F=r.F, p=r.p, n_chains=r.n_chains, n_studies=r.n_studies))
+                F=r.F, p=r.p, n_chains=r.n_chains, n_studies=r.n_studies,
+                # `evidence` is the column that matters: "tested" means a permutation test backs this row,
+                # "untested" means it could never have reached the bar. Most untested rows still HAVE a
+                # p, so a blank p is not the mark. A tier name can be renamed or grepped wrong; this one
+                # word cannot be mistaken.
+                evidence={"context": "tested", "context_untested": "untested"}.get(tname, "threshold"),
+                why_untested=r.why_untested, p_floor=r.p_floor, p_over_floor=r.p_over_floor,
+                n_entries_alone=r.n_entries_alone, n_entries_bound=r.n_entries_bound,
+                n_block_assign=r.n_block_assign,
+                # the between/within control, without which an untested row cannot be told from a
+                # floppy protein; and the confounds a 1-vs-1 comparison cannot exclude
+                within_alone_mean=r.within_alone_mean, within_bound_mean=r.within_bound_mean,
+                ctx_ratio=r.ctx_ratio, suggestive=bool(r.context_suggestive),
+                # missing provenance counts as the SAME study: the column exists to warn, so an unknown
+                # has to fall on the cautious side rather than quietly asserting independence
+                same_study=(prov(ch, i) == prov(ch, j)),
+                len_gap=abs(int(ch["n_obs"].values[i]) - int(ch["n_obs"].values[j])),
+                p_method=r.p_method, frac_em_alone=r.frac_em_alone, frac_em_bound=r.frac_em_bound))
     return pd.DataFrame(out)
 
 
@@ -150,8 +186,12 @@ def main():
     ch = pd.read_csv(f"{CONF}/chains_{a.tag}.tsv", sep="\t")
     pr = pd.read_csv(f"{CONF}/pairs_{a.tag}_filtered.tsv.gz", sep="\t")
     S = pd.read_csv(f"{CONF}/accessions_{a.tag}.tsv", sep="\t")
-    S = S[S["tierA_isolation"] | S["tierB_context"] | S["tierC_foldswitch"]]
-    print(f"{len(S)} accessions in at least one tier", flush=True)
+    scored = S["tierA_isolation"] | S["tierB_context"] | S["tierC_foldswitch"]
+    S = S[scored | S["tierBstar_untested"]]
+    # cf04's headline deliberately excludes tier B*, so this stage must use the same definition of
+    # "in at least one tier" or the untested count gets quoted downstream as a hit count.
+    print(f"{int(scored.sum())} accessions in at least one SCORED tier (A/B/C); "
+          f"{int(S['tierBstar_untested'].sum())} more carry an untested tier-B* difference", flush=True)
 
     df = pick_pairs(ch, pr, S)
     print(f"{len(df)} candidate targets before sequence filters: "
@@ -190,9 +230,15 @@ def main():
     # structure is superposed across species anywhere -- every conformational pair behind every row is two
     # structures of one accession. The consequence to remember when reading the table: per-species counts
     # after this step do not sum to the per-species counts in the catalogue, because clusters span species.
-    df = dedup(df, f"{CONF}/mmseqs_{a.tag}")
-    print(f"  -> {len(df)} after 30% identity clustering: {df['tier'].value_counts().to_dict()}",
-          flush=True)
+    # Cluster EACH TIER SEPARATELY. mmseqs easy-cluster is a set cover over whatever it is handed, so
+    # clustering all tiers together makes one tier's membership depend on which other tiers exist: adding
+    # the tier-B* sequences bridged two previously separate isolation clusters and silently moved the
+    # isolation count 1011 -> 1010 and foldswitch 451 -> 452, for a reason having nothing to do with
+    # either definition. Per-tier clustering makes every tier's target list independent of the others,
+    # so the committed counts only change when that tier's own rule changes.
+    df = pd.concat([dedup(g, f"{CONF}/mmseqs_{a.tag}/{t}") for t, g in df.groupby("tier", sort=True)])
+    print(f"  -> {len(df)} after 30% identity clustering (per tier): "
+          f"{df['tier'].value_counts().to_dict()}", flush=True)
 
     org = {}
     opath = f"{CONF}/accession_organism.tsv"
@@ -208,11 +254,27 @@ def main():
     cols = (["name", "other", "seqres", "accession", "organism", "taxid",
              "tier", "ctx_A", "ctx_B", "partners_A", "partners_B",
              "lig_A", "lig_B", "res_A", "res_B", "expt_A", "expt_B", "rmsd", "tm", "core_frac",
-             "core_rmsd", "n_shared", "F", "p", "n_chains", "n_studies", "cluster"])
+             "core_rmsd", "n_shared", "evidence", "F", "p", "p_floor", "p_over_floor", "why_untested",
+             "n_entries_alone", "n_entries_bound", "n_block_assign",
+             "within_alone_mean", "within_bound_mean", "ctx_ratio", "suggestive",
+             "same_study", "len_gap", "p_method", "frac_em_alone", "frac_em_bound",
+             "n_chains", "n_studies", "cluster"])
     for t, g in df.groupby("tier"):
         g[cols].to_csv(f"{a.out}_{t}.csv", index=False)
-        print(f"  wrote {a.out}_{t}.csv  ({len(g)} targets)", flush=True)
-    df[cols].to_csv(f"{a.out}_all.csv", index=False)
+        print(f"  wrote {a.out}_{t}.csv  ({len(g)} targets, evidence={g['evidence'].iloc[0]})", flush=True)
+    # `_all.csv` is what a consumer loads when it does not want to think about tiers, and gate22 reads
+    # name/other/seqres and ignores the rest -- so an untested row dropped in here is scored as evidence
+    # by default. There are an order of magnitude more of them than there are tested context hits, which
+    # would make the caveat, numerically, the benchmark. They ship in their own file and in
+    # `_all_with_untested.csv`; `_all.csv` stays the tested/threshold set it has always been.
+    keep = df["evidence"] != "untested"
+    df[keep][cols].to_csv(f"{a.out}_all.csv", index=False)
+    print(f"  wrote {a.out}_all.csv  ({int(keep.sum())} targets; {int((~keep).sum())} untested rows "
+          f"held back)", flush=True)
+    # written unconditionally: a run with no untested rows would otherwise leave the PREVIOUS run's copy
+    # on disk looking current, which is the same stale-artefact failure the labelled filenames exist for
+    df[cols].to_csv(f"{a.out}_all_with_untested.csv", index=False)
+    print(f"  wrote {a.out}_all_with_untested.csv  ({len(df)} targets; filter on `evidence`)", flush=True)
 
 
 if __name__ == "__main__":

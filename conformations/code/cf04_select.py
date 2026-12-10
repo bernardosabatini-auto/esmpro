@@ -18,6 +18,23 @@ different PDB id AND different first author or different primary citation. Cryst
 confound no amount of geometry can exclude, and a conformation that two independent groups obtained is the
 only cheap evidence against it. Space group would be the textbook check, but RCSB assembly files do not
 carry _symmetry (cf01), so provenance stands in for crystal form.
+
+WHAT THE TEST CANNOT DO, AND WHY THAT GETS ITS OWN TIER. The permutation unit is the deposition, so with e
+depositions unbound and b bound there are only C(e+b, e) distinct label assignments and the p-value has a
+hard floor at `p_floor`. One apo structure and one holo structure that differ by 20 A return p = 1.0 -- not
+because the difference is small but because a single example on each side cannot distinguish "binding did
+this" from "two labs did different experiments". Those proteins are kept as TIER B*, marked as untested
+rather than quietly dropped, because the measured difference is still a measurement and is often the most
+interesting row in the table. Tier B* is excluded from the headline "in at least one tier" count.
+
+WHAT TIER B* IS NOT. Tier B earns its name from a between/within comparison: a merely mobile protein has a
+big between-group term AND a big within-group term, so it does not score. An untested row has no such test
+behind it, so the comparison has to travel with it explicitly -- `within_alone_mean`, `within_bound_mean`
+and `ctx_ratio` -- or the tier degenerates into a ranking of floppy proteins. Measured on proteins the test
+actively calls null, drawing one unbound chain against one bound chain gives a >= 2 A difference about a
+quarter of the time; ctx_ratio >= 1.5 cuts that to about 2 %. Rows are therefore sorted and sub-flagged on
+the ratio (`context_suggestive`), never on the raw difference, and every row carries `evidence=untested`
+as a machine-readable column so a consumer that loses the tier name still cannot mistake it for a result.
 """
 import os, sys, json, zlib, math, argparse, collections
 import numpy as np
@@ -40,6 +57,16 @@ HIT_RMSD = 2.0        # A RMSD; the minimum difference worth calling a distinct 
 FOLD_TM = 0.70        # TM below this, at high coverage, is a fold change rather than a motion
 HINGE_CORE = 0.50     # core fraction above this means a rigid piece moved; below, the core itself differs
 NPERM = 5000
+# ---- tier B*, where no p-value is attainable and the between/within comparison has to be explicit
+RATIO_SUGGESTIVE = 1.5  # between_mean / the larger within-label mean. Calibrated on proteins the test
+                        # actively calls null (p > 0.5): ~2 % of them exceed it, against ~66 % of tier B.
+CORE_MIN_REAL = 0.20    # below this the masked superposition found no rigid core, so the RMSD is not a
+                        # measurement of a motion -- it is a failed comparison wearing a number.
+RATIO_FLOOR = 0.25      # A. The smallest within-group spread ctx_ratio will divide by. Two depositions
+                        # CAN agree to 3e-6 A -- a redeposition of the same coordinates -- and without a
+                        # floor that protein (Q97EM8) sorted top of the tier at a ratio of 1.0e6. No pair
+                        # of independent models resolves a real difference below this, so a smaller
+                        # denominator is measuring deposition practice, not rigidity.
 
 
 def load(tag):
@@ -168,7 +195,64 @@ def permanova(D, lab, nperm=NPERM, rng=None, block=None):
     if not np.isfinite(F[0]):
         return np.nan, np.nan, na, nbd
     p = (1 + np.sum(F[1:] >= F[0])) / (1 + np.isfinite(F[1:]).sum())
+    if block is not None:
+        # The null is 5,000 RANDOM draws from the assignment space, not an enumeration of it, so the
+        # Monte-Carlo p fluctuates AROUND the exact floor instead of being bounded below by it: on the
+        # v2 run 344 of 2,759 tested proteins returned a p below their own floor, one as low as 0.52x.
+        # The exact permutation p is (#assignments at least as extreme)/(#assignments) and the observed
+        # assignment always counts itself, so it can never be smaller than 1/C -- 2/C for a balanced
+        # split, where an assignment and its complement give the same F. Clamping restores that and is
+        # conservative in the one direction that matters: it can only remove a hit, never create one.
+        nblk = len(uniq)
+        exact = math.comb(nblk, nb_alone)
+        p = max(p, (2.0 if 2 * nb_alone == nblk else 1.0) / exact)
     return float(F[0]), float(p), na, nbd
+
+
+def within_mean(D, m, ent):
+    """Mean distance among chains carrying one label, over pairs from DIFFERENT depositions only.
+
+    THE CONTROL A ROW WITH NO P-VALUE WOULD OTHERWISE LACK. A between-group mean on its own cannot tell a
+    protein whose shape tracks its partner from one that is simply mobile -- that separation is the entire
+    reason the selection is a PERMANOVA and not an RMSD ranking. When the test cannot run, the comparison
+    has to travel with the row explicitly instead, or tier B* silently becomes the floppy-protein list.
+
+    SAME-DEPOSITION PAIRS ARE EXCLUDED, and that is the whole correctness of this function. Two chains of
+    one entry share a specimen and a refinement, and symmetry- or NCS-constrained copies sit 0.0007 A
+    apart; using them as the yardstick puts a near-zero number in the denominator of ctx_ratio and
+    manufactures ratios in the thousands. The first run of this control ranked Q14626 top at 3,734 on
+    exactly that -- two bound chains from one deposition. It is the same mistake as permuting chains
+    rather than depositions, reappearing inside the control added to fix it. The between-group comparison
+    is across depositions by construction (the context label is constant within an entry), so the
+    yardstick it is measured against has to be across depositions too. A group with no two chains from
+    different entries has NO usable estimate, and says so with NaN rather than with a flattering number.
+    """
+    idx = np.where(m)[0]
+    if len(idx) < 2:
+        return np.nan
+    sub = D[np.ix_(idx, idx)]
+    e = np.asarray(ent)[idx]
+    iu = np.triu_indices(len(idx), 1)
+    v = sub[iu][(e[:, None] != e[None, :])[iu]]
+    return float(v.mean()) if len(v) else np.nan
+
+
+def bh_cutoff(p, alpha=0.05):
+    """The largest p-value this family of tests would call significant under Benjamini-Hochberg.
+
+    Needed because "can this protein ever be significant" has to be asked against the bar actually in use.
+    Tier B requires q <= 0.05 across thousands of tests, and the realised BH cutoff is far below the
+    nominal 0.05 -- so a protein whose p_floor is 0.04 is reported as "tested and failed" when in truth no
+    effect size could ever have got it into the tier. Comparing p_floor against this value instead of
+    against 0.05 fixes that, and the error only ever runs one way: a protein with p_floor above the cutoff
+    could not have been significant, so nothing that was genuinely tested gets excused by this.
+    """
+    v = np.sort(p[np.isfinite(p)])
+    if not len(v):
+        return np.nan
+    m = len(v)
+    k = np.nonzero(v <= alpha * np.arange(1, m + 1) / m)[0]
+    return float(v[k[-1]]) if len(k) else alpha / m
 
 
 def conformer_clusters(D, cut=SAME_CUT):
@@ -288,6 +372,16 @@ def analyse(ch, pr, nperm=NPERM, seed=0):
         # a non-significant p here often means "too few depositions", not "no effect". Carried as a column
         # so that distinction is visible in the table instead of inferred.
         n_block_assign = math.comb(e_alone + e_bound, e_alone) if (e_alone and e_bound) else 0
+        # The smallest p this protein could ever return. An assignment and its complement give the same F
+        # (the statistic is symmetric in the two groups), so a BALANCED split's floor is 2/C, not 1/C.
+        p_floor = ((2.0 if e_alone == e_bound else 1.0) / n_block_assign) if n_block_assign else np.nan
+        # Depositions are not the only constraint. PERMANOVA needs >= 2 CHAINS per group, so a protein with
+        # a single unbound chain has NO attainable p however many depositions back the other side. Leaving
+        # p_floor set from the deposition count there would mark such a row "testable" and plot it on the
+        # resolvable side of the power figure while it is in fact untestable. `why_untested` keeps the two
+        # reasons apart.
+        if na < 2 or nb < 2:
+            p_floor = np.nan
         # the same test with method as the label: if this is as strong as the context test, the context
         # result is not about partners. Method varies within a deposition, so this one permutes chains.
         ml = method_label(sub["expt"].values)
@@ -306,12 +400,15 @@ def analyse(ch, pr, nperm=NPERM, seed=0):
         rows.append(dict(
             accession=acc, n_chains=len(idx), n_alone=na, n_bound=nb,
             n_entries_alone=e_alone, n_entries_bound=e_bound, n_block_assign=n_block_assign,
+            p_floor=p_floor,
             n_entries=sub["pdb"].nunique(), n_studies=sub["pubmed"].nunique(),
             max_rmsd=float(D[iu].max()), med_rmsd=float(np.median(D[iu])), min_tm=float(T[iu].min()),
             min_core_frac=float(CF[iu].min()),
             alone_max=float(D[np.ix_(lab == "alone", lab == "alone")].max()) if na >= 2 else np.nan,
             bound_max=float(D[np.ix_(lab == "bound", lab == "bound")].max()) if nb >= 2 else np.nan,
             between_mean=float(D[np.ix_(lab == "alone", lab == "bound")].mean()) if na and nb else np.nan,
+            within_alone_mean=within_mean(D, lab == "alone", ent),
+            within_bound_mean=within_mean(D, lab == "bound", ent),
             F=F, p=p, F_method=Fm, p_method=pm,
             frac_em_bound=frac_em_bound, frac_em_alone=frac_em_alone,
             n_conformers=int(len(np.unique(cl))),
@@ -337,9 +434,75 @@ def tier(S):
          (S["n_bound"] >= 2) & (S["n_repl_conformers"] >= 2) &
          (S["n_entries_alone"] >= 2) & (S["n_entries_bound"] >= 2)).fillna(False)
     C = ((S["min_tm"] <= FOLD_TM) & (S["n_multi_conformers"] >= 2)).fillna(False)
+    # Tier B* -- a large alone-vs-bound difference in a protein the test could never have resolved.
+    # These are NOT proteins that were tested and failed. With e depositions alone and b bound there are
+    # only C(e+b, e) distinct entry-level label assignments, so the smallest p the test can return is
+    # p_floor; when p_floor > 0.05 no conformational difference, however large, can come out significant.
+    # One apo deposition and one holo deposition 20 A apart sit at p = 1.0 by construction. Dropping those
+    # silently would hide exactly the examples a reader most wants to see, so they are KEPT AND MARKED.
+    #
+    # What the mark does NOT claim is causation. A single apo from one lab and a single holo from another
+    # differ in construct, crystal form, temperature, resolution and method as well as in partner, and
+    # nothing in this dataset separates those. `n_studies`, `n_entries_alone`, `n_entries_bound` and
+    # `p_floor` travel with every such row so the reader can see precisely how thin the evidence is.
+    # Testability is judged against the bar actually in use (BH over this whole family), not against a
+    # nominal 0.05. Against 0.05 the pipeline called ~640 proteins "tested and failed" that could never
+    # have reached q <= 0.05 at any effect size.
+    cut = bh_cutoff(S["p"].values)
+    # "Testable" must mean "could this row ever have ENTERED TIER B", not "did a p-value come back".
+    # Tier B also demands two depositions on each side, so a protein with one unbound deposition against
+    # twenty-seven bound ones has a usable p_floor, is barred from B by the deposition rule, and -- if
+    # testability ignored that rule -- would be barred from B* by ~testable too, and vanish unmarked.
+    # That is precisely the outcome this tier exists to prevent; P74903 (1 vs 27 depositions, 18.1 A) is
+    # the largest single-apo difference in the catalogue and was being dropped silently.
+    testable = ((S["p_floor"] <= cut) & S["p"].notna()
+                & (S["n_entries_alone"] >= 2) & (S["n_entries_bound"] >= 2)).fillna(False)
+    S["bh_cutoff"] = cut
+    S["context_testable"] = testable
+    both = (S["n_alone"] >= 1) & (S["n_bound"] >= 1)
+    S["why_untested"] = np.where(
+        testable, "tested",
+        np.where(~both, "one_group_only",
+                 np.where((S["n_alone"] < 2) | (S["n_bound"] < 2), "too_few_chains",
+                          "too_few_depositions")))
+    # How far above its own floor the observed labelling sat. 1.0 means the true labelling gave the highest
+    # pseudo-F of EVERY achievable labelling -- the strongest statement the design can make about a protein
+    # it cannot formally resolve. Values above ~2 mean the observed labelling sits in the worse half, which
+    # is evidence AGAINST a context effect even with no significance available.
+    S["p_over_floor"] = S["p"] / S["p_floor"]
+    # between / within. Tier B earns its name from this ratio via the PERMANOVA; an untested row has to
+    # carry it explicitly or the tier degenerates into a list of mobile proteins.
+    # floored, so a protein deposited twice with identical coordinates cannot divide its way to the top
+    wmax = S[["within_alone_mean", "within_bound_mean"]].max(axis=1, skipna=True)
+    S["ctx_ratio"] = S["between_mean"] / wmax.clip(lower=RATIO_FLOOR)
+    # "no control" means no usable estimate on EITHER side -- which is now a question about depositions,
+    # not chain counts: five bound chains from one entry give five chains and still no yardstick.
+    S["no_within_control"] = S[["within_alone_mean", "within_bound_mean"]].isna().all(axis=1)
+
+    # `& ~B` is redundant TODAY -- the clamp guarantees p >= p_floor, so q<=0.05 implies p_floor <= cut
+    # implies testable -- but it is the only thing standing between a future change to the clamp or to
+    # bh_cutoff and cf05 emitting the SAME pair twice, once as `context` and once as `context_untested`,
+    # with identical name/other and no error anywhere. It costs nothing; the assert says so out loud.
+    Bs = (both & (S["between_mean"] >= HIT_RMSD) & ~testable & ~B).fillna(False)
+    assert not (B & Bs).any(), "a protein is in both tier B and tier B*; the two must be disjoint"
+    # Of the untested rows, the ones a reader should look at first: the context spread clearly exceeds the
+    # spread within either label, the superposition found a real rigid core, and the underpowered test (if
+    # it ran at all) put the true labelling at its own floor. RATIO_SUGGESTIVE is calibrated, not guessed:
+    # on proteins the test actively calls null it is exceeded about 2 % of the time.
     S["tierA_isolation"] = A
     S["tierB_context"] = B
+    S["tierBstar_untested"] = Bs
+    S["context_suggestive"] = (Bs & (S["ctx_ratio"] >= RATIO_SUGGESTIVE)
+                               & (S["min_core_frac"] >= CORE_MIN_REAL)
+                               & ((S["p_over_floor"] <= 1.01) | S["p"].isna())).fillna(False)
     S["tierC_foldswitch"] = C
+    # One machine-readable word, so a consumer that loses the tier name still cannot mistake these rows
+    # for evidence. A tier string can be renamed or grepped wrong; this column is the filter that matters.
+    # Same vocabulary as cf05's column of the same name. They diverged once -- cf04 wrote "" where cf05
+    # wrote "threshold" -- so a consumer filtering `evidence == "threshold"` against the catalogue got
+    # zero rows and no error. The whole point of this column is to survive a lost tier name; two
+    # vocabularies defeat that.
+    S["evidence"] = np.where(B, "tested", np.where(Bs, "untested", np.where(A | C, "threshold", "")))
     # Does the partner explain more than the microscope? Reported, not imposed -- a protein can genuinely
     # be both (its bound forms really are the EM ones), so this is a flag for reading the row, not a gate.
     S["context_beats_method"] = (S["F"] > S["F_method"].fillna(0)).fillna(False)
@@ -396,8 +559,26 @@ def main():
     print(f"accessions analysed {len(S)}; context test run on {tested} "
           f"(needs >=2 chains in BOTH groups); p<=0.05 {int((S['p']<=0.05).sum())} "
           f"vs {0.05*tested:.0f} expected by chance; q<=0.05 {int((S['q']<=0.05).sum())}")
-    for t in ("tierA_isolation", "tierB_context", "tierC_foldswitch"):
+    cut = float(S["bh_cutoff"].iloc[0]) if len(S) else float("nan")
+    print(f"  BH cutoff for q<=0.05 over this family: p<={cut:.2g} (NOT 0.05); "
+          f"context-TESTABLE against it: {int(S['context_testable'].sum())}")
+    print(f"  reason not tested: "
+          f"{S['why_untested'].value_counts().reindex(['tested','too_few_depositions','too_few_chains','one_group_only']).fillna(0).astype(int).to_dict()}")
+    for t in ("tierA_isolation", "tierB_context", "tierBstar_untested", "tierC_foldswitch"):
         print(f"  {t}: {int(S[t].sum())}")
+    Bs = S[S["tierBstar_untested"]]
+    if len(Bs):
+        print(f"  tier B* ({len(Bs)}): median between_mean {Bs['between_mean'].median():.2f} A, "
+              f"{int((Bs['between_mean'] >= 5).sum())} at >=5 A; "
+              f"{int(((Bs['n_entries_alone'] == 1) | (Bs['n_entries_bound'] == 1)).sum())} rest on a single "
+              f"deposition on one side; {int((Bs['n_studies'] < 2).sum())} on a single study")
+        print(f"    within-group control: {int(Bs['no_within_control'].sum())} have none at all; "
+              f"of the rest, {int((Bs['ctx_ratio'] < 1).sum())} have a within-label spread AS LARGE as the "
+              f"context effect they claim (ctx_ratio < 1)")
+        print(f"    context_suggestive (ctx_ratio>={RATIO_SUGGESTIVE}, real core, p at its own floor): "
+              f"{int(S['context_suggestive'].sum())}")
+        print(f"    no rigid core (min_core_frac<{CORE_MIN_REAL}): {int((Bs['min_core_frac'] < CORE_MIN_REAL).sum())} "
+              f"-- RMSD there is a failed comparison, not a motion")
     B = S[S["tierB_context"]]
     print(f"  of the {len(B)} context hits, {int(B['context_beats_method'].sum())} have F(context) > "
           f"F(method); median EM fraction bound {B['frac_em_bound'].median():.2f} vs "
@@ -415,8 +596,12 @@ def main():
             "n_tested": g["p"].apply(lambda x: int(np.isfinite(x).sum())),
             "tierA_isolation": g["tierA_isolation"].sum(),
             "tierB_context": g["tierB_context"].sum(),
+            "tierBstar_untested": g["tierBstar_untested"].sum(),
             "tierC_foldswitch": g["tierC_foldswitch"].sum(),
         })
+        # any_tier deliberately EXCLUDES tier B*: those rows carry a measured difference but no test, and
+        # folding them into the headline count would let untested rows inflate a number readers take as
+        # evidence. They are reported as their own column, right beside it.
         P["any_tier"] = g.apply(
             lambda d: int((d["tierA_isolation"] | d["tierB_context"] | d["tierC_foldswitch"]).sum()),
             include_groups=False)
@@ -433,6 +618,14 @@ def main():
             "frac_em_bound", "frac_em_alone", "n_conformers", "n_repl_conformers"]
     print()
     print(S[S["tierB_context"]].head(25)[cols].to_string(index=False))
+    scols = ["accession", "organism", "n_alone", "n_bound", "n_entries_alone", "n_entries_bound",
+             "p_floor", "why_untested", "between_mean", "within_alone_mean", "within_bound_mean",
+             "ctx_ratio", "min_core_frac", "n_studies"]
+    # Sorted on ctx_ratio, NOT on raw difference. Sorting a tier with no test on effect size alone puts
+    # the most mobile proteins at the top and invites them to be read as the strongest results.
+    print(f"\ntier B* (large alone-vs-bound difference, no test attainable) -- top 25 of "
+          f"{int(S['tierBstar_untested'].sum())} by between/within ratio:")
+    print(S[S["tierBstar_untested"]].nlargest(25, "ctx_ratio")[scols].to_string(index=False))
 
 
 if __name__ == "__main__":

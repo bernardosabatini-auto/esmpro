@@ -12,6 +12,13 @@ conformation when bound to a partner? The second question has no catalogue. CoDN
 diversity and the Saldaño apo/holo set records ligand-induced change, but neither annotates what else was in
 the assembly, so "does this protein's shape depend on who it is bound to" cannot be asked of either.
 
+Two answers are reported separately throughout, and the distinction is the most important thing in this
+document. **60 proteins** have a conformational difference that a permutation test attributes to their
+partner. A further **1,344** have a large unbound-vs-bound difference that *no* test could resolve,
+because with one or two depositions on a side there are too few distinct label assignments for any effect
+size to reach significance. Those are kept and marked rather than dropped, since a censored test is not a
+null result — but they are never counted as evidence.
+
 This also replaces `data/ensembles/` — the apo/holo and fold-switch splits behind every number in
 `reports/generative_benchmarks.md` — deleted on 2026-11-20 with the rest of the ESM-ProteinAE data. A
 benchmark set is a few hundred KB of CSV and outlives any model.
@@ -47,17 +54,38 @@ the null built by permuting the context labels. This is the right test for one s
 that is simply floppy has a large matrix *and* a large within-group term, so it does not score. Ranking on
 RMSD would return a list of flexible proteins and nothing else (Figure 1).
 
-**The permutation is over depositions, not chains.** Chains from one PDB entry are not independent
-observations — a GroEL assembly contributes fourteen near-identical copies — and the context label is
-constant within an entry, so permuting chains would treat fourteen copies as fourteen pieces of evidence.
-Labels are permuted at the entry level, which is the unit that was actually sampled. A protein must also
-have at least two depositions on each side to enter the context tier.
+**The permutation is over depositions, not chains.** The reason is *not* that an entry's chains are
+copies of each other. Measured over all 286,261 same-deposition pairs, the median difference between two
+chains of one entry is 0.29 Å, but **6.6 % exceed 2 Å and 1.4 % have TM < 0.70** — and the spread is
+larger in complexes (9.4 % of `hetero` pairs above 2 Å, against 4.6 % of `homo`). GroEL shows both
+extremes: two chains of `9wid` differ by **3.80 Å** (the two rings are in different states) while two
+chains of `8bl2` are identical to 0.00 Å (symmetry-constrained copies).
 
-This costs resolution, and the catalogue says so per row. With *E* depositions split *e* / *E−e*, there are
-only `C(E, e)` distinct label assignments, so p cannot fall below about `1/C(E, e)` however large the
-conformational difference is. The `n_block_assign` column carries that number. **1,777 of the 2,759 tested
-proteins have fewer than 40 assignments**, so for those a non-significant result means "too few
-depositions", not "no effect". Among the proteins that do reach the tier, the median is 9,531.
+The reason is that **the label is constant within the entry**. Both of those `9wid` chains are tagged
+`hetero` whether they are the switched ring or the unswitched one, so permuting chains adds *n* without
+adding a single independent realisation of the variable under test, and the null distribution comes out
+far too narrow. Labels are permuted at the entry level, the unit that was actually sampled, and a protein
+must have at least two depositions on each side to enter the context tier.
+
+*A mis-specification this exposes, carried as a limitation rather than fixed:* the context label is a
+property of the **assembly**, not of the chain. In a GroES-bound GroEL deposition, seven subunits are in
+the unswitched state and are still labelled "bound". That inflates the within-group term and makes the
+test **conservative for exactly the allosteric machines it should be best at**. GroEL clears the bar
+anyway (q = 0.038); others in that class may not. The fix is a per-chain label from actual inter-chain
+contacts, which requires re-running the structure-reading stage.
+
+This costs resolution, and the catalogue says so per row. With *E* depositions split *e* / *E−e* there are
+only `C(E, e)` distinct label assignments, so p cannot fall below `p_floor` — `1/C(E, e)`, or `2/C(E, e)`
+for a balanced split, where an assignment and its complement give the same pseudo-F. Because the tier
+requires q ≤ 0.05 across the whole family, the bar that matters is the **realised BH cutoff of p ≤ 0.0038,
+not 0.05**. Against that, **only 593 of the 2,759 proteins that returned a p-value could ever have reached
+the tier**: 2,166 have too few depositions and 2,246 too few chains. For all of those, "not significant"
+means the test could not run.
+
+Two consequences are handled explicitly. The null is 5,000 random draws rather than an enumeration of the
+assignment space, so a Monte-Carlo p can land *below* the exact floor — it did for 344 of the 2,759 — and
+p is therefore clamped to the floor, which can only ever remove a hit. And the proteins the test cannot
+resolve are not discarded: they become tier B\* (§5c).
 
 ## 2b. Every species, and no comparison between any two of them
 
@@ -125,32 +153,34 @@ than of the geometry:
 | tier | what it is | accessions |
 |:--|:--|--:|
 | A — isolation | ≥ 2 Å between two *unbound* structures, each conformer in ≥ 2 entries | 1,978 |
-| B — context | conformation tracks the partner (FDR q ≤ 0.05 on the deposition permutation, ≥ 2 Å, both conformers replicated, ≥ 2 depositions per side) | 64 |
+| B — context | conformation tracks the partner (FDR q ≤ 0.05 on the deposition permutation, ≥ 2 Å, both conformers replicated, ≥ 2 depositions per side) | 60 |
 | C — fold switch | TM ≤ 0.70 between two conformers | 795 |
+| B\* — context, untested | ≥ 2 Å unbound-vs-bound in a protein the test cannot resolve (§5c) | *1,344* |
 
-**2,546 accessions are in at least one tier.** The context test ran on the 2,759 accessions with at least
-two chains in both groups; 574 reach p ≤ 0.05 against 138 expected by chance, and 217 survive
-Benjamini–Hochberg. Tier B adds effect-size, replication and deposition requirements, which reduces it to 64.
+**2,544 accessions are in at least one scored tier**, with a further 1,344 carrying an untested tier-B\*
+difference. The context test ran on the 2,759 accessions with at least two chains in both groups; 574
+reach p ≤ 0.05 against 138 expected by chance, and 212 survive Benjamini–Hochberg. Tier B adds
+effect-size, replication and deposition requirements, which reduces it to 60.
 
 Benjamini–Hochberg is applied **globally**, across all species at once, because the catalogue is one
 experiment. Re-running it within each species would shrink the family size and buy back significance.
 
-**"64 of 2,759" is not a prevalence.** 1,777 of those 2,759 cannot reach the threshold at any effect size
-for want of depositions (§2a). The interpretable denominator is the subset with enough depositions to
-resolve an effect, not the number tested.
+**"60 of 2,759" is not a prevalence.** Only 593 of those 2,759 could have reached the bar at any effect
+size (§2a). The interpretable denominator is that 593, not the number tested.
 
 ## 5a. The same question, asked separately in each species
 
-| species | analysed | tested | isolation | context | fold switch | ≥ 1 tier |
-|:--|--:|--:|--:|--:|--:|--:|
-| *Homo sapiens* | 6,174 | 923 | 652 | 30 | 261 | **837** |
-| *Escherichia coli* K12 | 1,600 | 240 | 165 | 7 | 74 | 212 |
-| *Saccharomyces cerevisiae* | 1,599 | 114 | 43 | 5 | 99 | 136 |
-| *Mus musculus* | 1,369 | 117 | 57 | 2 | 19 | 67 |
-| *Mycobacterium tuberculosis* | 622 | 46 | 53 | 2 | 8 | 59 |
-| *Pseudomonas aeruginosa* | 623 | 48 | 37 | 1 | 11 | 43 |
+| species | analysed | tested | isolation | context | fold switch | ≥ 1 scored tier | *(B\*)* |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| *Homo sapiens* | 6,174 | 923 | 652 | 28 | 261 | **836** | *377* |
+| *Escherichia coli* K12 | 1,600 | 240 | 165 | 7 | 74 | 212 | *107* |
+| *Saccharomyces cerevisiae* | 1,599 | 114 | 43 | 5 | 99 | 136 | *91* |
+| *Mus musculus* | 1,369 | 117 | 57 | 1 | 19 | 66 | *54* |
+| *Mycobacterium tuberculosis* | 622 | 46 | 53 | 2 | 8 | 59 | *19* |
+| *Pseudomonas aeruginosa* | 623 | 48 | 37 | 0 | 11 | 43 | *29* |
 
-**525 of 4,227 organisms have at least one hit.** The tail is thin and should be read as such: 2,460
+**525 of 4,227 organisms have at least one scored hit** and 333 have at least one tier-B\* row. The tail
+is thin and should be read as such: 2,460
 organisms have only a single analysable protein, so for most species this answers nothing. Counts outside
 the top handful of organisms are a ranking of deposition depth, not of biology, and no comparative claim
 between species is supported.
@@ -161,8 +191,8 @@ Nothing in the pipeline is told what any of these proteins are.
 
 | accession | protein | organism | alone (dep.) | bound (dep.) | max RMSD (Å) | min TM | F | q |
 |:--|:--|:--|--:|--:|--:|--:|--:|--:|
-| P74102 | orange carotenoid protein | *Synechocystis* | 24 (16) | 7 (3) | 20.29 | 0.461 | 2625 | 0.027 |
-| P00514 | PKA RIα regulatory subunit | bovine | 7 (6) | 7 (5) | 15.65 | 0.410 | 1010 | 0.025 |
+| P74102 | orange carotenoid protein | *Synechocystis* | 24 (16) | 7 (3) | 20.29 | 0.461 | 2625 | 0.028 |
+| P00514 | PKA RIα regulatory subunit | bovine | 7 (6) | 7 (5) | 15.65 | 0.410 | 1010 | 0.037 |
 | P0A7G6 | RecA | *E. coli* | 14 (9) | 12 (7) | 7.03 | 0.832 | 877 | 0.016 |
 | P07700 | β1-adrenergic receptor | turkey | 9 (9) | 6 (6) | 3.01 | 0.892 | 498 | 0.020 |
 | P10809 | HSPD1 (HSP60) | human | 18 (11) | 18 (13) | 12.19 | 0.630 | 418 | 0.008 |
@@ -172,13 +202,49 @@ Nothing in the pipeline is told what any of these proteins are.
 | Q12046 | CWC2 splicing factor | yeast | 3 (3) | 14 (14) | 6.22 | 0.807 | 121 | 0.038 |
 | P62826 | RAN | human | 4 (4) | 32 (32) | 14.48 | 0.751 | 104 | 0.008 |
 | Q99ZW2 | Cas9 | *S. pyogenes* | 4 (4) | 29 (29) | 32.22 | 0.427 | 90 | 0.008 |
-| P42574 | caspase-3 | human | 15 (15) | 6 (3) | 5.92 | 0.880 | 90 | 0.025 |
+| P42574 | caspase-3 | human | 15 (15) | 6 (3) | 5.92 | 0.880 | 90 | 0.027 |
 | P24941 | CDK2 | human | 20 (20) | 20 (20) | 7.95 | 0.805 | 88 | 0.008 |
 
 These are textbook partner-induced changes recovered without prior knowledge: the orange carotenoid protein
 photoswitch, RecA free against the filament, M.HhaI free against DNA-bound, Cas9 apo against the
 RNA/DNA-bound conformation, PKA RIα against the catalytic subunit, RAN and SOS1 against their partners,
 CDK2 against cyclin, β1AR inactive against the G-protein complex.
+
+## 5c. Tier B\* — kept and marked, because a censored test is not a null result
+
+One apo structure and one holo structure can differ enormously and still return p = 1.0, because with one
+deposition on each side there are only two possible label assignments and both give the same statistic.
+That is a statement about resolution, not about the protein. **1,344 accessions** have a ≥ 2 Å mean
+unbound-vs-bound difference that no test could resolve at any effect size; **1,075 of them are in no
+scored tier**, so they would otherwise be absent from the results entirely. They are kept, marked
+`evidence = untested`, excluded from the headline count and from `conf_*_all.csv`, and shipped in their
+own file. Most of them *do* carry a p-value — it simply cannot fall low enough — so a blank `p` is not
+the mark.
+
+**What this tier lacks, and what replaces it.** Tier B earns its name from the between/within
+decomposition: a merely mobile protein has a large between-group term *and* a large within-group term.
+An untested row has no test, so the comparison travels with it explicitly. This matters quantitatively —
+on proteins the test actively calls null, drawing one unbound chain against one bound chain gives a ≥ 2 Å
+difference about a quarter of the time, so effect size alone would make this tier substantially a list of
+floppy proteins. The `ctx_ratio` column is the guard:
+
+| | of 1,344 |
+|:--|--:|
+| `ctx_ratio` < 1 — within-label spread as large as the claimed effect | 305 |
+| `no_within_control` — no two chains from different depositions on either side | 310 |
+| `min_core_frac` < 0.2 — no rigid core, so the RMSD is a failed comparison | 33 |
+| **`context_suggestive`** — ratio ≥ 1.5, real core, underpowered test at its own floor | **376** |
+
+The 1.5 threshold is calibrated rather than chosen: on proteins the test calls null it is exceeded about
+2 % of the time. The within-group means count **only pairs from different depositions**, and the
+denominator is floored at 0.25 Å — without either, NCS-constrained copies 0.0007 Å apart and redeposited
+identical coordinates produced ratios in the thousands, which would have ranked this tier by deposition
+practice rather than by rigidity.
+
+What the tier does **not** claim is causation. A single apo from one lab and a single holo from another
+differ in construct, crystal form, temperature, resolution and method as well as in partner. 982 of the
+1,344 rest on a single deposition on one side and 429 on a single study, so each row ships with
+`same_study`, `len_gap`, `res_A`/`res_B`, `expt_A`/`expt_B`, `frac_em_*` and `p_method` beside it.
 
 # 6. The cryo-EM confound
 
@@ -187,14 +253,16 @@ chains.** So "bound" is close to "imaged by cryo-EM at 3–4 Å", and cryo-EM mo
 structures for reasons that have nothing to do with a partner. Two controls, both reported per protein
 (Figure 2):
 
-- The **same permutation test with method as the label**. 44 of the 64 context hits have F(context) >
+- The **same permutation test with method as the label**. 42 of the 60 context hits have F(context) >
   F(method). The median cryo-EM fraction among their bound chains is **0.70**, against 0.00 among their
   unbound chains, so the confound is substantial in this list.
 - The analysis **re-run on X-ray chains only**, keeping 350,418 of 734,093 chains and 1.73 M of 4.15 M
-  pairs. **23 of 64 survive**; of the 41 lost, **26 become untestable** because their only bound structures
-  are cryo-EM and **15 are tested and fail**.
+  pairs. **22 of 60 survive**; of the 38 lost, **26 become untestable** because their only bound structures
+  are cryo-EM, **8 are tested and fail**, and 4 leave the table altogether. The X-ray run is its own family
+  of tests with its own BH cutoff (p ≤ 0.0032 against p ≤ 0.0038), so testability is not directly
+  comparable between the run and its control.
 
-A quarter of the context tier is refuted when cryo-EM is removed, and for another 41 % the question cannot
+An eighth of the context tier is refuted when cryo-EM is removed, and for another 43 % the question cannot
 be answered without trusting EM models against crystal structures. GPCRs are the clearest case — active
 states exist almost only as cryo-EM complexes with G proteins. The turkey β1-adrenergic receptor reaches
 this list precisely because it is one of the few receptors with inactive-state *crystal* structures.
@@ -212,8 +280,18 @@ Re-running both comparisons against the full, mostly non-human sets is now possi
 
 # 8. Limitations
 
-- **Deposition depth governs what is testable.** 1,777 of 2,759 tested proteins cannot reach significance
-  at any effect size. A protein absent from tier B is usually under-deposited, not conformationally rigid.
+- **Deposition depth governs what is testable.** Only 593 of the 2,759 proteins that returned a p-value
+  could have reached the bar at any effect size. A protein absent from tier B is usually under-deposited,
+  not conformationally rigid — which is what tier B\* exists to make visible rather than silent.
+- **The context label is a property of the assembly, not of the chain.** A subunit that does not touch the
+  partner is still labelled `hetero`, which inflates the within-group term and makes the test conservative
+  for asymmetric allosteric machines — GroEL's trans ring being the clean example (§2a). A per-chain label
+  from inter-chain contacts is the fix and has not been run.
+- **The permutation null is sampled, not enumerated.** 5,000 random draws, so a p can land below its own
+  exact floor; it is clamped, which removes the error below the floor but not the noise above it. Exact
+  enumeration is affordable for the 2,450 proteins whose assignment space is smaller than 5,000 and would
+  remove both. Four proteins (Q07011, P13864, Q96AP0, P52002) left tier B when the clamp was added: each
+  had reported p = 0.0038 against an exact floor of 0.0048.
 - **Crystal packing cannot be excluded from coordinates.** The defence is requiring a conformer in two
   independent studies, imposed on tier B. RCSB assembly files carry no `_symmetry` record, so space group —
   the textbook check — is unavailable and provenance stands in for crystal form.
@@ -248,18 +326,24 @@ Re-running both comparisons against the full, mostly non-human sets is now possi
 `gate22_build_ensembles.py` already reads (`name`, `other`, `seqres`), with context and species annotation
 as extra columns it ignores.
 
-| benchmark | targets | isolation | fold switch | context |
-|:--|--:|--:|--:|--:|
-| all species | **1,493** | 1,008 | 451 | 34 |
-| human only (`conf_benchmark_*`) | 453 | 290 | 148 | 15 |
+| benchmark | scored targets | isolation | fold switch | context | *+ untested (B\*)* |
+|:--|--:|--:|--:|--:|--:|
+| all species | **1,492** | 1,008 | 452 | 32 | *669* |
+| human only (`conf_benchmark_*`) | 452 | 291 | 148 | 13 | *170* |
 
-Species of the all-species targets: 419 human, 162 *E. coli*, 81 yeast, 40 *M. tuberculosis*, 27 mouse. The
-human set is built with the species filter applied *before* clustering, because a human target can otherwise
-lose its cluster to a homologue from another organism — the human rows of the all-species file are not the
-same set.
+`conf_*_all.csv` holds the scored tiers only. The untested rows ship as `conf_*_context_untested.csv` and
+in `conf_*_all_with_untested.csv`, and every row of every file carries an `evidence` column
+(`tested` / `threshold` / `untested`) so the distinction survives a lost filename. Clustering is applied
+**per tier**: mmseqs is a set cover over whatever it is handed, so clustering tiers together made one
+tier's membership depend on which others existed.
 
-**The 512-residue limit is the binding constraint, and it is not biology.** Of the 2,546 accessions in at
-least one tier, 1,822 rows survive the 32–512 residue window; that bound came from a decoder that has since
+Species of the all-species targets: 583 human, 215 *E. coli*, 120 yeast, 50 *M. tuberculosis*, 49 mouse.
+The human set is built with the species filter applied *before* clustering, because a human target can
+otherwise lose its cluster to a homologue from another organism — the human rows of the all-species file
+are not the same set.
+
+**The 512-residue limit is the binding constraint, and it is not biology.** Of the 3,888 accessions in at
+least one tier, 2,565 rows survive the 32–512 residue window; that bound came from a decoder that has since
 been deleted. The full catalogue (`accessions_allspecies.tsv.gz`, every protein tested, not only the hits)
 is the primary product; the benchmark CSVs are a length-limited, de-duplicated sample of it.
 
@@ -280,3 +364,5 @@ cf_fetch 181921 (no GPU, 86 GB), cf07 209545 (no GPU), cf03 287694 (1 RTX), repr
 ![Hinge or refold. A large RMSD with a large rigid core is two rigid pieces moving; a large RMSD with no core is a different structure. TM-score colours the same distinction.](../../conformations/figures/f3_hinge_vs_refold_allspecies.png)
 
 ![Where the 2 Å threshold cuts the distribution of all pairwise differences between two structures of the same protein. Every pair is two structures of one UniProt accession, so of one species.](../../conformations/figures/f4_rmsd_distribution_allspecies.png)
+
+![Effect size against what the test could ever resolve. The x axis is the smallest p-value each protein could return given how many depositions back each group; the dashed line is this family's realised Benjamini–Hochberg cutoff. Right of it, no conformational difference can reach significance however large it is — so the points high on that side are large measured changes with no test behind them. Keeping them, marked, is what tier B\* is.](../../conformations/figures/f5_power_vs_effect_allspecies.png)
