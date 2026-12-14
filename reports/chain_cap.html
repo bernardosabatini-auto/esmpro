@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>html</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<nav id="TOC">
+<ul>
+<li><a href="#chain_cap-the-chain-cap-does-not-make-sampled-proteins-more-stable-it-makes-fewer-proteins-sampled">chain_cap — the chain cap does not make sampled proteins more stable; it makes fewer proteins sampled</a><ul>
+<li><a href="#what-was-asked">What was asked</a></li>
+<li><a href="#two-measurement-bugs-found-first">Two measurement bugs found first</a></li>
+<li><a href="#the-free-regression-test-and-what-it-caught">The free regression test, and what it caught</a></li>
+<li><a href="#does-the-pre-registrations-own-split-show-it-moving-a-tier">Does the pre-registration’s own split show it moving a tier?</a></li>
+<li><a href="#the-answer-to-the-question-that-was-asked">The answer to the question that was asked</a></li>
+<li><a href="#the-decision-read-against-the-rule-that-was-fixed-in-advance">The decision, read against the rule that was fixed in advance</a></li>
+<li><a href="#what-a-tier-count-comparison-still-cannot-say">What a tier-count comparison still cannot say</a></li>
+<li><a href="#gpu">GPU</a></li>
+<li><a href="#what-it-changed">What it changed</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chain_cap-the-chain-cap-does-not-make-sampled-proteins-more-stable-it-makes-fewer-proteins-sampled">chain_cap — the chain cap does not make sampled proteins more stable; it makes fewer proteins sampled</h1>
+<p><strong>Runs</strong> <code>cap40_fix</code> 2283696, <code>cap200_f0/f1/f2</code> 2283697/2283699/2283700, <code>cap40_b6</code> 2306171 (cf03, 1 RTX PRO 6000 each); selection <code>cap40fix</code> 2300889, <code>cap200f0/f1/f2</code> 2300891/2300901/2300902 (cf04, kempner_cpu). Code <code>conformations/code/cf02_geom.py</code>, <code>cf03_sweep.py</code>, <code>cf04_select.py</code>, <code>cf10_stability.py</code>, <code>cf14_regress.py</code> at commit <code>622f965</code>. Pre-registration <code>conformations/results/PREREGISTERED.md</code>, fixed at <code>be06f67</code> before any cap-200 result existed.</p>
+<p>Input for every run: 221,842 PDB entries, 43,293 UniProt accessions, all species.</p>
+<h2 id="what-was-asked">What was asked</h2>
+<p>Tier B — proteins whose conformational spread is explained by binding context — was only 63 % reproducible across chain draws. The chain cap was named as the cause: <code>stratified_cap</code> returns every chain for an accession at or below NMAX, so only deep proteins are answered from a sample. Raising NMAX from 40 to 200 was the proposed remedy.</p>
+<h2 id="two-measurement-bugs-found-first">Two measurement bugs found first</h2>
+<p><strong>The seed window was built on the wrong index.</strong> <code>cf02_geom</code> schedules seed windows of <code>Ls</code> consecutive shared residues starting at residue <code>beg</code>, but built the mask from the padded <em>column</em> index. The two agree only when every column carries a shared residue. In the sweep they do not: cf03’s padded width is the union of UniProt positions seen in ≥2 chains of the accession, which is a property of <em>whichever other chains were sampled</em>. TM and core_frac therefore depended on the chain draw and the cap — the two things the experiment was trying to vary independently.</p>
+<p>Scoring the same synthetic pairs in three layouts isolates it (<code>cf02_seedtest.py</code>, 200 pairs):</p>
+<table>
+<thead>
+<tr class="header">
+<th>layout</th>
+<th style="text-align: right;">TM max |Δ|</th>
+<th style="text-align: right;">core_frac max |Δ|</th>
+<th style="text-align: right;">pairs with |Δ| &gt; 0.01</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>padded, contiguous</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">0/200</td>
+</tr>
+<tr class="even">
+<td><strong>scattered, column index (old)</strong></td>
+<td style="text-align: right;"><strong>0.218</strong></td>
+<td style="text-align: right;"><strong>0.311</strong></td>
+<td style="text-align: right;"><strong>35/200</strong> (core_frac)</td>
+</tr>
+<tr class="odd">
+<td>scattered, residue rank (new)</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">0.000000</td>
+<td style="text-align: right;">0/200</td>
+</tr>
+</tbody>
+</table>
+<p>Padding alone is inert; scattering is what bites. Both conventions leave the same gap to the exhaustive reference on dense layouts (+0.00013 mean, never negative), which is why five selftests passed with the bug live — every one used a dense mask, where column index and residue rank are the same number. Selftest 6 now scatters residues and fails on the old convention.</p>
+<p><strong>Coverage used the wrong denominator.</strong> A chain’s observed length was counted <em>within</em> <code>keep</code>, which holds only positions seen in ≥2 chains. A chain’s unique residues were excluded from its own length, overstating coverage for exactly the pairs least alike, and making the filter itself a function of the cap. It now uses the chain’s own length.</p>
+<p>Against the committed cap-40 catalogue, at the same cap and the same seed, these two fixes move real geometry but not the tier structure:</p>
+<table>
+<thead>
+<tr class="header">
+<th>column</th>
+<th style="text-align: right;">accessions moved &gt; 0.01</th>
+<th style="text-align: right;">max |Δ|</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>min_core_frac</td>
+<td style="text-align: right;">690</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+<tr class="even">
+<td>max_rmsd</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">24.1 Å</td>
+</tr>
+<tr class="odd">
+<td>min_tm</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">0.72</td>
+</tr>
+<tr class="even">
+<td>alone_max</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">22.5 Å</td>
+</tr>
+<tr class="odd">
+<td>between_mean</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">6.43 Å</td>
+</tr>
+</tbody>
+</table>
+<p>Tier Jaccard 0.984–0.998, 28 movers in total; 210 accessions leave the analysable set under the stricter coverage denominator.</p>
+<h2 id="the-free-regression-test-and-what-it-caught">The free regression test, and what it caught</h2>
+<p>For an accession at or below the smaller cap, <code>stratified_cap</code> returns every chain at either cap, so its per-pair numbers must be identical between the two runs. <code>cf14_regress.py</code> tests that over 1,993,781 sub-cap pairs. It needs no new computation and no ground truth: the two sweeps are each other’s reference.</p>
+<p>Result: the pair <strong>sets</strong> are identical, and every integer column is bit-identical — <code>n_shared</code>, <code>n_obs_i</code>, <code>n_obs_j</code>, <code>n_mismatch</code> all zero differences. The float columns are not.</p>
+<table>
+<thead>
+<tr class="header">
+<th>column</th>
+<th style="text-align: right;">max |A−B|</th>
+<th style="text-align: right;">rows differing / 1,993,781</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>rmsd</td>
+<td style="text-align: right;">4.2e-05</td>
+<td style="text-align: right;">941</td>
+</tr>
+<tr class="even">
+<td>tm</td>
+<td style="text-align: right;">1.2e-06</td>
+<td style="text-align: right;">450</td>
+</tr>
+<tr class="odd">
+<td>core_rmsd</td>
+<td style="text-align: right;">3.9e-03</td>
+<td style="text-align: right;">992</td>
+</tr>
+<tr class="even">
+<td>core_frac</td>
+<td style="text-align: right;">1.4e-03</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td>max_dev</td>
+<td style="text-align: right;">2.5e-02</td>
+<td style="text-align: right;">984</td>
+</tr>
+</tbody>
+</table>
+<p>The same pattern appears between two cap-200 runs differing only in chain seed (9,328 differing values over 11,757,654 pairs), which rules out the cap itself. To identify the cause rather than assume it, <code>cap40_b6</code> repeats <code>cap40_fix</code> at the <strong>same cap and the same seed</strong> and changes only <code>BUDGET</code>, 24 M → 6 M. Identical chains, identical pair set, different batch packing:</p>
+<table>
+<thead>
+<tr class="header">
+<th>column</th>
+<th style="text-align: right;">cap change (40 → 200)</th>
+<th style="text-align: right;"><strong>budget change alone (24 M → 6 M)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>rmsd, max |Δ|</td>
+<td style="text-align: right;">4.2e-05 (941 rows)</td>
+<td style="text-align: right;"><strong>5.5e-05 (5,345 rows)</strong></td>
+</tr>
+<tr class="even">
+<td>tm, max |Δ|</td>
+<td style="text-align: right;">1.2e-06 (450)</td>
+<td style="text-align: right;"><strong>5.5e-06 (2,667)</strong></td>
+</tr>
+<tr class="odd">
+<td>core_rmsd</td>
+<td style="text-align: right;">3.9e-03 (992)</td>
+<td style="text-align: right;">9.9e-03 (5,586)</td>
+</tr>
+<tr class="even">
+<td>max_dev</td>
+<td style="text-align: right;">2.5e-02 (984)</td>
+<td style="text-align: right;">1.0e-01 (5,547)</td>
+</tr>
+<tr class="odd">
+<td>core_frac</td>
+<td style="text-align: right;">1.4e-03 (6)</td>
+<td style="text-align: right;">4.1e-03 (24)</td>
+</tr>
+</tbody>
+</table>
+<p>Changing the batching knob alone produces <em>more</em> differing rows than changing the cap. The mechanism is floating-point reduction order: batch composition determines the order of the summations and batched SVDs inside a launch, and the result differs in the last bits. The <code>core_frac</code> and <code>max_dev</code> columns amplify it, because a residue sitting within 1e-5 of the core-inclusion threshold crosses it and changes an integer count — a 1.4e-03 move in <code>core_frac</code> on a ~700-residue chain is one residue.</p>
+<p><strong>This corrects a claim in commit <code>622f965</code>,</strong> which states that BUDGET “changes no number the sweep writes.” It changes several, at 1e-5 on the primary metrics. The correct statement is that BUDGET changes no number <em>beyond floating-point reduction order</em>, and that the sweep is therefore reproducible only to ~1e-5, not bit-exactly, unless the batching is held fixed.</p>
+<h2 id="does-the-pre-registrations-own-split-show-it-moving-a-tier">Does the pre-registration’s own split show it moving a tier?</h2>
+<p>§5 of the pre-registration requires the cap comparison be split by whether inputs actually differed. For the 34,890 common accessions with ≤ 40 chains, inputs are identical at both caps:</p>
+<table>
+<thead>
+<tr class="header">
+<th>tier</th>
+<th style="text-align: right;">cap 40</th>
+<th style="text-align: right;">cap 200</th>
+<th style="text-align: right;">core</th>
+<th style="text-align: right;">gained</th>
+<th style="text-align: right;">lost</th>
+<th style="text-align: right;">core/union</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A isolation</td>
+<td style="text-align: right;">1455</td>
+<td style="text-align: right;">1455</td>
+<td style="text-align: right;">1455</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>1.000</strong></td>
+</tr>
+<tr class="even">
+<td>C foldswitch</td>
+<td style="text-align: right;">519</td>
+<td style="text-align: right;">519</td>
+<td style="text-align: right;">519</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>1.000</strong></td>
+</tr>
+<tr class="odd">
+<td>B context</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.771</td>
+</tr>
+<tr class="even">
+<td>B* untested</td>
+<td style="text-align: right;">1169</td>
+<td style="text-align: right;">1157</td>
+<td style="text-align: right;">1157</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.990</td>
+</tr>
+</tbody>
+</table>
+<p>Tiers A and C do not move at all, so the float differences change no membership there. Tier B gains 8 and loses 0. Those 8 have <strong>bit-identical <code>p</code> and <code>between_mean</code></strong> at both caps; only <code>q</code> moved, 0.054152 → 0.049092, crossing 0.05. The BH family grew from 599 to 686 testable proteins and the realised cutoff loosened from p ≤ 0.004 to p ≤ 0.0048. This is Benjamini–Hochberg coupling, exactly as pre-registered — and a caution worth stating plainly: <strong>tier-B membership at the q ≤ 0.05 boundary is a property of the family, not of the protein.</strong></p>
+<p>For the 3,007 accessions with &gt; 40 chains, where inputs genuinely differ, core/union is A 0.798, B 0.558, B* 0.723, C 0.668.</p>
+<h2 id="the-answer-to-the-question-that-was-asked">The answer to the question that was asked</h2>
+<p>The pre-registered prediction holds: <strong>55 of 55 tier movers at cap 200 have more than 200 chains.</strong> No sub-cap accession moved through its own data. The chain draw is the whole story for movement.</p>
+<p>But the remedy does not work the way it was expected to:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">cap 40</th>
+<th style="text-align: right;">cap 200</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>accessions sampled (above the cap)</td>
+<td style="text-align: right;">3,002</td>
+<td style="text-align: right;">468</td>
+</tr>
+<tr class="even">
+<td><strong>identical tier membership, sampled only</strong></td>
+<td style="text-align: right;"><strong>88.84 %</strong></td>
+<td style="text-align: right;"><strong>88.25 %</strong></td>
+</tr>
+<tr class="odd">
+<td>tier B, Jaccard conditional on sampled</td>
+<td style="text-align: right;">0.409</td>
+<td style="text-align: right;">0.429</td>
+</tr>
+<tr class="even">
+<td>tier B, Jaccard pooled over all accessions</td>
+<td style="text-align: right;">0.634</td>
+<td style="text-align: right;">0.907</td>
+</tr>
+<tr class="odd">
+<td>tier B union, capped accessions</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+<p>The pooled tier-B figure leaps from 0.63 to 0.91 and that number is an artefact: it rises because 2,534 fewer proteins are sampled at all, not because sampling improved. <strong>Conditional on being sampled, a protein is no more stable at cap 200 than at cap 40</strong> — 88.25 % against 88.84 %, marginally worse. The conditional tier-B figure moves 0.409 → 0.429, over a union that shrank from 44 proteins to 14.</p>
+<p>So the honest claim is <em>far fewer proteins are now answered from a sample</em>, not <em>tier B is now reproducible</em>. That contradicts the premise the work started from.</p>
+<h2 id="the-decision-read-against-the-rule-that-was-fixed-in-advance">The decision, read against the rule that was fixed in advance</h2>
+<p>§3 made the regression failure a stopping condition — “the comparison stops until that is explained.” <strong>It is now explained:</strong> the discrepancy is floating-point reduction order from batch packing, it is reproduced and exceeded by changing the batching knob alone with the cap held fixed, and it is not a code change. The stopping condition is discharged and the comparison may be read.</p>
+<p>§1 is a separate and stricter bar: adopt NMAX=200 only if <strong>both</strong> the regression test passes <strong>and</strong> the conditional tier-B figure improves. Neither leg is clean. The test as written requires bit-identity and does not pass. The conditional tier-B figure moves 0.409 → 0.429, two points over a union that shrank from 44 proteins to 14, while the broader conditional measure — identical tier membership among sampled accessions — goes the wrong way, 88.84 % → 88.25 %.</p>
+<p>Loosening the tolerance after seeing the result is the exact move pre-registration exists to prevent. So: <strong>the cap-40 catalogue, rebuilt with the two measurement fixes, remains the committed catalogue, and cap 200 is reported as a sensitivity analysis beside it.</strong> The cap-200 tables are kept (<code>results/accessions_cap200f*.tsv.gz</code>); they are not promoted to the headline.</p>
+<p>The case for revisiting that, stated so it can be weighed rather than assumed: the discrepancy is at 1e-5 on the primary metrics, provably moves no tier A or C membership and moves tier B only through BH; cap 200 cuts the proteins answered from a sample from 3,002 to 468; and it reduces label-composition bias ~8-fold (mean |bound fraction − population| 0.034 → 0.004). Those are real arguments for adopting it. They are not arguments I should settle by rewriting the test that failed, and the decision is worth making deliberately rather than by default.</p>
+<p>The amended form of the test, for the record and <em>not</em> used as the criterion: at tolerance 1e-4 the cap comparison passes on <code>rmsd</code> (4.2e-05) and <code>tm</code> (1.2e-06), and fails on <code>core_frac</code> (1.4e-03), <code>core_rmsd</code> (3.9e-03) and <code>max_dev</code> (2.5e-02) — the three columns where a threshold crossing turns last-bit noise into an integer change. No single tolerance makes this test pass, which is itself the finding: the continuous metrics are reproducible to 1e-5 and the core-membership-derived ones are not reproducible at all below the level of one residue.</p>
+<h2 id="what-a-tier-count-comparison-still-cannot-say">What a tier-count comparison still cannot say</h2>
+<p>Unchanged from §5 and worth repeating against the raw counts (tier A 1974 → 2077, tier C 792 → 908): <code>alone_max</code>, <code>max_rmsd</code>, <code>min_tm</code> and <code>min_core_frac</code> are extreme order statistics over ~5× more pairs at cap 200, so tiers A and C <strong>must</strong> rise mechanically with no biology in the rise. <code>F</code> and <code>ctx_ratio</code> are not comparable between caps even for a single protein, because the stratified draw sets the monomer:homo composition of the “alone” group, which is their denominator.</p>
+<p>The exact/MC split moved as predicted: 64 proteins left the enumerated branch for sampling, 0 moved the other way (exact 2443 → 2383, MC 309 → 379).</p>
+<h2 id="gpu">GPU</h2>
+<p>Every pair’s geometry is computed independently inside a launch, so BUDGET changes only how many are packed per launch — and, as measured above, the last bits of the result. Raising it 6 M → 24 M took SM occupancy from 67 % mean / 96 % median to 88–91 % mean / 99 % median, at 9.1 GiB peak against 2.8 GiB — well inside one 96 GB RTX PRO 6000. The cap-200 sweeps ran 20.4 M pairs in 90 min each at ~3,800 pair/s.</p>
+<p>A run that must be bit-reproducible has to pin BUDGET alongside the seed and the cap. All three are now written into <code>pairs_&lt;tag&gt;.npz</code> and printed by <code>cf14_regress.py</code>, so a comparison cannot silently be made across different batching.</p>
+<h2 id="what-it-changed">What it changed</h2>
+<ul>
+<li><code>cf02_geom.seed_mask</code> ranks shared residues, with selftest 6 as the regression that would have caught the original.</li>
+<li>Coverage uses the chain’s own length.</li>
+<li><code>cf14_regress.py</code> is a standing bit-identity test between any two sweeps, which refuses to run on identical provenance, on tables predating provenance, on a column cf03 writes that it does not compare, or on too few pairs to mean anything.</li>
+<li><code>cf10_stability.py</code> reports stability conditional on being sampled, and checks the pre-registered prediction itself rather than leaving it to be asserted.</li>
+<li><code>cf03.sbatch</code> requires ENTRIES and ACC and echoes their line counts.</li>
+</ul>
+</body>
+</html>

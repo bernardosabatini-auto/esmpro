@@ -1,0 +1,56 @@
+tier	accession	draw0	draw1	draw2	p_mode	n_chains	n_entries	between_mean	p	q	n_chains_total
+tierA_isolation	A8EVM5	True	False	True		71	27				230
+tierA_isolation	O95696	False	True	False		189	189				318
+tierA_isolation	P00742	True	False	False	mc	88	88	0.6925112390890718	0.0037992401519696	0.0430061528677871	300
+tierA_isolation	P00760	True	False	True	mc	185	177	0.4664899969391964	0.0001999600079984	0.0054063576573755	632
+tierA_isolation	P02185	False	True	True		140	140				357
+tierA_isolation	P03354	False	True	True	exact	26	6	7.91719064861536	0.0666666666666666	0.26455938697318	291
+tierA_isolation	P08709	False	True	False	mc	93	93	0.5295988367359755	0.0001999600079984	0.0054063576573755	221
+tierA_isolation	P0C7B7	False	True	False		79	19				240
+tierA_isolation	P12497	False	True	True	exact	42	41	1.152490733191371	1.0	1.0	1046
+tierA_isolation	P19491	True	False	False		45	45				1209
+tierA_isolation	P41182	False	False	True	mc	135	123	0.8530589544022357	0.0201959608078384	0.1256334318721841	284
+tierA_isolation	P42212	False	False	True	mc	45	37	0.4574059076551208	0.9396120775844832	1.0	603
+tierA_isolation	Q2N0S6	False	True	True	mc	61	52	1.590116418614274	0.7110577884423115	0.991389001351673	1209
+tierA_isolation	Q32ZE1	False	True	True		54	54				514
+tierA_isolation	Q57733	True	True	False		129	9				266
+tierA_isolation	Q6B0I6	True	False	True		200	200				284
+tierB_context	O14965	True	True	False	mc	194	184	3.2334865231953915	0.0033993201359728	0.0402958035002441	213
+tierB_context	P01112	False	True	False	mc	189	162	1.993774706529301	0.0001999600079984	0.0054063576573755	296
+tierB_context	P0DP23	False	True	False	mc	132	114	10.22711408256986	0.006998600279944	0.0635859670171229	652
+tierB_context	P11716	False	True	False	mc	89	55	8.060242567099506	0.0001999600079984	0.0054063576573755	554
+tierB_context	P18708	True	False	True	mc	99	21	5.170313144238685	0.0003999200159968	0.0087665006681203	237
+tierB_context	P37840	False	False	True	exact	130	84	6.515886288325666	0.0430292598967297	0.2045556210581198	1777
+tierB_context	P61769	False	True	True	mc	133	122	7.616831399137517	0.0061987602479504	0.0578411344758075	1487
+tierB_context	Q5SLP8	False	False	True	mc	115	110	2.935254987572955	0.0001999600079984	0.0054063576573755	516
+tierBstar_untested	P23258	False	True	True	exact	30	7	1.9920008807182312	0.3428571428571428	0.5937124944021496	329
+tierC_foldswitch	O13516	True	True	False		164	157				217
+tierC_foldswitch	P00720	True	False	False	mc	111	96	1.9283920116294389	0.0001999600079984	0.0054063576573755	809
+tierC_foldswitch	P01857	False	True	False	mc	61	47	1.3568733147952867	0.2457508498300339	0.567378800328677	379
+tierC_foldswitch	P01871	False	False	True	mc	140	21	2.0904452323627014	0.1801639672065587	0.4864251001217156	257
+tierC_foldswitch	P02359	False	True	True		159	157				601
+tierC_foldswitch	P02413	False	True	True		150	150				686
+tierC_foldswitch	P05756	True	False	True		165	158				218
+tierC_foldswitch	P0A7K6	False	True	True		150	150				592
+tierC_foldswitch	P0A7Q1	True	False	False		160	160				591
+tierC_foldswitch	P0A7R5	False	True	True		157	156				571
+tierC_foldswitch	P0A7T7	False	True	False		155	155				573
+tierC_foldswitch	P0A7U3	False	False	True		165	164				562
+tierC_foldswitch	P0A7V8	False	True	True		161	161				598
+tierC_foldswitch	P0A7X3	False	False	True		158	158				564
+tierC_foldswitch	P0ADY7	True	False	True		155	155				586
+tierC_foldswitch	P0AG48	True	False	True		154	154				625
+tierC_foldswitch	P0AG51	False	True	True		152	152				604
+tierC_foldswitch	P0AG59	False	True	True		140	139				603
+tierC_foldswitch	P0DTC2	False	False	True	mc	57	55	6.161928449048625	0.2465506898620276	0.567378800328677	5078
+tierC_foldswitch	P36105	True	True	False		179	175				240
+tierC_foldswitch	P49166	False	True	True		178	174				241
+tierC_foldswitch	P60438	False	True	True		158	158				687
+tierC_foldswitch	P60489	True	False	True		190	185				288
+tierC_foldswitch	P60624	False	False	True		153	153				618
+tierC_foldswitch	P80377	True	False	False		186	185				427
+tierC_foldswitch	Q15369	False	True	True		185	158				281
+tierC_foldswitch	Q5SHN7	True	False	True		179	179				426
+tierC_foldswitch	Q5SHP2	True	True	False		182	182				427
+tierC_foldswitch	Q5SHQ0	False	False	True		190	188				291
+tierC_foldswitch	Q5SHQ6	True	False	True		188	187				292
