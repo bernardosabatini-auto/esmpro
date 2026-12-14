@@ -245,49 +245,59 @@
 <h2 id="the-answer-to-the-question-that-was-asked">The answer to the question that was asked</h2>
 <p>The pre-registered prediction holds: <strong>55 of 55 tier movers at cap 200 have more than 200 chains.</strong> No sub-cap accession moved through its own data. The chain draw is the whole story for movement.</p>
 <p>But the remedy does not work the way it was expected to:</p>
+<p>The pre-registration’s baseline was measured on the three committed cap-40 draws, which predate the two measurement fixes. Comparing those against cap-200 runs built with the fixes would confound a cap change with a geometry change, so cap 40 was re-drawn at seeds 1 and 2 on the corrected geometry (<code>cap40f_s1</code> 2315109, <code>cap40f_s2</code> 2315121). The right comparison is the middle and right columns.</p>
 <table>
 <thead>
 <tr class="header">
 <th></th>
-<th style="text-align: right;">cap 40</th>
-<th style="text-align: right;">cap 200</th>
+<th style="text-align: right;">cap 40, pre-fix geometry</th>
+<th style="text-align: right;"><strong>cap 40, fixed</strong></th>
+<th style="text-align: right;"><strong>cap 200, fixed</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>accessions sampled (above the cap)</td>
 <td style="text-align: right;">3,002</td>
+<td style="text-align: right;">3,002</td>
 <td style="text-align: right;">468</td>
 </tr>
 <tr class="even">
 <td><strong>identical tier membership, sampled only</strong></td>
-<td style="text-align: right;"><strong>88.84 %</strong></td>
+<td style="text-align: right;">88.84 %</td>
+<td style="text-align: right;"><strong>88.87 %</strong></td>
 <td style="text-align: right;"><strong>88.25 %</strong></td>
 </tr>
 <tr class="odd">
 <td>tier B, Jaccard conditional on sampled</td>
 <td style="text-align: right;">0.409</td>
-<td style="text-align: right;">0.429</td>
+<td style="text-align: right;"><strong>0.432</strong></td>
+<td style="text-align: right;"><strong>0.429</strong></td>
 </tr>
 <tr class="even">
 <td>tier B, Jaccard pooled over all accessions</td>
 <td style="text-align: right;">0.634</td>
+<td style="text-align: right;">0.648</td>
 <td style="text-align: right;">0.907</td>
 </tr>
 <tr class="odd">
 <td>tier B union, capped accessions</td>
 <td style="text-align: right;">44</td>
+<td style="text-align: right;">44</td>
 <td style="text-align: right;">14</td>
 </tr>
 </tbody>
 </table>
-<p>The pooled tier-B figure leaps from 0.63 to 0.91 and that number is an artefact: it rises because 2,534 fewer proteins are sampled at all, not because sampling improved. <strong>Conditional on being sampled, a protein is no more stable at cap 200 than at cap 40</strong> — 88.25 % against 88.84 %, marginally worse. The conditional tier-B figure moves 0.409 → 0.429, over a union that shrank from 44 proteins to 14.</p>
+<p>The geometry fixes barely move the baseline (88.84 → 88.87 %), so the confound was immaterial in magnitude — but it changes the sign of the quantity the decision rule turns on. On like-for-like geometry the conditional tier-B figure goes <strong>0.432 → 0.429, a marginal decline, not the improvement the 0.409 → 0.429 comparison suggested.</strong></p>
+<p>The pooled tier-B figure leaps from 0.65 to 0.91 and that number is an artefact: it rises because 2,534 fewer proteins are sampled at all, not because sampling improved. <strong>Conditional on being sampled, a protein is not more stable at cap 200 than at cap 40</strong> — 88.25 % against 88.87 %, and tier B 0.429 against 0.432. Both measures are flat to marginally worse.</p>
+<p>The pre-registered prediction also holds on the corrected cap-40 geometry: 383 of 383 mover rows are accessions with more than 40 chains.</p>
 <p>So the honest claim is <em>far fewer proteins are now answered from a sample</em>, not <em>tier B is now reproducible</em>. That contradicts the premise the work started from.</p>
 <h2 id="the-decision-read-against-the-rule-that-was-fixed-in-advance">The decision, read against the rule that was fixed in advance</h2>
 <p>§3 made the regression failure a stopping condition — “the comparison stops until that is explained.” <strong>It is now explained:</strong> the discrepancy is floating-point reduction order from batch packing, it is reproduced and exceeded by changing the batching knob alone with the cap held fixed, and it is not a code change. The stopping condition is discharged and the comparison may be read.</p>
-<p>§1 is a separate and stricter bar: adopt NMAX=200 only if <strong>both</strong> the regression test passes <strong>and</strong> the conditional tier-B figure improves. Neither leg is clean. The test as written requires bit-identity and does not pass. The conditional tier-B figure moves 0.409 → 0.429, two points over a union that shrank from 44 proteins to 14, while the broader conditional measure — identical tier membership among sampled accessions — goes the wrong way, 88.84 % → 88.25 %.</p>
+<p>§1 is a separate and stricter bar: adopt NMAX=200 only if <strong>both</strong> the regression test passes <strong>and</strong> the conditional tier-B figure improves. <strong>Neither leg holds.</strong> The test as written requires bit-identity and does not pass. And measured on matched geometry, the conditional tier-B figure does not improve at all — it declines, 0.432 → 0.429 — while identical tier membership among sampled accessions also declines, 88.87 % → 88.25 %.</p>
+<p>This is firmer than it looked before the cap-40 geometry was matched. Against the pre-fix baseline the conditional figure appeared to rise 0.409 → 0.429, which would at least have satisfied the second leg; the rise was the measurement fixes, not the cap.</p>
 <p>Loosening the tolerance after seeing the result is the exact move pre-registration exists to prevent. So: <strong>the cap-40 catalogue, rebuilt with the two measurement fixes, remains the committed catalogue, and cap 200 is reported as a sensitivity analysis beside it.</strong> The cap-200 tables are kept (<code>results/accessions_cap200f*.tsv.gz</code>); they are not promoted to the headline.</p>
-<p>The case for revisiting that, stated so it can be weighed rather than assumed: the discrepancy is at 1e-5 on the primary metrics, provably moves no tier A or C membership and moves tier B only through BH; cap 200 cuts the proteins answered from a sample from 3,002 to 468; and it reduces label-composition bias ~8-fold (mean |bound fraction − population| 0.034 → 0.004). Those are real arguments for adopting it. They are not arguments I should settle by rewriting the test that failed, and the decision is worth making deliberately rather than by default.</p>
+<p>The case for revisiting that, stated so it can be weighed rather than assumed: the discrepancy is at 1e-5 on the primary metrics, provably moves no tier A or C membership and moves tier B only through BH; cap 200 cuts the proteins answered from a sample from 3,002 to 468; and it reduces label-composition bias ~8-fold (mean |bound fraction − population| 0.034 → 0.004). Those are real arguments for adopting it, and they are about <em>coverage</em> — how much of each deep protein is read at all — not about reproducibility, which is what §1 asked about and which does not improve. They are not arguments to settle by rewriting the test that failed, and the decision is worth making deliberately rather than by default.</p>
 <p>The amended form of the test, for the record and <em>not</em> used as the criterion: at tolerance 1e-4 the cap comparison passes on <code>rmsd</code> (4.2e-05) and <code>tm</code> (1.2e-06), and fails on <code>core_frac</code> (1.4e-03), <code>core_rmsd</code> (3.9e-03) and <code>max_dev</code> (2.5e-02) — the three columns where a threshold crossing turns last-bit noise into an integer change. No single tolerance makes this test pass, which is itself the finding: the continuous metrics are reproducible to 1e-5 and the core-membership-derived ones are not reproducible at all below the level of one residue.</p>
 <h2 id="what-a-tier-count-comparison-still-cannot-say">What a tier-count comparison still cannot say</h2>
 <p>Unchanged from §5 and worth repeating against the raw counts (tier A 1974 → 2077, tier C 792 → 908): <code>alone_max</code>, <code>max_rmsd</code>, <code>min_tm</code> and <code>min_core_frac</code> are extreme order statistics over ~5× more pairs at cap 200, so tiers A and C <strong>must</strong> rise mechanically with no biology in the rise. <code>F</code> and <code>ctx_ratio</code> are not comparable between caps even for a single protein, because the stratified draw sets the monomer:homo composition of the “alone” group, which is their denominator.</p>
