@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>html</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<nav id="TOC">
+<ul>
+<li><a href="#context_labels-binding-partner-and-bound-ligand-are-different-questions-and-the-tier-survives-a-sham">context_labels — binding partner and bound ligand are different questions, and the tier survives a sham</a><ul>
+<li><a href="#the-question">The question</a></li>
+<li><a href="#the-negative-control-passes">1. The negative control passes</a></li>
+<li><a href="#partner-and-ligand-are-nearly-disjoint-axes">2. Partner and ligand are nearly disjoint axes</a></li>
+<li><a href="#better-powered-does-not-mean-more-hits">3. Better-powered does not mean more hits</a></li>
+<li><a href="#tier-c-is-substantially-contaminated">4. Tier C is substantially contaminated</a></li>
+<li><a href="#cap-200-sensitivity">Cap-200 sensitivity</a></li>
+<li><a href="#what-it-changed">What it changed</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="context_labels-binding-partner-and-bound-ligand-are-different-questions-and-the-tier-survives-a-sham">context_labels — binding partner and bound ligand are different questions, and the tier survives a sham</h1>
+<p><strong>Runs</strong> <code>cap40fix</code> 2300889 (assembly label), <code>_ligand</code> 2308970, <code>_sham</code> 2308974, <code>_ligand_all</code> 2308976, controls <code>cf13</code> 2310259; cap-200 sensitivity <code>cap200f0_ligand</code> 2308979, <code>_sham</code> 2308980. All on kempner_cpu, no GPU. Code <code>conformations/code/cf12_labels.py</code>, <code>cf13_controls.py</code>, <code>cf04_select.py</code> at <code>c9ec244</code>. Geometry: <code>cap40_fix</code> sweep 2283696, the corrected kernel and coverage denominator described in <code>chain_cap.md</code>.</p>
+<p>Every label definition below is applied to <strong>the same distances</strong>. cf12 changes no coordinate and no superposition, so the comparison between labellings is between literally the same measurements.</p>
+<h2 id="the-question">The question</h2>
+<p>The catalogue’s tier B claims that a protein’s conformational spread is explained by its binding context, where context meant the <em>assembly</em>: alone = monomer or homo-oligomer, bound = hetero-complex. Three things were never tested.</p>
+<ol type="1">
+<li>Does the test manufacture hits from its own design? There was no negative control.</li>
+<li>Is “has a partner” standing in for “has a ligand”? Apo/holo is the question most readers will assume is being asked.</li>
+<li>Tier C — large conformational change with no context explanation — was never separated from the things that merely look like one.</li>
+</ol>
+<h2 id="the-negative-control-passes">1. The negative control passes</h2>
+<p>The sham label is drawn from <strong>inside the test’s own permutation space</strong>: per accession, the observed number of bound <em>depositions</em> is preserved exactly and which ones is reassigned. This is the right null because it leaves every nuisance structure intact — the deposition is the exchangeable unit, and the sham is a different point in the same space the p-value is computed over. It moves the labelling on 82 % of accessions carrying both labels, and coincides with truth where the space is tiny, which is correct rather than a defect.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">observed</th>
+<th style="text-align: right;">expected if uniform</th>
+<th style="text-align: right;">ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>p ≤ 0.05</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">0.39</td>
+</tr>
+<tr class="even">
+<td>p ≤ 0.01</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr class="odd">
+<td>p ≤ 0.001</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.32</td>
+</tr>
+</tbody>
+</table>
+<p><strong>q ≤ 0.05: 0 of 3,148 tested. Tier B: 0, against 63 under the real label.</strong></p>
+<p>The sham is <em>conservative</em>, not merely null — observed sits below uniform expectation at every threshold. That is the expected signature of enumerated p-values on small discrete spaces, where the attainable p-values are coarse and clamped at their floor, and it is reported rather than treated as a surprise.</p>
+<h2 id="partner-and-ligand-are-nearly-disjoint-axes">2. Partner and ligand are nearly disjoint axes</h2>
+<table>
+<thead>
+<tr class="header">
+<th>label</th>
+<th style="text-align: right;">tested</th>
+<th style="text-align: right;">p≤0.05 (expected)</th>
+<th style="text-align: right;">BH cutoff</th>
+<th style="text-align: right;">testable</th>
+<th style="text-align: right;">tier A</th>
+<th style="text-align: right;"><strong>tier B</strong></th>
+<th style="text-align: right;">tier B*</th>
+<th style="text-align: right;">tier C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>assembly (partner)</td>
+<td style="text-align: right;">2,752</td>
+<td style="text-align: right;">579 (138)</td>
+<td style="text-align: right;">p≤0.004</td>
+<td style="text-align: right;">599</td>
+<td style="text-align: right;">1,974</td>
+<td style="text-align: right;"><strong>63</strong></td>
+<td style="text-align: right;">1,310</td>
+<td style="text-align: right;">792</td>
+</tr>
+<tr class="even">
+<td>ligand, strict</td>
+<td style="text-align: right;">6,983</td>
+<td style="text-align: right;">1,068 (349)</td>
+<td style="text-align: right;">p≤0.0015</td>
+<td style="text-align: right;">1,464</td>
+<td style="text-align: right;">3,080</td>
+<td style="text-align: right;"><strong>33</strong></td>
+<td style="text-align: right;">1,590</td>
+<td style="text-align: right;">792</td>
+</tr>
+<tr class="odd">
+<td>ligand + glycan/lipid</td>
+<td style="text-align: right;">7,298</td>
+<td style="text-align: right;">1,118 (365)</td>
+<td style="text-align: right;">p≤0.0014</td>
+<td style="text-align: right;">1,434</td>
+<td style="text-align: right;">2,891</td>
+<td style="text-align: right;"><strong>29</strong></td>
+<td style="text-align: right;">1,735</td>
+<td style="text-align: right;">792</td>
+</tr>
+<tr class="even">
+<td>sham</td>
+<td style="text-align: right;">3,148</td>
+<td style="text-align: right;">61 (157)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,155</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">1,345</td>
+<td style="text-align: right;">792</td>
+</tr>
+</tbody>
+</table>
+<p>The confound test, over each protein’s own chains:</p>
+<ul>
+<li><strong>φ(partner, ligand) median −0.14</strong>; |φ| ≥ 0.8 in <strong>1</strong> protein of 63; undefined (one label constant) in 4.</li>
+<li>Of the 63 assembly-label tier-B hits, <strong>4 are also tier B under ligand labels</strong>: 59 are partner-only, 29 are ligand-only.</li>
+<li>Of the 48 partner hits also analysable under ligand labels, F(partner) &gt; F(ligand) in <strong>45</strong>.</li>
+</ul>
+<p>So the partner label is not the ligand label in disguise. The slight <em>negative</em> median φ says that within a given protein, chains with a hetero-partner tend if anything to be the ones <em>without</em> a bound small molecule. These are two different questions and the catalogue should report them as two axes rather than one “context”.</p>
+<p><strong>Tier C is identical at 792 under all four labellings</strong>, which is the consistency check that it never reads the label.</p>
+<h2 id="better-powered-does-not-mean-more-hits">3. Better-powered does not mean more hits</h2>
+<p>The ligand label tests <strong>2.5× more proteins</strong> (6,983 vs 2,752) and finds far more nominal signal in absolute terms — 1,068 proteins at p ≤ 0.05 against 579 — yet yields <strong>fewer</strong> tier-B members, 33 against 63. Its enrichment over chance is also lower, 3.1× (1,068 / 349) against 4.2× (579 / 138): the extra proteins it reaches are on average weaker, which is what “better powered” buys — breadth, not concentration.</p>
+<p>The reason is the multiple-testing family, not the biology. The BH family more than doubles, 599 → 1,464 testable, and the realised cutoff tightens from p ≤ 0.004 to p ≤ 0.0015. This is the same mechanism that moved 8 proteins into tier B in <code>chain_cap.md</code> when the family grew by 87, seen here at scale and in the opposite direction. It is a real cost of asking a better-powered question with a fixed family-wise criterion, and it means <strong>tier-B counts are not comparable across label definitions</strong> any more than they are across caps.</p>
+<p>The permissive variant (glycans and lipids counted as ligands) gives 29 hits against 33, so the exclusions are not driving the result. Those exclusions matter on their own terms: treating any non-standard residue as a ligand would mark 4,009 chains “holo” for carrying pseudouridine next to rRNA, and 29,852 for carrying NAG — the expression system, not a functional state.</p>
+<p>One artefact to state rather than bury: <strong>tier A rises to 3,080 under ligand labels purely because “apo” is a larger group than “monomer + homo”</strong>, and tier A thresholds a maximum over that group. That is a label-definition effect with no biology in it, exactly like the cap effect on tiers A and C.</p>
+<h2 id="tier-c-is-substantially-contaminated">4. Tier C is substantially contaminated</h2>
+<p>Tier C is “large conformational change that context does not explain”. Stratifying its 792 members:</p>
+<table>
+<colgroup>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>class</th>
+<th style="text-align: right;">n</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>clean</strong></td>
+<td style="text-align: right;"><strong>463</strong></td>
+<td>passes every flag</td>
+</tr>
+<tr class="even">
+<td>large_nucleic_assembly</td>
+<td style="text-align: right;">155</td>
+<td>≥20 polymer chains, &gt;50 % nucleic — the ribosome/spliceosome regime</td>
+</tr>
+<tr class="odd">
+<td>short_chain</td>
+<td style="text-align: right;">94</td>
+<td>median observed length &lt; 80 aa, where TM is length-normalised and unforgiving</td>
+</tr>
+<tr class="even">
+<td>no_rigid_core</td>
+<td style="text-align: right;">80</td>
+<td>min_core_frac &lt; 0.2; the RMSD there is a failed comparison, not a motion</td>
+</tr>
+</tbody>
+</table>
+<p>The ribosomal enrichment is the sharpest of these: <strong>25.0 % of tier C sits in ≥20-chain nucleic assemblies against 0.3 % of tier A — an 82-fold difference.</strong> For such a chain, “conformational change” is frequently the chain being modelled in a different part of a large machine, not the protein changing shape.</p>
+<p><code>tierC_clean</code> is now a column, and the clean count — <strong>463, not 792</strong> — is the number worth quoting.</p>
+<h2 id="cap-200-sensitivity">Cap-200 sensitivity</h2>
+<p>Repeating the two headline labellings on the cap-200 geometry moves the counts but not the conclusions: sham q ≤ 0.05 = 0 and tier B = 0 (3,311 tested, 69 observed against 166 expected); ligand tier B 85, tested 7,172, q ≤ 0.05 517. Tier C 908 of which 504 clean, with nucleic-assembly contamination at 28.1 % against 0.4 % in tier A. Per <code>chain_cap.md</code>, cap 200 is carried as a sensitivity analysis and cap 40 remains the committed catalogue.</p>
+<h2 id="what-it-changed">What it changed</h2>
+<ul>
+<li><code>cf12_labels.py</code> builds per-chain ligand and sham labels keyed on (pdb, chain, accession), with glycans and lipids/detergents separable; <code>gemmi</code>’s tabulated residue table is used only to <em>exclude</em> polymer residues, since 45,986 of 46,232 distinct codes are unknown to it.</li>
+<li><code>cf13_controls.py</code> is the standing comparison across label definitions: tier counts, the negative control, tier-B membership overlap, and the φ confound table.</li>
+<li><code>cf04_select.py</code> gains <code>--labels</code> / <code>--ctx-col ctx_ext</code>, refuses to run without an explicit <code>--suffix</code>, and emits <code>foldswitch_class</code> and <code>tierC_clean</code>.</li>
+<li>The headline tier-C number should be <strong>463 clean</strong>, and tier B should be reported as two axes — 63 partner, 33 ligand, overlapping in 4 — rather than one.</li>
+</ul>
+</body>
+</html>
