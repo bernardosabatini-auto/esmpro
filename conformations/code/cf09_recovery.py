@@ -74,7 +74,14 @@ def main():
 
     R = pd.read_csv(a.ref)
     A = [pdb_chain(x) for x in R["name"]]
-    B = [pdb_chain(x) for x in R[a.partner]] if a.partner in R.columns else [(None, None)] * len(R)
+    # The second state is the whole point of a recovery test. Falling back to no partner at all
+    # produces "both entries parsed: 0", every pair a miss, and exit 0 -- a run that looks like a
+    # catastrophic recovery failure but is a mistyped column name. apo.csv calls it `holo`,
+    # codnas.csv calls it `other`.
+    if a.partner not in R.columns:
+        sys.exit(f"--partner {a.partner!r} is not a column of {os.path.basename(a.ref)}; "
+                 f"it has {sorted(R.columns)}")
+    B = [pdb_chain(x) for x in R[a.partner]]
     want = {p for p, _ in A + B if p}
     S2A = sifts_for(a.sifts, want)
     hit = len({p for (p, _) in S2A})

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>html</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<nav id="TOC">
+<ul>
+<li><a href="#catalogue_rebuild-the-rebuilt-cap-40-catalogue-its-x-ray-control-and-what-it-recovers">catalogue_rebuild — the rebuilt cap-40 catalogue, its X-ray control, and what it recovers</a><ul>
+<li><a href="#the-catalogue">The catalogue</a></li>
+<li><a href="#the-x-ray-only-control-corroborates-the-tier-c-contamination">The X-ray-only control corroborates the tier-C contamination</a></li>
+<li><a href="#what-the-catalogue-recovers-from-external-benchmarks">What the catalogue recovers from external benchmarks</a></li>
+<li><a href="#figures">Figures</a></li>
+<li><a href="#what-it-changed">What it changed</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="catalogue_rebuild-the-rebuilt-cap-40-catalogue-its-x-ray-control-and-what-it-recovers">catalogue_rebuild — the rebuilt cap-40 catalogue, its X-ray control, and what it recovers</h1>
+<p><strong>Runs</strong> <code>cf04</code> 2310565 (selection + X-ray control + benchmark + figures), <code>cf09</code> 2314141 (CoDNaS) and 2314247 (apo/holo), all kempner_cpu, no GPU. Catalogue <code>results/accessions_cap40fix_full.tsv.gz</code>, benchmark <code>results/conf_cap40fix_*.csv</code>, figures <code>conformations/figures/*_cap40fix.png</code>. Code at <code>9d76bb0</code>. Geometry: the corrected kernel and coverage denominator of <code>chain_cap.md</code>; label controls in <code>context_labels.md</code>.</p>
+<p>This is the catalogue the other two reports recommend as the committed one: cap 40, both measurement fixes, all species.</p>
+<h2 id="the-catalogue">The catalogue</h2>
+<p>37,897 accessions analysed from 4,151,282 pairs (1,120,638 dropped: 791,902 on resolution, 202,678 on coverage, 126,058 on mismatch). Context test run on 2,752; 579 at p ≤ 0.05 against 138 expected; q ≤ 0.05 in 221; realised BH cutoff p ≤ 0.004.</p>
+<table>
+<thead>
+<tr class="header">
+<th>tier</th>
+<th style="text-align: right;">n</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A isolation</td>
+<td style="text-align: right;">1,974</td>
+<td>spread not attributable to context</td>
+</tr>
+<tr class="even">
+<td>B context</td>
+<td style="text-align: right;">63</td>
+<td>spread explained by binding context, test attained</td>
+</tr>
+<tr class="odd">
+<td>B* untested</td>
+<td style="text-align: right;">1,310</td>
+<td>large context difference, no test attainable</td>
+</tr>
+<tr class="even">
+<td>C foldswitch</td>
+<td style="text-align: right;">792 (<strong>463 clean</strong>)</td>
+<td>large change, context does not explain it</td>
+</tr>
+</tbody>
+</table>
+<p>Per <code>context_labels.md</code>, tier C should be quoted as the 463 clean members, and tier B as two axes — 63 under the partner label, 33 under the ligand label, overlapping in 4.</p>
+<h2 id="the-x-ray-only-control-corroborates-the-tier-c-contamination">The X-ray-only control corroborates the tier-C contamination</h2>
+<p>Restricting to X-ray structures (350,418 of 734,093 chains, 1,734,912 pairs) removes the cryo-EM/bound confound:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">all methods</th>
+<th style="text-align: right;">X-ray only</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>accessions analysed</td>
+<td style="text-align: right;">37,897</td>
+<td style="text-align: right;">25,103</td>
+</tr>
+<tr class="even">
+<td>tested</td>
+<td style="text-align: right;">2,752</td>
+<td style="text-align: right;">1,882</td>
+</tr>
+<tr class="odd">
+<td>p ≤ 0.05 (expected)</td>
+<td style="text-align: right;">579 (138)</td>
+<td style="text-align: right;">386 (94)</td>
+</tr>
+<tr class="even">
+<td>q ≤ 0.05</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">138</td>
+</tr>
+<tr class="odd">
+<td>tier A</td>
+<td style="text-align: right;">1,974</td>
+<td style="text-align: right;">1,544</td>
+</tr>
+<tr class="even">
+<td>tier B</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="odd">
+<td><strong>tier C</strong></td>
+<td style="text-align: right;"><strong>792</strong></td>
+<td style="text-align: right;"><strong>237</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Tier B survives at a similar rate relative to what is testable (28/1,882 against 63/2,752), so the context result is not an artefact of cryo-EM structures being preferentially bound. <strong>Tier C collapses by 70 %, far more than the 33 % drop in accessions analysed</strong> — which is the independent confirmation of the contamination finding: the members that disappear are disproportionately the large nucleic-acid assemblies that only cryo-EM solves.</p>
+<h2 id="what-the-catalogue-recovers-from-external-benchmarks">What the catalogue recovers from external benchmarks</h2>
+<p>Two reference sets of proteins known to adopt more than one conformation. Neither was used to build anything.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">CoDNaS</th>
+<th style="text-align: right;">apo/holo (Saldaño)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>reference pairs</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr class="even">
+<td>both entries parsed</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr class="odd">
+<td>both states on one accession</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">86</td>
+</tr>
+<tr class="even">
+<td>accession analysed here</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">73</td>
+</tr>
+<tr class="odd">
+<td><strong>recovered in a scored tier</strong></td>
+<td style="text-align: right;"><strong>28 (41 %)</strong></td>
+<td style="text-align: right;"><strong>20 (27 %)</strong></td>
+</tr>
+<tr class="even">
+<td>additionally marked tier B*</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>median max_rmsd of in-scope targets</td>
+<td style="text-align: right;">6.68 Å</td>
+<td style="text-align: right;"><strong>1.96 Å</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The dominant miss reason differs between the two sets, and that is the result rather than a caveat:</p>
+<ul>
+<li><strong>apo/holo misses are mostly real smallness.</strong> 37 of the misses are “largest difference anywhere in the accession is below 2 Å”, and the median in-scope target moves 1.96 Å — half the set does not clear the catalogue’s threshold because the motion genuinely is not large. Only 36 of 73 reach 2 Å anywhere.</li>
+<li><strong>CoDNaS misses are mostly the replication requirement.</strong> 18 are “second conformer appears in only one PDB deposition” and 10 are below 2 Å. The median in-scope target moves 6.68 Å and 57 of 67 reach 2 Å, so the motion is there; what is missing is a second, independent deposition showing it.</li>
+</ul>
+<p>That second category is a deliberate design choice, not a failure: a conformer seen in one deposition is one specimen, one refinement and one lab, and the catalogue declines to call that a conformational state. The cost of that choice is now quantified — it is the single largest source of CoDNaS misses.</p>
+<p>Recovery of 41 % and 27 % should be read against what these benchmarks are: curated lists of proteins with <em>any</em> detectable conformational difference, including sub-ångström ones. The catalogue asks a stricter question.</p>
+<h2 id="figures">Figures</h2>
+<p><code>conformations/figures/*_cap40fix.png</code>: context vs intrinsic flexibility, the method confound, hinge vs refold, the RMSD distribution, and power vs effect size.</p>
+<h2 id="what-it-changed">What it changed</h2>
+<ul>
+<li><code>cf09_recovery.py</code> now exits if <code>--partner</code> names a column the reference CSV does not have. It previously fell back to no partner at all, which produced “both entries parsed: 0”, every pair a miss, and exit 0 — a mistyped column name presenting as a total recovery failure. <code>apo.csv</code> calls the second state <code>holo</code>; <code>codnas.csv</code> calls it <code>other</code>.</li>
+<li>The rebuilt catalogue, X-ray control, benchmark CSVs and figures are all written under the <code>cap40fix</code> label, leaving the pre-fix <code>allspecies</code> artefacts untouched for comparison.</li>
+</ul>
+</body>
+</html>
