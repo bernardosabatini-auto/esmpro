@@ -33,9 +33,20 @@ import cf02_geom as G
 
 CONF = WORK
 MIN_SHARED = 40          # fewer shared residues than this and a superposition means nothing
-NMAX = 40                # chains per accession, stratified across context labels
+NMAX = 200               # chains per accession, stratified across context labels
 BUCKETS = (128, 256, 512, 1024, 2048, 4096, 8192, 16384)
-BUDGET = 6_000_000       # pair-residues per kernel launch
+BUDGET = 24_000_000      # pair-residues per kernel launch
+
+# NMAX was 40, and that number -- not the test -- was the largest source of instability in the catalogue:
+# re-drawing the 40 gave 62 / 60 / 51 context hits, 63 % of the union. 3,084 accessions exceeded 40 and
+# held 58 % of all chain rows, so most of the deep proteins were answered from a sample. At 200 only 473
+# accessions (1.1 %) are still capped, for 22.5 M pairs against 4.6 M. Uncapped is 100.7 M pairs and is NOT
+# a drop-in: `meta` is a Python list of tuples, one per pair, so the sweep would need tens of GB of host
+# memory for the pair table alone.
+#
+# BUDGET is a BATCHING knob only -- every pair's geometry is computed independently inside a launch, so
+# the numbers do not depend on it. 6 M filled 2.7 GiB of a 96 GB card at 53-66 % mean SM; 24 M makes each
+# launch 4x larger for ~5.8 GiB resident, which is the same work in fewer, fuller kernels.
 
 _G = {}
 
@@ -201,7 +212,13 @@ def sweep(df, coords, dev, nmax=NMAX, seed=0):
         n_acc += 1
 
         ii, jj = torch.triu_indices(n, n, offset=1, device=dev)
-        nobs = Od.sum(1).astype(np.int32)
+        # THE CHAIN'S OWN LENGTH, not its length inside `keep`. cf04 divides n_shared by this to get the
+        # pair's coverage and drops the pair below COV_MIN. `keep` holds only positions seen in >= 2
+        # chains, so Od.sum(1) counted a chain's residues MINUS the ones unique to it -- a denominator
+        # that shrinks exactly when a chain is unusual, overstating coverage for the pairs least like
+        # each other. It also made the filter depend on the chain cap: more chains in an accession means
+        # a wider `keep`, a larger denominator, and pairs that passed at one cap failing at another.
+        nobs = (off[gi + 1] - off[gi]).astype(np.int32)
         ns_mat = (Ot @ Ot.T)                                   # shared counts for every pair, one matmul
         ns = ns_mat[ii, jj]
         sel = ns >= MIN_SHARED
@@ -228,6 +245,7 @@ def sweep(df, coords, dev, nmax=NMAX, seed=0):
 
 
 def main():
+    global BUDGET           # must precede every mention of BUDGET in this scope, including the default
     ap = argparse.ArgumentParser()
     ap.add_argument("--entries", default=f"{CONF}/entries_cached.txt")
     ap.add_argument("--accessions", default=f"{CONF}/human_accessions.txt")
@@ -242,7 +260,12 @@ def main():
                          "work/ artefacts are keyed by tag alone, so a second seed at one tag overwrites "
                          "the inputs the committed results were derived from.")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--budget", type=int, default=BUDGET,
+                    help="pair-residues per kernel launch. Batching only: every pair is computed "
+                         "independently inside a launch, so this cannot change any number the sweep "
+                         "writes, only how many kernels write them.")
     a = ap.parse_args()
+    BUDGET = a.budget
 
     dev = torch.device("cuda")
     print(f"torch {torch.__version__} | {torch.cuda.get_device_name(0)} | {a.nproc} cores", flush=True)
@@ -285,7 +308,11 @@ def main():
           f"ctx {df['ctx'].value_counts().to_dict()}", flush=True)
     nper = df.groupby("accession").size()
     print(f"  accessions with >=2 chains: {(nper>=2).sum()}", flush=True)
-    print(f"  row order canonical (accession, pdb, chain, up_beg); seed {a.seed}, nmax {a.nmax}", flush=True)
+    print(f"  row order canonical (accession, pdb, chain, up_beg); seed {a.seed}, nmax {a.nmax}, "
+          f"budget {BUDGET:,}", flush=True)
+    over = int((nper > a.nmax).sum())
+    print(f"  accessions still capped at nmax={a.nmax}: {over} "
+          f"({100*over/max((nper>=2).sum(),1):.1f} % of analysable)", flush=True)
 
     out = sweep(df, (upos, xyz, aa, off), dev, nmax=a.nmax, seed=a.seed)
 
@@ -299,6 +326,10 @@ def main():
              n_obs_j=np.array([m[4] for m in meta], np.int32),
              rmsd=cat("rmsd"), core_frac=cat("core_frac"), core_rmsd=cat("core_rmsd"),
              tm=cat("tm"), max_dev=cat("max_dev"), n_mismatch=cat("n_mismatch"))
+    # PROVENANCE IN THE ARTEFACT, not just in the log. Two catalogues built at two chain caps are
+    # otherwise distinguishable only by a filename convention and a line in a log that gets rotated.
+    # cf04 reads these back and carries them into every row it writes.
+    P.update(nmax=np.int64(a.nmax), chain_seed=np.int64(a.seed), budget=np.int64(BUDGET))
     np.savez_compressed(f"{CONF}/pairs_{a.tag}.npz", **P)
     df.to_csv(f"{CONF}/chains_{a.tag}.tsv", sep="\t", index=False)
     print(f"  wrote {CONF}/pairs_{a.tag}.npz ({len(P['rmsd'])} pairs) and chains_{a.tag}.tsv", flush=True)

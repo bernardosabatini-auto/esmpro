@@ -38,6 +38,32 @@ CORE_ITERS = 12                        # iterations of trimmed superposition for
 CORE_CUT = 2.0                         # A; a residue further than this after superposition is not core
 MIN_FIT = 4                            # never superpose on fewer than this many residues
 
+SEED_BY_RANK = True
+# A seed window is meant to be "Ls consecutive SHARED RESIDUES starting at residue beg". It used to be
+# built by comparing a COLUMN index against beg and beg+Ls, while beg and Ls were counted in residues
+# (Ls = L*f, L = W.sum(1)). Those two agree only when every column of the padded block carries a shared
+# residue. They do not agree in cf03, where a pair's columns are the union of its accession's UniProt
+# positions seen in >= 2 chains, and a pair that covers part of that union sits sparsely inside it.
+#
+# The visible consequence: at f = 1.0 the "whole chain" seed covered columns [0, L) rather than every
+# residue, so for a pair spread over 2L columns the largest seed saw about half the molecule. The score
+# is a maximum over seeds, so this could only ever LOSE score -- in the same direction as the documented
+# approximation, but by an amount that depends on how many OTHER chains of that accession were sampled.
+# TM and core_frac therefore moved when the chain cap moved, for pairs whose own two chains were identical.
+#
+# seed_mask() below indexes by rank among the shared residues, which is what the schedule always meant.
+# The flag is here so the old behaviour can be measured against the new one rather than assumed.
+
+
+def seed_mask(W, beg, Ls, idx):
+    """(P,M) mask of Ls shared residues starting at shared-residue rank `beg`, per pair."""
+    if SEED_BY_RANK:
+        o = (W > 0).to(W.dtype)
+        pos = o.cumsum(1) - o            # rank among this pair's shared residues; junk where W == 0
+    else:
+        pos = idx.to(W.dtype)            # the historical behaviour: rank among padded COLUMNS
+    return ((pos >= beg.unsqueeze(-1)) & (pos < (beg + Ls).unsqueeze(-1))).to(W.dtype) * W
+
 
 def _kabsch(X, Y, W, eps=1e-6):
     """Optimal rotation of X onto Y under weights W. X,Y (P,M,3); W (P,M) non-negative. -> per-residue
@@ -99,7 +125,7 @@ def rigid_core(X, Y, W, cut=CORE_CUT, iters=CORE_ITERS, fracs=SEED_FRACS, starts
         for s in range(starts):
             beg = (((L - Ls).clamp_min(0) * s / max(starts - 1, 1)).long() if starts > 1
                    else torch.zeros_like(Ls))
-            seed = ((idx >= beg.unsqueeze(-1)) & (idx < (beg + Ls).unsqueeze(-1))).to(X.dtype) * W
+            seed = seed_mask(W, beg, Ls, idx).to(X.dtype)
             cur = torch.where(seed.sum(1, keepdim=True) >= MIN_FIT, seed, W)
             for _ in range(iters):
                 dev, _ = _kabsch(X, Y, cur)
@@ -142,7 +168,7 @@ def tm_score(X, Y, W, d0=None, fracs=SEED_FRACS, starts=SEED_STARTS, iters=TM_IT
                 beg = ((L - Ls).clamp_min(0) * s / (starts - 1)).long()
             else:
                 beg = torch.zeros_like(Ls)
-            seed = ((idx >= beg.unsqueeze(-1)) & (idx < (beg + Ls).unsqueeze(-1))).to(X.dtype) * W
+            seed = seed_mask(W, beg, Ls, idx).to(X.dtype)
             cur = torch.where(seed.sum(1, keepdim=True) >= MIN_FIT, seed, W)
             for _ in range(iters):
                 dev, _ = _kabsch(X, Y, cur)
@@ -258,7 +284,30 @@ def selftest(dev="cuda", seed=0):
     ok5 = bool(0.35 < cf_h.mean() < 0.65 and cf_r.mean() < 0.10)
     print(f"  5 rigid core   hinge {cf_h.mean():.3f} (expect ~0.5), unrelated {cf_r.mean():.3f} "
           f"(expect ~0)   {'PASS' if ok5 else 'FAIL'}")
-    return ok1 and ok2 and ok3 and ok4 and ok5
+
+    # 6. LAYOUT INVARIANCE. A pair's TM and core_frac are properties of its two chains. In cf03 the padded
+    #    width is the union of the accession's UniProt positions seen in >= 2 chains -- a property of the
+    #    OTHER chains that happened to be sampled -- so any dependence on where a pair sits inside that
+    #    block leaks the chain cap and the chain draw into every number the catalogue thresholds on.
+    #
+    #    This is the regression test for the seed-window bug. Checks 1-5 all passed with it present,
+    #    because every one of them uses a DENSE W, where column index and residue rank are the same
+    #    number. Scattering the same residues across a wider block moved core_frac by up to 0.31 and TM
+    #    by up to 0.22. Padding alone was always inert; it is the scattering that bites.
+    Xs2, Ys2, half_n = X[:16, :64], Yn[:16, :64], 64
+    Wd = torch.ones(16, half_n, device=d)
+    tm_t, (cf_t, _, _) = tm_score(Xs2, Ys2, Wd), rigid_core(Xs2, Ys2, Wd)
+    M2 = half_n * 6
+    cols = torch.linspace(0, M2 - 1, half_n).long()
+    Xw = torch.zeros(16, M2, 3, device=d); Yw = torch.zeros(16, M2, 3, device=d)
+    Ww = torch.zeros(16, M2, device=d)
+    Xw[:, cols] = Xs2; Yw[:, cols] = Ys2; Ww[:, cols] = 1.0
+    tm_s, (cf_s, _, _) = tm_score(Xw, Yw, Ww), rigid_core(Xw, Yw, Ww)
+    dtm = float((tm_s - tm_t).abs().max()); dcf = float((cf_s - cf_t).abs().max())
+    ok6 = dtm < 1e-5 and dcf < 1e-5
+    print(f"  6 layout       scattered-vs-tight: max |dTM| {dtm:.2e}, max |dcore| {dcf:.2e}   "
+          f"{'PASS' if ok6 else 'FAIL'}")
+    return ok1 and ok2 and ok3 and ok4 and ok5 and ok6
 
 
 def bench(dev="cuda", P=8192, M=256, reps=3):

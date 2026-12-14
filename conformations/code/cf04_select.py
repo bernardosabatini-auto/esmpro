@@ -71,13 +71,26 @@ RATIO_FLOOR = 0.25      # A. The smallest within-group spread ctx_ratio will div
                         # floor that protein (Q97EM8) sorted top of the tier at a ratio of 1.0e6. No pair
                         # of independent models resolves a real difference below this, so a smaller
                         # denominator is measuring deposition practice, not rigidity.
+SHORT_AA = 80           # median observed residues. TM is length-normalised and is unforgiving below this,
+                        # where a few angstroms of terminal movement is most of the molecule.
+BIG_ASSEMBLY = 20       # distinct polymer chains. With nucleic acid present as well, this is the ribosome
+                        # / spliceosome / polymerase regime, where a peripheral protein is built into
+                        # density differently in every reconstruction.
+
+
+PROV = ("nmax", "chain_seed", "budget")   # 0-d arrays cf03 stores beside the pair columns, not columns
 
 
 def load(tag):
     ch = pd.read_csv(f"{CONF}/chains_{tag}.tsv", sep="\t")
     P = dict(np.load(f"{CONF}/pairs_{tag}.npz"))
+    # The sweep's own parameters travel in the pair file so that a catalogue says which chain cap and
+    # which chain draw produced it, rather than relying on a filename. Older pair tables predate this
+    # and report nothing instead of guessing.
+    prov = {k: int(P.pop(k)) for k in PROV if k in P}
     pr = pd.DataFrame({k: v for k, v in P.items()})
-    return ch, pr
+    print(f"  sweep provenance: {prov or 'absent (pair table predates it)'}", flush=True)
+    return ch, pr, prov
 
 
 def apply_filters(ch, pr):
@@ -116,7 +129,14 @@ def apply_filters(ch, pr):
 
 
 def group_label(ctx):
-    return np.where(ctx == "hetero", "bound", "alone")
+    """Two groups, from whichever vocabulary the label column uses.
+
+    `hetero` is the assembly/contact label's word for "has a partner chain"; `holo` is cf12's word for
+    "has a ligand"; `bound` is accepted so a hand-made label file can say what it means. Everything else
+    is the reference group. Listing the bound words rather than testing `!= "alone"` keeps a typo in a
+    label file from silently becoming a second group with its own meaning.
+    """
+    return np.where(np.isin(np.asarray(ctx).astype(str), ("hetero", "holo", "bound")), "bound", "alone")
 
 
 def method_label(expt):
@@ -487,6 +507,42 @@ def attach_contacts(ch, path, required=True):
     return ch
 
 
+def attach_labels(ch, path):
+    """Add `ctx_ext` from a cf12 label file: pdb, chain, accession, label.
+
+    Same dict lookup as attach_contacts and for the same reason -- `pr.i`/`pr.j` are row POSITIONS in this
+    frame, so nothing here may reorder it. The key carries the accession because one author chain can
+    appear in the table twice under two accessions, and cf12's sham label is drawn per accession.
+
+    Coverage must be EXACT. A contact table is allowed to miss an entry and fall back to the assembly
+    label, because a missing contact row means "this entry failed to parse". A missing label row means the
+    label file was built from a different chain table, and falling back would quietly mix two labellings
+    inside one test.
+    """
+    # Read with pandas' DEFAULT na rules and push both sides through astype(str), exactly as
+    # attach_contacts does. 146 chains in the all-species table are called "NA". The chain table is read
+    # by load() with default rules, so those ids are already NaN there; reading this file with
+    # keep_default_na=False would keep a literal "NA" on one side of the lookup and leave "nan" on the
+    # other, and all 146 would miss. What matters is that the two sides agree, not which convention wins.
+    L = pd.read_csv(path, sep="\t", dtype=str)
+    need = {"pdb", "chain", "accession", "label"}
+    if not need <= set(L.columns):
+        sys.exit(f"{path}: needs columns {sorted(need)}, has {list(L.columns)}")
+    m = dict(zip(zip(L["pdb"].astype(str), L["chain"].astype(str), L["accession"].astype(str)),
+                 L["label"].astype(str)))
+    key = list(zip(ch["pdb"].astype(str), ch["chain"].astype(str), ch["accession"].astype(str)))
+    miss = sum(1 for k in key if k not in m)
+    if miss:
+        sys.exit(f"{path}: {miss}/{len(key)} chains have no label row -- this label file was built from a "
+                 f"different chain table; rebuild it with cf12 --tag matching this run")
+    ch = ch.copy()
+    ch["ctx_ext"] = [m[k] for k in key]
+    print(f"  external labels from {os.path.basename(path)}: "
+          f"{ch['ctx_ext'].value_counts().to_dict()}", flush=True)
+    print(pd.crosstab(ch["ctx"], ch["ctx_ext"]).to_string(), flush=True)
+    return ch
+
+
 def analyse(ch, pr, nperm=NPERM, seed=0, ctx_col="ctx"):
     use = pr[pr["ok"].values & ~pr["nmr"].values]
     rows = []
@@ -589,7 +645,12 @@ def analyse(ch, pr, nperm=NPERM, seed=0, ctx_col="ctx"):
             F=F, p=p, F_method=Fm, p_method=pm,
             frac_em_bound=frac_em_bound, frac_em_alone=frac_em_alone,
             n_conformers=int(len(np.unique(cl))),
-            n_repl_conformers=len(big), n_multi_conformers=len(multi)))
+            n_repl_conformers=len(big), n_multi_conformers=len(multi),
+            # Three structural properties of the protein itself, carried so the fold-switch tier can be
+            # read with its known contaminants separated out instead of quoted as one number. See tier().
+            med_obs_len=float(np.median(sub["n_obs"].values)),
+            med_n_poly=float(np.median(sub["n_poly"].values)),
+            frac_nucleic=float(np.mean(sub["nucleic"].values > 0))))
     return pd.DataFrame(rows)
 
 
@@ -691,6 +752,30 @@ def tier(S):
                                & (S["min_core_frac"] >= CORE_MIN_REAL)
                                & ((S["p_over_floor"] <= 1.01) | S["p"].isna())).fillna(False)
     S["tierC_foldswitch"] = C
+    # --- what tier C is actually made of. TM <= 0.70 is a statement about a superposition, and three
+    # classes of protein clear that bar for reasons that are not fold switching:
+    #
+    #   no rigid core   - the superposition found nothing to superpose (min_core_frac < CORE_MIN_REAL).
+    #                     A disordered or multi-domain chain gives a low TM because the comparison failed,
+    #                     not because the fold changed. 95 of 795 rows, against 25 of 1,978 in tier A.
+    #   short           - TM is length-normalised and is unforgiving below ~80 residues, where a few
+    #                     angstroms of terminal movement is most of the molecule.
+    #   large nucleic   - a protein modelled into density as one of >= 20 chains around RNA or DNA, i.e.
+    #     assembly        ribosomal and spliceosomal proteins. Their peripheral extensions are built
+    #                     differently in every reconstruction. 199 of 795 rows, against 9 of 1,978 in
+    #                     tier A -- a 55-fold enrichment, which is why this is a class and not a caveat.
+    #
+    # The rows are KEPT, not dropped: some of them are real, and the flags are the evidence either way.
+    # The order is a priority order, so each row names its strongest reason to be doubted.
+    low_core = (S["min_core_frac"] < CORE_MIN_REAL).fillna(False)
+    short = (S.get("med_obs_len", pd.Series(np.nan, index=S.index)) < SHORT_AA).fillna(False)
+    ribo = ((S.get("med_n_poly", pd.Series(np.nan, index=S.index)) >= BIG_ASSEMBLY)
+            & (S.get("frac_nucleic", pd.Series(0.0, index=S.index)) > 0.5)).fillna(False)
+    S["foldswitch_class"] = np.where(~C, "",
+                                     np.where(low_core, "no_rigid_core",
+                                              np.where(ribo, "large_nucleic_assembly",
+                                                       np.where(short, "short_chain", "clean"))))
+    S["tierC_clean"] = C & ~low_core & ~short & ~ribo
     # One machine-readable word, so a consumer that loses the tier name still cannot mistake these rows
     # for evidence. A tier string can be renamed or grepped wrong; this column is the filter that matters.
     # Same vocabulary as cf05's column of the same name. They diverged once -- cf04 wrote "" where cf05
@@ -732,21 +817,33 @@ def main():
                     help="drop every non-X-ray chain: the control for the cryo-EM/bound confound")
     ap.add_argument("--suffix", default="")
     ap.add_argument("--contacts", default="", help="cf08 contact table; enables --ctx-col ctx_contact")
-    ap.add_argument("--ctx-col", default="ctx", choices=["ctx", "ctx_contact"],
-                    help="which context label defines alone/bound: the ASSEMBLY's (default) or the "
-                         "chain's own contacts")
+    ap.add_argument("--labels", default="", help="cf12 label table; enables --ctx-col ctx_ext")
+    ap.add_argument("--ctx-col", default="ctx", choices=["ctx", "ctx_contact", "ctx_ext"],
+                    help="which label defines alone/bound: the ASSEMBLY's (default), the chain's own "
+                         "contacts (cf08), or an external per-chain label (cf12: ligand, sham)")
     a = ap.parse_args()
     if a.ctx_col == "ctx_contact" and not a.contacts:
         sys.exit("--ctx-col ctx_contact needs --contacts <cf08 table>")
+    if a.ctx_col == "ctx_ext" and not a.labels:
+        sys.exit("--ctx-col ctx_ext needs --labels <cf12 table>")
+    # Same trap as --contacts below: a label file attached but not used would write the main catalogue's
+    # filenames from a variant run.
+    # Every external-label run needs its own name said out loud. There is no sensible automatic suffix
+    # here: the label file is chosen per run, so a default would collide the moment a second one is used.
+    if a.labels and not a.suffix:
+        sys.exit("--labels needs an explicit --suffix (e.g. _ligand, _sham); without one this run would "
+                 "overwrite the main catalogue")
     # The natural CONTROL for the contact experiment -- same inputs, contacts attached, assembly labels
     # used -- gets no automatic suffix, and would therefore overwrite the committed catalogue and the
     # filtered pair table with whatever --seed/--nperm the variant ran at. Ask for the suffix instead.
     if a.contacts and a.ctx_col == "ctx" and not a.suffix:
         sys.exit("--contacts with --ctx-col ctx needs an explicit --suffix; without one this run would "
                  "overwrite the main catalogue")
-    ch, pr = load(a.tag)
+    ch, pr, prov = load(a.tag)
     if a.contacts:
         ch = attach_contacts(ch, a.contacts, required=(a.ctx_col == "ctx_contact"))
+    if a.labels:
+        ch = attach_labels(ch, a.labels)
     pr, tally = apply_filters(ch, pr)
     print(f"pairs {len(pr)}; dropped {int((~pr['ok']).sum())} "
           f"({tally}); NMR-involving {int(pr['nmr'].sum())}", flush=True)
@@ -756,6 +853,11 @@ def main():
         print(f"  X-RAY ONLY control: {int(xr.sum())}/{len(ch)} chains, {len(pr)} pairs kept", flush=True)
     S = tier(analyse(ch, pr, a.nperm, seed=a.seed, ctx_col=a.ctx_col))
     S["ctx_label"] = a.ctx_col
+    # Which sweep this catalogue came from, on every row. `nmax` in particular is the difference between
+    # two catalogues that are otherwise column-for-column identical.
+    for k in PROV:
+        S[k] = prov.get(k, pd.NA)
+    S["null_seed"] = a.seed
     org = organisms()
     S["taxid"] = [org.get(x, ("", ""))[0] for x in S["accession"]]
     S["organism"] = [org.get(x, ("", ""))[1] for x in S["accession"]]

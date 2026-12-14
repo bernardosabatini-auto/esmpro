@@ -3,13 +3,18 @@
 #SBATCH -A kempner_bsabatini_lab
 #SBATCH -p kempner_cpu
 #SBATCH -c 8
-#SBATCH --mem=48G
-#SBATCH -t 0-02:00
+#SBATCH --mem=32G
+#SBATCH -t 0-04:00
 #SBATCH -o logs/cf04_%j.log
 #SBATCH -e logs/cf04_%j.log
 # Selection, the permutation test and benchmark packaging.
 # NO --gres: the permutation test is a (B x n) einsum per protein and mmseqs is a CPU clusterer. Neither
 # has any GPU work in it, so neither should hold a card.
+# 32G/4h, sized from seff on the cap-40 runs: 2.4 GB peak RSS and 7-18 min wall. The cap-200 tables are 5x
+# the pairs, so ~12 GB and ~90 min; 32G/4h is headroom over that, not a guess. Asking for 120G/12h made
+# the job unschedulable against a maintenance reservation and bought nothing.
+# pandas frame of ~20 columns plus the groupby that builds the per-accession summary, and the script runs
+# four times here (selection, the X-ray control, cf05, cf06). 48G/2h was sized for the cap-40 tables.
 # NO DEFAULTS FOR THE FOUR OUTPUT-NAMING VARIABLES, ON PURPOSE. They used to default to the human run
 # (LABEL=human, the human FASTA, results/conf_benchmark). Submitting with only TAG set then wrote
 # all-species content over the committed human catalogue and built the benchmark from a FASTA that has no
