@@ -101,6 +101,17 @@
 <td style="text-align: right;">792</td>
 </tr>
 <tr class="even">
+<td>contact (touches a partner)</td>
+<td style="text-align: right;">3,012</td>
+<td style="text-align: right;">686 (151)</td>
+<td style="text-align: right;">p≤0.0048</td>
+<td style="text-align: right;">763</td>
+<td style="text-align: right;">1,937</td>
+<td style="text-align: right;"><strong>68</strong></td>
+<td style="text-align: right;">1,371</td>
+<td style="text-align: right;">792</td>
+</tr>
+<tr class="odd">
 <td>ligand, strict</td>
 <td style="text-align: right;">6,983</td>
 <td style="text-align: right;">1,068 (349)</td>
@@ -111,7 +122,7 @@
 <td style="text-align: right;">1,590</td>
 <td style="text-align: right;">792</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>ligand + glycan/lipid</td>
 <td style="text-align: right;">7,298</td>
 <td style="text-align: right;">1,118 (365)</td>
@@ -122,7 +133,7 @@
 <td style="text-align: right;">1,735</td>
 <td style="text-align: right;">792</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>sham</td>
 <td style="text-align: right;">3,148</td>
 <td style="text-align: right;">61 (157)</td>
@@ -142,6 +153,39 @@
 <li>Of the 48 partner hits also analysable under ligand labels, F(partner) &gt; F(ligand) in <strong>45</strong>.</li>
 </ul>
 <p>So the partner label is not the ligand label in disguise. The slight <em>negative</em> median φ says that within a given protein, chains with a hetero-partner tend if anything to be the ones <em>without</em> a bound small molecule. These are two different questions and the catalogue should report them as two axes rather than one “context”.</p>
+<p><strong>A third label settles which way the split runs.</strong> The per-chain <em>contact</em> label (cf08) asks whether a chain actually touches a partner chain, rather than whether its deposition contains one — physically the most direct form of “bound”, and independent of how the assembly was annotated. It covers 100 % of chains, tests 3,012 proteins at 4.5× enrichment (686 at p ≤ 0.05 against 151) and gives 68 tier-B hits.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">tier B</th>
+<th style="text-align: right;">shared with assembly</th>
+<th style="text-align: right;">shared with ligand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>assembly (deposition has a hetero-partner)</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>contact (chain touches a partner)</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;"><strong>54</strong></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>ligand (chain has a bound small molecule)</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>The two protein-partner labels agree strongly with each other — 54 shared of 63 and 68, with 9 assembly-only and 14 contact-only — and <strong>both are nearly orthogonal to the small-molecule label</strong>, sharing 4 and 3 respectively, with only 3 proteins in all three. The union across all three definitions is 106.</p>
+<p>That is the clean statement of the result: the disagreement is not label noise, it is an axis boundary. “Is this protein’s spread explained by a protein partner?” and “by a bound ligand?” are different questions with largely different answers, and the two ways of asking the first one agree.</p>
 <p><strong>Tier C is identical at 792 under all four labellings</strong>, which is the consistency check that it never reads the label.</p>
 <h2 id="better-powered-does-not-mean-more-hits">3. Better-powered does not mean more hits</h2>
 <p>The ligand label tests <strong>2.5× more proteins</strong> (6,983 vs 2,752) and finds far more nominal signal in absolute terms — 1,068 proteins at p ≤ 0.05 against 579 — yet yields <strong>fewer</strong> tier-B members, 33 against 63. Its enrichment over chance is also lower, 3.1× (1,068 / 349) against 4.2× (579 / 138): the extra proteins it reaches are on average weaker, which is what “better powered” buys — breadth, not concentration.</p>

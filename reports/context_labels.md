@@ -31,6 +31,7 @@ The sham is *conservative*, not merely null — observed sits below uniform expe
 | label | tested | p≤0.05 (expected) | BH cutoff | testable | tier A | **tier B** | tier B\* | tier C |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | assembly (partner) | 2,752 | 579 (138) | p≤0.004 | 599 | 1,974 | **63** | 1,310 | 792 |
+| contact (touches a partner) | 3,012 | 686 (151) | p≤0.0048 | 763 | 1,937 | **68** | 1,371 | 792 |
 | ligand, strict | 6,983 | 1,068 (349) | p≤0.0015 | 1,464 | 3,080 | **33** | 1,590 | 792 |
 | ligand + glycan/lipid | 7,298 | 1,118 (365) | p≤0.0014 | 1,434 | 2,891 | **29** | 1,735 | 792 |
 | sham | 3,148 | 61 (157) | — | 0 | 2,155 | **0** | 1,345 | 792 |
@@ -42,6 +43,18 @@ The confound test, over each protein's own chains:
 - Of the 48 partner hits also analysable under ligand labels, F(partner) > F(ligand) in **45**.
 
 So the partner label is not the ligand label in disguise. The slight *negative* median φ says that within a given protein, chains with a hetero-partner tend if anything to be the ones *without* a bound small molecule. These are two different questions and the catalogue should report them as two axes rather than one "context".
+
+**A third label settles which way the split runs.** The per-chain *contact* label (cf08) asks whether a chain actually touches a partner chain, rather than whether its deposition contains one — physically the most direct form of "bound", and independent of how the assembly was annotated. It covers 100 % of chains, tests 3,012 proteins at 4.5× enrichment (686 at p ≤ 0.05 against 151) and gives 68 tier-B hits.
+
+| | tier B | shared with assembly | shared with ligand |
+|---|--:|--:|--:|
+| assembly (deposition has a hetero-partner) | 63 | — | 4 |
+| contact (chain touches a partner) | 68 | **54** | 3 |
+| ligand (chain has a bound small molecule) | 33 | 4 | — |
+
+The two protein-partner labels agree strongly with each other — 54 shared of 63 and 68, with 9 assembly-only and 14 contact-only — and **both are nearly orthogonal to the small-molecule label**, sharing 4 and 3 respectively, with only 3 proteins in all three. The union across all three definitions is 106.
+
+That is the clean statement of the result: the disagreement is not label noise, it is an axis boundary. "Is this protein's spread explained by a protein partner?" and "by a bound ligand?" are different questions with largely different answers, and the two ways of asking the first one agree.
 
 **Tier C is identical at 792 under all four labellings**, which is the consistency check that it never reads the label.
 

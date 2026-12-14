@@ -96,4 +96,11 @@ if len(runs) >= 2:
     fig.subplots_adjust(left=0.17, right=0.70, top=0.86, bottom=0.21)
     fig.savefig(f"{FIG}/f7_seed_stability{SFX}.png"); plt.close(fig)
 
-print(f"wrote f6 and f7 to {FIG} (suffix '{SFX}')", flush=True)
+# Say what was written, not what the script can write. f7 needs the reseeded draws
+# accessions_<LAB>_s1/_s2.tsv.gz; with only one draw present it is silently skipped, and a blanket
+# "wrote f6 and f7" sends a reader looking for a file that is not there -- or worse, lets them read
+# a stale f7 from an earlier label as if it belonged to this run.
+made = ["f6"] + (["f7"] if len(runs) >= 2 else [])
+print(f"wrote {' and '.join(made)} to {FIG} (suffix '{SFX}')"
+      + ("" if len(runs) >= 2 else f"; f7 SKIPPED -- found {len(runs)} chain draw(s), needs >= 2 "
+                                   f"(accessions_{LAB}_s1.tsv.gz / _s2.tsv.gz)"), flush=True)
