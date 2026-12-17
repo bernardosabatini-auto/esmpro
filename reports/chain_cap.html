@@ -240,7 +240,7 @@
 </tr>
 </tbody>
 </table>
-<p>Tiers A and C do not move at all, so the float differences change no membership there. Tier B gains 8 and loses 0. Those 8 have <strong>bit-identical <code>p</code> and <code>between_mean</code></strong> at both caps; only <code>q</code> moved, 0.054152 → 0.049092, crossing 0.05. The BH family grew from 599 to 686 testable proteins and the realised cutoff loosened from p ≤ 0.004 to p ≤ 0.0048. This is Benjamini–Hochberg coupling, exactly as pre-registered — and a caution worth stating plainly: <strong>tier-B membership at the q ≤ 0.05 boundary is a property of the family, not of the protein.</strong></p>
+<p>Tiers A and C do not move at all, so the float differences change no membership there. Tier B gains 8 and loses 0. Those 8 have <strong>bit-identical <code>p</code> and <code>between_mean</code></strong> at both caps; only <code>q</code> moved, 0.054152 → 0.049092, crossing 0.05. The realised BH cutoff loosened from p ≤ 0.004 to p ≤ 0.0048. The family barely changed size — 2,752 → 2,762 p-values — so what moved the cutoff is its composition: 270 proteins reach q ≤ 0.05 at cap 200 against 221 at cap 40, a denser left tail pushes the cutoff up, and that admits proteins whose own p never moved. The count of testable proteins, 599 → 686, follows from the cutoff rather than causing it. This is Benjamini–Hochberg coupling, exactly as pre-registered — and a caution worth stating plainly: <strong>tier-B membership at the q ≤ 0.05 boundary is a property of the family, not of the protein.</strong></p>
 <p>For the 3,007 accessions with &gt; 40 chains, where inputs genuinely differ, core/union is A 0.798, B 0.558, B* 0.723, C 0.668.</p>
 <h2 id="the-answer-to-the-question-that-was-asked">The answer to the question that was asked</h2>
 <p>The pre-registered prediction holds: <strong>55 of 55 tier movers at cap 200 have more than 200 chains.</strong> No sub-cap accession moved through its own data. The chain draw is the whole story for movement.</p>
@@ -290,6 +290,50 @@
 </table>
 <p>The geometry fixes barely move the baseline (88.84 → 88.87 %), so the confound was immaterial in magnitude — but it changes the sign of the quantity the decision rule turns on. On like-for-like geometry the conditional tier-B figure goes <strong>0.432 → 0.429, a marginal decline, not the improvement the 0.409 → 0.429 comparison suggested.</strong></p>
 <p>The pooled tier-B figure leaps from 0.65 to 0.91 and that number is an artefact: it rises because 2,534 fewer proteins are sampled at all, not because sampling improved. <strong>Conditional on being sampled, a protein is not more stable at cap 200 than at cap 40</strong> — 88.25 % against 88.87 %, and tier B 0.429 against 0.432. Both measures are flat to marginally worse.</p>
+<p>Tier B is quoted above because it is the tier the question was about. Every tier of the committed catalogue, over the same three draws:</p>
+<table>
+<thead>
+<tr class="header">
+<th>tier</th>
+<th style="text-align: right;">per draw</th>
+<th style="text-align: right;">pooled Jaccard</th>
+<th style="text-align: right;"><strong>Jaccard conditional on being sampled</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A isolation</td>
+<td style="text-align: right;">1,974 / 1,974 / 1,968</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;"><strong>0.740</strong></td>
+</tr>
+<tr class="even">
+<td>B context</td>
+<td style="text-align: right;">63 / 60 / 51</td>
+<td style="text-align: right;">0.648</td>
+<td style="text-align: right;"><strong>0.432</strong></td>
+</tr>
+<tr class="odd">
+<td>B* untested</td>
+<td style="text-align: right;">1,310 / 1,317 / 1,318</td>
+<td style="text-align: right;">0.955</td>
+<td style="text-align: right;"><strong>0.655</strong></td>
+</tr>
+<tr class="even">
+<td>C foldswitch</td>
+<td style="text-align: right;">792 / 783 / 794</td>
+<td style="text-align: right;">0.835</td>
+<td style="text-align: right;"><strong>0.587</strong></td>
+</tr>
+<tr class="odd">
+<td>C clean</td>
+<td style="text-align: right;">463 / 462 / 465</td>
+<td style="text-align: right;">0.884</td>
+<td style="text-align: right;"><strong>0.655</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Tier B is the least stable, which follows from its construction rather than from the data: it is the only tier whose boundary is a q-value, and the q-value depends on the whole BH family. The threshold tiers A and C sit at 0.74 and 0.59 conditional, so sampling moves them too — just less.</p>
 <p>The pre-registered prediction also holds on the corrected cap-40 geometry: 383 of 383 mover rows are accessions with more than 40 chains.</p>
 <p>So the honest claim is <em>far fewer proteins are now answered from a sample</em>, not <em>tier B is now reproducible</em>. That contradicts the premise the work started from.</p>
 <h2 id="the-decision-read-against-the-rule-that-was-fixed-in-advance">The decision, read against the rule that was fixed in advance</h2>

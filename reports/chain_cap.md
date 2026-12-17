@@ -75,7 +75,7 @@ Changing the batching knob alone produces *more* differing rows than changing th
 | B context | 27 | 35 | 27 | 8 | 0 | 0.771 |
 | B\* untested | 1169 | 1157 | 1157 | 0 | 12 | 0.990 |
 
-Tiers A and C do not move at all, so the float differences change no membership there. Tier B gains 8 and loses 0. Those 8 have **bit-identical `p` and `between_mean`** at both caps; only `q` moved, 0.054152 → 0.049092, crossing 0.05. The BH family grew from 599 to 686 testable proteins and the realised cutoff loosened from p ≤ 0.004 to p ≤ 0.0048. This is Benjamini–Hochberg coupling, exactly as pre-registered — and a caution worth stating plainly: **tier-B membership at the q ≤ 0.05 boundary is a property of the family, not of the protein.**
+Tiers A and C do not move at all, so the float differences change no membership there. Tier B gains 8 and loses 0. Those 8 have **bit-identical `p` and `between_mean`** at both caps; only `q` moved, 0.054152 → 0.049092, crossing 0.05. The realised BH cutoff loosened from p ≤ 0.004 to p ≤ 0.0048. The family barely changed size — 2,752 → 2,762 p-values — so what moved the cutoff is its composition: 270 proteins reach q ≤ 0.05 at cap 200 against 221 at cap 40, a denser left tail pushes the cutoff up, and that admits proteins whose own p never moved. The count of testable proteins, 599 → 686, follows from the cutoff rather than causing it. This is Benjamini–Hochberg coupling, exactly as pre-registered — and a caution worth stating plainly: **tier-B membership at the q ≤ 0.05 boundary is a property of the family, not of the protein.**
 
 For the 3,007 accessions with > 40 chains, where inputs genuinely differ, core/union is A 0.798, B 0.558, B\* 0.723, C 0.668.
 
@@ -98,6 +98,18 @@ The pre-registration's baseline was measured on the three committed cap-40 draws
 The geometry fixes barely move the baseline (88.84 → 88.87 %), so the confound was immaterial in magnitude — but it changes the sign of the quantity the decision rule turns on. On like-for-like geometry the conditional tier-B figure goes **0.432 → 0.429, a marginal decline, not the improvement the 0.409 → 0.429 comparison suggested.**
 
 The pooled tier-B figure leaps from 0.65 to 0.91 and that number is an artefact: it rises because 2,534 fewer proteins are sampled at all, not because sampling improved. **Conditional on being sampled, a protein is not more stable at cap 200 than at cap 40** — 88.25 % against 88.87 %, and tier B 0.429 against 0.432. Both measures are flat to marginally worse.
+
+Tier B is quoted above because it is the tier the question was about. Every tier of the committed catalogue, over the same three draws:
+
+| tier | per draw | pooled Jaccard | **Jaccard conditional on being sampled** |
+|---|--:|--:|--:|
+| A isolation | 1,974 / 1,974 / 1,968 | 0.924 | **0.740** |
+| B context | 63 / 60 / 51 | 0.648 | **0.432** |
+| B\* untested | 1,310 / 1,317 / 1,318 | 0.955 | **0.655** |
+| C foldswitch | 792 / 783 / 794 | 0.835 | **0.587** |
+| C clean | 463 / 462 / 465 | 0.884 | **0.655** |
+
+Tier B is the least stable, which follows from its construction rather than from the data: it is the only tier whose boundary is a q-value, and the q-value depends on the whole BH family. The threshold tiers A and C sit at 0.74 and 0.59 conditional, so sampling moves them too — just less.
 
 The pre-registered prediction also holds on the corrected cap-40 geometry: 383 of 383 mover rows are accessions with more than 40 chains.
 

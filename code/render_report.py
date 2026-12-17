@@ -15,7 +15,7 @@ SUP = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5",
 PLAIN = [("°C", r"$^\circ$C"), ("µM", r"$\mu$M"), ("µ", r"$\mu$"), ("ρ", r"$\rho$"), ("σ", r"$\sigma$"), ("φ", r"$\varphi$"), ("Δ", r"$\Delta$"),
          ("×", r"$\times$"), ("≥", r"$\ge$"), ("≤", r"$\le$"), ("≈", r"$\approx$"), ("−", "-"),
          ("–", "--"), ("—", "---"), ("“", '"'), ("”", '"'), ("‘", "'"), ("’", "'"),
-         ("…", "..."), ("·", r"$\cdot$"), ("→", r"$\rightarrow$"), ("§", r"$\S$"), ("±", r"$\pm$"), ("≠", r"$\ne$"),
+         ("…", "..."), ("·", r"$\cdot$"), ("∩", r"$\cap$"), ("∪", r"$\cup$"), ("→", r"$\rightarrow$"), ("§", r"$\S$"), ("±", r"$\pm$"), ("≠", r"$\ne$"),
          # Must be MATH, not \AA{} and not a bare \AA. pandoc passes \AA through raw but escapes the braces
          # after it, so \AA{} renders as a literal "Å{}"; a bare "\AA " has its trailing space eaten by
          # LaTeX, so "2 \AA and" renders as "Åand". Inside math both problems disappear.

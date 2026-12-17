@@ -58,11 +58,13 @@ That is the clean statement of the result: the disagreement is not label noise, 
 
 **Tier C is identical at 792 under all four labellings**, which is the consistency check that it never reads the label.
 
+Combining the two robustness axes — label definition and chain draw — **41 proteins are tier B under both protein-partner definitions and present in all three chain draws.** That is the subset to cite; see `tiers.md` for the per-tier confidence assessment.
+
 ## 3. Better-powered does not mean more hits
 
 The ligand label tests **2.5× more proteins** (6,983 vs 2,752) and finds far more nominal signal in absolute terms — 1,068 proteins at p ≤ 0.05 against 579 — yet yields **fewer** tier-B members, 33 against 63. Its enrichment over chance is also lower, 3.1× (1,068 / 349) against 4.2× (579 / 138): the extra proteins it reaches are on average weaker, which is what "better powered" buys — breadth, not concentration.
 
-The reason is the multiple-testing family, not the biology. The BH family more than doubles, 599 → 1,464 testable, and the realised cutoff tightens from p ≤ 0.004 to p ≤ 0.0015. This is the same mechanism that moved 8 proteins into tier B in `chain_cap.md` when the family grew by 87, seen here at scale and in the opposite direction. It is a real cost of asking a better-powered question with a fixed family-wise criterion, and it means **tier-B counts are not comparable across label definitions** any more than they are across caps.
+The reason is the multiple-testing family, not the biology. The family of p-values more than doubles, 2,752 → 6,983 (599 → 1,464 of them testable), and the realised cutoff tightens from p ≤ 0.004 to p ≤ 0.0015. This is the same mechanism that moved 8 proteins into tier B in `chain_cap.md` when the cutoff loosened there, seen here at scale and in the opposite direction. It is a real cost of asking a better-powered question with a fixed family-wise criterion, and it means **tier-B counts are not comparable across label definitions** any more than they are across caps.
 
 The permissive variant (glycans and lipids counted as ligands) gives 29 hits against 33, so the exclusions are not driving the result. Those exclusions matter on their own terms: treating any non-standard residue as a ligand would mark 4,009 chains "holo" for carrying pseudouridine next to rRNA, and 29,852 for carrying NAG — the expression system, not a functional state.
 

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>html</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<nav id="TOC">
+<ul>
+<li><a href="#tiers-what-a-b-and-c-are-how-many-proteins-are-in-each-and-how-far-each-can-be-trusted">tiers — what A, B and C are, how many proteins are in each, and how far each can be trusted</a><ul>
+<li><a href="#the-tiers-are-not-a-partition">The tiers are not a partition</a></li>
+<li><a href="#what-each-tier-is">What each tier is</a></li>
+<li><a href="#how-many-proteins">How many proteins</a></li>
+<li><a href="#the-funnel-into-tier-b">The funnel into tier B</a></li>
+<li><a href="#confidence">Confidence</a></li>
+<li><a href="#the-headline-stated-so-it-can-be-quoted">The headline, stated so it can be quoted</a></li>
+<li><a href="#where-the-numbers-live">Where the numbers live</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="tiers-what-a-b-and-c-are-how-many-proteins-are-in-each-and-how-far-each-can-be-trusted">tiers — what A, B and C are, how many proteins are in each, and how far each can be trusted</h1>
+<p><strong>Catalogue</strong> <code>conformations/results/accessions_cap40fix.tsv.gz</code> — 37,897 UniProt accessions scored from the 3,030,644 pairwise comparisons that survive the filters, of 4,151,282 computed; chain cap 40, all species. Geometry: <code>cap40_fix</code> sweep 2283696 (1 RTX PRO 6000). Selection: <code>cf04</code> 2310565. Seed replicates: <code>cap40f_s1</code> 2315109, <code>cap40f_s2</code> 2315121. Label controls: <code>cf12</code>/<code>cf13</code> 2308970–2310259. Code <code>conformations/code/cf04_select.py</code> at <code>7f31003</code>. Supporting detail in <code>chain_cap.md</code> (geometry and the chain draw), <code>context_labels.md</code> (label definitions and controls) and <code>catalogue_rebuild.md</code> (external recovery).</p>
+<p>Every count below is read from that single table, so the numbers in this report are mutually consistent by construction.</p>
+<h2 id="the-tiers-are-not-a-partition">The tiers are not a partition</h2>
+<p>A, B and C are three different questions asked of the same protein, not three bins. A protein can be in more than one, and <strong>274 are</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>overlap</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A ∩ B</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr class="even">
+<td>A ∩ C</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr class="odd">
+<td>B ∩ C</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td>A ∩ B ∩ C</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td>in at least two tiers</td>
+<td style="text-align: right;"><strong>274</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The one worth stating out loud: <strong>46 of the 63 tier-B proteins are also tier A.</strong> A protein whose spread is explained by what it binds usually also moves when nothing is bound to it. Tier A is not “the proteins context does not explain” — it is a statement about the unbound ensemble on its own terms.</p>
+<h2 id="what-each-tier-is">What each tier is</h2>
+<p>The predicate is the definition; the English is a reading of it.</p>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>tier</th>
+<th>the predicate in <code>cf04_select.py</code></th>
+<th>plain reading</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong> isolation</td>
+<td><code>alone_max ≥ 2 Å</code> and <code>n_multi_conformers ≥ 2</code></td>
+<td>the largest difference between two chains carrying no hetero-partner is at least 2 Å, and the protein has at least two conformer clusters each deposited twice — <em>it takes more than one shape with nothing bound to it</em></td>
+<td style="text-align: right;"><strong>1,974</strong></td>
+</tr>
+<tr class="even">
+<td><strong>B</strong> context</td>
+<td><code>q ≤ 0.05</code> and <code>between_mean ≥ 2 Å</code> and ≥2 chains and ≥2 depositions on each side and ≥2 conformers from independent studies</td>
+<td>a deposition-permuted PERMANOVA of the chain × chain RMSD matrix against the alone/bound label clears BH across the 2,752 proteins that have a p-value at all (realised cutoff p ≤ 0.004), the groups really are ≥2 Å apart, and neither side is one experiment — <em>which shape it takes tracks what it is bound to, and that was tested</em></td>
+<td style="text-align: right;"><strong>63</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>B*</strong> untested</td>
+<td>both labels present, <code>between_mean ≥ 2 Å</code>, no p-value attainable at the realised cutoff</td>
+<td>695 are too shallow to resolve — with <em>e</em> unbound and <em>b</em> bound depositions there are only C(e+b, e) distinct labellings — and 615 have fewer than two chains on one side, where no p-value is computed at all; <em>a large bound-vs-unbound difference the design could never have resolved</em></td>
+<td style="text-align: right;"><strong>1,310</strong></td>
+</tr>
+<tr class="even">
+<td><strong>C</strong> fold switch</td>
+<td><code>min_tm ≤ 0.70</code> and <code>n_multi_conformers ≥ 2</code></td>
+<td>some pair of its chains cannot be superposed as the same fold, and the protein has at least two conformer clusters each deposited twice — <em>the shape change is fold-level, and the context test does not account for it</em></td>
+<td style="text-align: right;"><strong>792</strong> (<strong>463</strong> clean)</td>
+</tr>
+</tbody>
+</table>
+<p>Tier B* is excluded from the headline “in at least one tier” count: it is a marked lead, not a result.</p>
+<p><strong>Two things the predicates do not say</strong>, and the readings above are worded not to imply. <code>n_multi_conformers</code> is counted over <em>all</em> of a protein’s chains, so tier A’s replication requirement is not replication <em>among the unbound chains</em>; and <code>min_tm</code> is a minimum over all chain pairs, so nothing ties tier C’s low-TM pair to its two replicated conformers. A and C are threshold statements with a replication requirement attached, not conjunctions demonstrated on the same pair of structures. Separately, tier B’s deposition requirement has a second route — two depositions each carrying <em>both</em> labels, which is stronger evidence because one specimen and one refinement cannot differ by experiment. It is only available under the contact label, and no member of the 63 enters that way.</p>
+<p>The PERMANOVA is what makes tier B a claim rather than a ranking. A merely floppy protein has a large between-group term <em>and</em> a large within-group term, so it does not score; ranking on raw RMSD would put every mobile protein at the top.</p>
+<h2 id="how-many-proteins">How many proteins</h2>
+<table>
+<colgroup>
+<col style="width: 20%"></col>
+<col style="width: 20%"></col>
+<col style="width: 20%"></col>
+<col style="width: 20%"></col>
+<col style="width: 20%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>tier</th>
+<th style="text-align: right;">selected</th>
+<th style="text-align: right;">in that tier only</th>
+<th style="text-align: right;">seed-stable (in all 3 chain draws)</th>
+<th style="text-align: right;">+ both conformers from independent studies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A isolation</td>
+<td style="text-align: right;">1,974</td>
+<td style="text-align: right;">1,702</td>
+<td style="text-align: right;">1,896</td>
+<td style="text-align: right;"><strong>1,099</strong></td>
+</tr>
+<tr class="even">
+<td>B context</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">63 (all)</td>
+</tr>
+<tr class="odd">
+<td>B* untested</td>
+<td style="text-align: right;">1,310</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1,285</td>
+<td style="text-align: right;">198</td>
+</tr>
+<tr class="even">
+<td>C fold switch</td>
+<td style="text-align: right;">792</td>
+<td style="text-align: right;">547</td>
+<td style="text-align: right;">721</td>
+<td style="text-align: right;">399</td>
+</tr>
+<tr class="odd">
+<td>C clean</td>
+<td style="text-align: right;">463</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">435</td>
+<td style="text-align: right;"><strong>210</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>In at least one scored tier: 2,538 of 37,897 analysed accessions (6.7 %).</strong> A further 1,310 carry the B* mark.</p>
+<p>“Independent studies” is the strict replication bar — both conformers seen in depositions from different first authors or different primary citations. It is required for tier B and reported but not imposed for A and C, which is why all 63 tier-B members pass it and only 56–59 % of A and C do.</p>
+<h2 id="the-funnel-into-tier-b">The funnel into tier B</h2>
+<table>
+<colgroup>
+<col style="width: 50%"></col>
+<col style="width: 50%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>step</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>accessions analysed</td>
+<td style="text-align: right;">37,897</td>
+</tr>
+<tr class="even">
+<td>both labels present, p computed</td>
+<td style="text-align: right;">2,752</td>
+</tr>
+<tr class="odd">
+<td>could have reached the BH cutoff at its own permutation floor (testable)</td>
+<td style="text-align: right;">599</td>
+</tr>
+<tr class="even">
+<td>q ≤ 0.05</td>
+<td style="text-align: right;">221</td>
+</tr>
+<tr class="odd">
+<td>and between-group mean ≥ 2 Å</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr class="even">
+<td>and two conformers from independent studies — <strong>tier B</strong></td>
+<td style="text-align: right;"><strong>63</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The two large losses are deliberate. <strong>146 proteins have a significant p and a between-group difference under 2 Å</strong> — real but small, and the catalogue’s whole premise is that a 1 Å difference between two crystal forms is not a conformational state. Twelve more fail replication. The step from 2,752 to 599 is not a loss at all: it is the recognition that 2,153 proteins have a p-value that could never have reached the cutoff, and those are the ones kept as B* rather than reported as “tested and failed”.</p>
+<h2 id="confidence">Confidence</h2>
+<h3 id="reproducibility-under-re-drawing-the-chain-sample">Reproducibility under re-drawing the chain sample</h3>
+<p>Three draws of the same catalogue at the same cap and the same geometry. 3,007 of the 37,897 accessions have more than 40 chains and are therefore answered from a sample; for the other 34,890 every chain is used in every draw, so their membership is identical by construction and pools into the statistic as ~92 % dilution. <strong>The column that measures anything is the one conditional on being sampled</strong> — computed over the 3,002 sampled accessions present in all three draws.</p>
+<table>
+<thead>
+<tr class="header">
+<th>tier</th>
+<th style="text-align: right;">per draw</th>
+<th style="text-align: right;">pooled Jaccard</th>
+<th style="text-align: right;"><strong>conditional Jaccard</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A isolation</td>
+<td style="text-align: right;">1,974 / 1,974 / 1,968</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;"><strong>0.740</strong></td>
+</tr>
+<tr class="even">
+<td>B context</td>
+<td style="text-align: right;">63 / 60 / 51</td>
+<td style="text-align: right;">0.648</td>
+<td style="text-align: right;"><strong>0.432</strong></td>
+</tr>
+<tr class="odd">
+<td>B* untested</td>
+<td style="text-align: right;">1,310 / 1,317 / 1,318</td>
+<td style="text-align: right;">0.955</td>
+<td style="text-align: right;"><strong>0.655</strong></td>
+</tr>
+<tr class="even">
+<td>C fold switch</td>
+<td style="text-align: right;">792 / 783 / 794</td>
+<td style="text-align: right;">0.835</td>
+<td style="text-align: right;"><strong>0.587</strong></td>
+</tr>
+<tr class="odd">
+<td>C clean</td>
+<td style="text-align: right;">463 / 462 / 465</td>
+<td style="text-align: right;">0.884</td>
+<td style="text-align: right;"><strong>0.655</strong></td>
+</tr>
+</tbody>
+</table>
+<p>88.87 % of sampled accessions have identical membership across all four flags in all three draws. Tier B is the least stable tier, and that is expected rather than alarming: it is the only tier whose boundary is a q-value, and a q-value at 0.05 is a property of the multiple-testing family as much as of the protein.</p>
+<h3 id="controls-that-have-been-run">Controls that have been run</h3>
+<table>
+<colgroup>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>control</th>
+<th>what it tests</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sham label, permuted within each protein’s own label space</td>
+<td>does the context test manufacture hits?</td>
+<td><strong>tier B = 0</strong> of 3,148 tested; q ≤ 0.05 in 0; observed below uniform expectation at every threshold</td>
+</tr>
+<tr class="even">
+<td>X-ray structures only</td>
+<td>is the context result a cryo-EM artefact?</td>
+<td>tier B falls by about a third in rate (28 of 1,882 proteins with a p-value, 1.49 %, against 63 of 2,752, 2.29 %); <strong>tier C collapses by 70 %</strong> against a 34 % drop in accessions analysed</td>
+</tr>
+<tr class="odd">
+<td>CoDNaS / apo-holo recovery</td>
+<td>does the catalogue find proteins known to move?</td>
+<td>41 % and 27 % recovered; the misses are quantified and mostly sub-2 Å motion or single-deposition conformers</td>
+</tr>
+<tr class="even">
+<td>three label definitions</td>
+<td>is “bound” one question or several?</td>
+<td>63 assembly, 68 contact, 33 ligand; <strong>54 shared between the two protein-partner labels</strong>, 3 in all three, union 106</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-by-tier">Tier by tier</h3>
+<p><strong>Tier A — 1,974. Good as stated, weaker as interpreted.</strong> It is the most reproducible tier (conditional J 0.740) and by far the least contaminated: 75 of 1,974 members carry any of the three structural flags (3.8 %) against 329 of 792 in tier C. Three limits bound what it can be used for. There is <strong>no negative control for a threshold tier</strong> — the sham tests the context test, not the 2 Å cut — so nothing here separates a 2 Å difference between two crystal forms from a 2 Å conformational change. “Alone” means <em>no hetero-partner in the deposition</em>, which is not the same as unliganded. And the replication requirement is counted over all of the protein’s chains, so it does not certify that the unbound chains themselves show two replicated conformers. Quote <strong>1,974</strong> for “shows ≥2 Å spread among its unbound chains”; quote <strong>1,099</strong> — seed-stable and independently replicated — for anything stronger.</p>
+<p><strong>Tier B — 63. High confidence in the phenomenon, low confidence in the exact list.</strong> For it: the sham returns zero, the real label returns 579 proteins at p ≤ 0.05 against 138 expected (4.2×), and all 63 clear the strict replication bar at a median of 9 studies. Restricting to X-ray structures costs it about a third of its rate (1.49 % against 2.29 % of proteins with a p-value, 7.2 % against 10.5 % of testable ones) — a real but modest dependence on cryo-EM, against the 70 % collapse the same restriction causes in tier C. Against it: this is the least reproducible tier under re-drawing (conditional J 0.432), its boundary is BH-family-dependent, and the count moves with the definition of “bound”. <strong>The defensible headline is the 41 proteins that are tier B under both protein-partner definitions and present in all three chain draws</strong> — among them GroEL, HSPD1 (HSP60), CDK2, RAN, parkin and SETD2. The individual rows outside that core are worth reading, not citing.</p>
+<p><strong>Tier C — 463 clean of 792. Moderate, and the name overstates the evidence.</strong> <code>min_tm ≤ 0.70</code> is a threshold on a superposition, not a demonstration that a fold switched; the honest reading is “two of this protein’s chains are too different to superpose as one fold, and it has two replicated conformers” — the two clauses are not tied to the same pair. 329 of the 792 carry a structural flag (large nucleic-acid assembly, short chain, or no rigid core), and the X-ray-only control corroborates that independently — removing cryo-EM removes 70 % of the tier against a 34 % drop in accessions analysed. Of the 463 clean members, 226 have both conformers from independent studies and <strong>210 are also seed-stable</strong>. Quote 463; treat 210 as the set that survives every filter available.</p>
+<p><strong>Tier B* — 1,310. These are leads, not results.</strong> No p-value is attainable, so nothing here has been tested; 510 carry <code>context_suggestive</code> (between/within ratio ≥ 1.5, a real rigid core, and the observed labelling at its own floor), and only 209 have independent-study replication. The tier exists because dropping them silently would hide the largest bound-vs-unbound differences in the dataset — P74903 moves 18.1 Å between one unbound and twenty-seven bound depositions and is untestable — but every row carries <code>evidence=untested</code> so it cannot be mistaken for a result.</p>
+<h3 id="what-is-not-yet-controlled">What is not yet controlled</h3>
+<ul>
+<li><strong>Tiers A and C have no negative control.</strong> The sham constrains the context test only. A matched control for the threshold tiers — the same 2 Å and TM 0.70 cuts applied where the difference is known to be crystallographic — does not exist.</li>
+<li><strong>Crystal packing is addressed by provenance, not by crystal form.</strong> RCSB assembly files do not carry <code>_symmetry</code>, so “two independent groups saw it” stands in for “two different crystal forms saw it”. That is weaker, and it is the one confound geometry cannot exclude.</li>
+<li><strong>No tier member has been validated outside the PDB.</strong> Recovery against CoDNaS and apo/holo tests agreement with other people’s curation of the same archive, not independent measurement.</li>
+</ul>
+<h2 id="the-headline-stated-so-it-can-be-quoted">The headline, stated so it can be quoted</h2>
+<blockquote>
+<p>Of 37,897 UniProt accessions with at least two comparable PDB chains, <strong>2,538 (6.7 %) show a replicated conformational difference of ≥2 Å or a fold-level change.</strong> 1,974 move while nothing is bound to them; 63 have spread that a permutation test attributes to binding context, 41 of them robustly to both the chain draw and the definition of “bound”; and 463 change fold by TM ≤ 0.70 after short chains, coreless superpositions and large nucleic-acid assemblies are separated out. <strong>These three counts overlap</strong> — 274 proteins are in more than one, and 46 of the 63 context proteins also move unbound — so they sum to more than 2,538 and must not be added. A further 1,310 proteins show a large bound-versus-unbound difference that the design cannot test, and are marked as such.</p>
+</blockquote>
+<h2 id="where-the-numbers-live">Where the numbers live</h2>
+<p><code>accession</code>, <code>tierA_isolation</code>, <code>tierB_context</code>, <code>tierBstar_untested</code>, <code>tierC_foldswitch</code>, <code>tierC_clean</code>, <code>foldswitch_class</code>, <code>context_testable</code>, <code>why_untested</code>, <code>evidence</code>, <code>n_repl_conformers</code>, <code>p</code>, <code>q</code>, <code>bh_cutoff</code>, <code>between_mean</code>, <code>ctx_ratio</code> — all in <code>conformations/results/accessions_cap40fix.tsv.gz</code>, one row per accession. The per-label variants are <code>_contact</code>, <code>_ligand</code>, <code>_ligand_all</code>, <code>_sham</code>; the seed replicates are <code>_s1</code>, <code>_s2</code>; the X-ray control is <code>accessions_cap40fix_full_xray.tsv.gz</code>.</p>
+</body>
+</html>

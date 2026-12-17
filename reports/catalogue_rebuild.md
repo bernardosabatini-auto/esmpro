@@ -8,14 +8,16 @@ This is the catalogue the other two reports recommend as the committed one: cap 
 
 37,897 accessions analysed from 4,151,282 pairs (1,120,638 dropped: 791,902 on resolution, 202,678 on coverage, 126,058 on mismatch). Context test run on 2,752; 579 at p ≤ 0.05 against 138 expected; q ≤ 0.05 in 221; realised BH cutoff p ≤ 0.004.
 
-| tier | n | what it is |
-|---|--:|---|
-| A isolation | 1,974 | spread not attributable to context |
-| B context | 63 | spread explained by binding context, test attained |
-| B\* untested | 1,310 | large context difference, no test attainable |
-| C foldswitch | 792 (**463 clean**) | large change, context does not explain it |
+| tier | n | in that tier only | what it is |
+|---|--:|--:|---|
+| A isolation | 1,974 | 1,702 | ≥2 Å between two chains carrying no hetero-partner, two replicated conformers — *moves while unbound* |
+| B context | 63 | 15 | q ≤ 0.05 on the deposition-permuted PERMANOVA, groups ≥2 Å apart, both sides replicated — *tested, and context explains it* |
+| B\* untested | 1,310 | — | large bound-vs-unbound difference, no p-value attainable at the realised cutoff |
+| C foldswitch | 792 (**463 clean**) | 547 | TM ≤ 0.70 between two replicated conformers — *fold-level change the context test does not account for* |
 
-Per `context_labels.md`, tier C should be quoted as the 463 clean members, and tier B as two axes — 63 under the partner label, 33 under the ligand label, overlapping in 4.
+**The tiers are not a partition** — 274 accessions are in more than one, including 46 of the 63 tier-B proteins which are also tier A. In at least one scored tier: **2,538 of 37,897 (6.7 %)**, with a further 1,310 marked B\*.
+
+Per `context_labels.md`, tier C should be quoted as the 463 clean members, and tier B as two axes — 63 under the partner label, 33 under the ligand label, overlapping in 4. `tiers.md` holds the full definitions, the funnel into tier B, and the per-tier confidence assessment.
 
 ## The X-ray-only control corroborates the tier-C contamination
 
@@ -31,7 +33,7 @@ Restricting to X-ray structures (350,418 of 734,093 chains, 1,734,912 pairs) rem
 | tier B | 63 | 28 |
 | **tier C** | **792** | **237** |
 
-Tier B survives at a similar rate relative to what is testable (28/1,882 against 63/2,752), so the context result is not an artefact of cryo-EM structures being preferentially bound. **Tier C collapses by 70 %, far more than the 33 % drop in accessions analysed** — which is the independent confirmation of the contamination finding: the members that disappear are disproportionately the large nucleic-acid assemblies that only cryo-EM solves.
+Tier B costs about a third of its rate — 28 of 1,882 proteins with a p-value (1.49 %) against 63 of 2,752 (2.29 %), or 7.2 % against 10.5 % of testable proteins — so cryo-EM contributes to the context result but does not carry it. **Tier C collapses by 70 %, far more than the 34 % drop in accessions analysed** — which is the independent confirmation of the contamination finding: the members that disappear are disproportionately the large nucleic-acid assemblies that only cryo-EM solves.
 
 ## What the catalogue recovers from external benchmarks
 
